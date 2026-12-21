@@ -6,6 +6,21 @@ const dev = process.argv.includes('--dev');
 const work = path.join(__dirname, '.work');
 const destination = path.resolve(__dirname, '../public/code-engines');
 
+function copyMergeNoOverwrite(srcDir, destDir) {
+    fs.mkdirSync(destDir, {recursive: true});
+    for (const entry of fs.readdirSync(srcDir, {withFileTypes: true})) {
+        const srcPath = path.join(srcDir, entry.name);
+        const destPath = path.join(destDir, entry.name);
+        if (entry.isDirectory()) {
+            copyMergeNoOverwrite(srcPath, destPath);
+        } else if (entry.isSymbolicLink()) {
+            fs.symlinkSync(fs.readlinkSync(srcPath), destPath);
+        } else {
+            fs.copyFileSync(srcPath, destPath, fs.constants.COPYFILE_EXCL);
+        }
+    }
+}
+
 async function compile(mode) {
     process.chdir(__dirname);
     const webpack = require('webpack');
@@ -16,8 +31,11 @@ async function compile(mode) {
         // Reconstruct the original relative imports. Conflicting files must live in the two variants.
         const context = path.join(temp, 'source');
         const output = path.join(temp, 'output');
+        // for (const source of ['shared', mode]) {
+        //     fs.cpSync(path.join(__dirname, source), context, {recursive: true, force: false, errorOnExist: true});
+        // }
         for (const source of ['shared', mode]) {
-            fs.cpSync(path.join(__dirname, source), context, {recursive: true, force: false, errorOnExist: true});
+            copyMergeNoOverwrite(path.join(__dirname, source), context);
         }
         await new Promise((resolve, reject) => {
             webpack(configure(mode, context, output, dev), (error, stats) => {

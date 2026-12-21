@@ -1,0 +1,788 @@
+@import "../../css/colors.css";
+@import "../../css/units.css";
+@import "../../css/z-index.css";
+
+/*
+ * Valores medidos no hub-web (src/styles/features.css e globals.css), não
+ * aproximados: os cards coloridos com a faixa escura embaixo, a borda de 6px
+ * que dá o efeito de botão 3D, o "pop-in" com overshoot que é a entrada padrão
+ * de lá, e as micro-animações de ícone no hover (o sol que abre, a gota que
+ * incha, o terminal que flutua).
+ *
+ * Como no resto do projeto, a entrada é @keyframes e não transition: o
+ * react-modal monta já com a classe "afterOpen" e uma transition nunca
+ * chegaria a rodar (ver connect-board-modal.css).
+ */
+
+/* A curva de overshoot do hub-web (.animate-pop-in / .tool-card). */
+$pop-ease: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: $z-index-modal;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(3px);
+    animation: overlay-in 200ms ease-out both;
+}
+
+.modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    max-height: calc(100vh - 4rem);
+    margin: 2rem 1rem;
+    outline: none;
+    overflow-y: auto;
+    font-family: "Outfit", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    animation: pop-in 300ms $pop-ease both;
+}
+
+/* O Monitor Serial é texto corrido: precisa de largura (modal-lg do
+   Bootstrap, que a referência usa só nele). */
+.modal-content-wide {
+    max-width: 800px;
+}
+
+.modal-overlay-open,
+.modal-content-open {
+    animation-play-state: running;
+}
+
+.modal-overlay-closing {
+    animation: overlay-out 160ms ease-in both;
+}
+
+.modal-content-closing {
+    animation: pop-out 160ms ease-in both;
+}
+
+/* Cada monitor tem a sua cor; o menu não tem borda colorida (fundo cinza
+   claro, como o .vision-lab-modal .modal-content da referência). */
+.card {
+    --accent: #0d6efd;
+    --accent-soft: #cfe2ff;
+    border: 3px solid var(--accent);
+    border-radius: 16px;
+    background: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.card[data-accent="menu"] {
+    border: none;
+    border-radius: 24px;
+    background: #f8fafc;
+}
+
+.card[data-accent="serial"] {
+    --accent: #0d6efd;
+    --accent-soft: #cfe2ff;
+}
+
+.card[data-accent="humidity"] {
+    --accent: #0dcaf0;
+    --accent-soft: #cff4fc;
+}
+
+.card[data-accent="light"] {
+    --accent: #ffc107;
+    --accent-soft: #fff3cd;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.25rem 1.5rem 1rem;
+    background: white;
+}
+
+.card[data-accent="menu"] .header {
+    padding: 1.5rem;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.headerIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+/* No menu o ícone é um quadrado arredondado azul, não um círculo. */
+.card[data-accent="menu"] .headerIcon {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 1rem;
+    background: rgba(77, 150, 255, 0.1);
+    color: #4d96ff;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.headerIcon svg {
+    width: 1.35rem;
+    height: 1.35rem;
+}
+
+.card[data-accent="menu"] .headerIcon svg {
+    width: 1.6rem;
+    height: 1.6rem;
+}
+
+.headerText {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.title {
+    color: #1e293b;
+    font-size: 1.05rem;
+    font-weight: normal;
+    line-height: 1.15;
+}
+
+.card[data-accent="menu"] .title {
+    font-size: 1.35rem;
+}
+
+.subtitle {
+    color: #94a3b8;
+    font-size: 0.75rem;
+}
+
+/* No menu o subtítulo é a "etiqueta" azul em caixa alta da referência. */
+.card[data-accent="menu"] .subtitle {
+    margin-top: 0.15rem;
+    color: #4d96ff;
+    font-size: 0.65rem;
+    font-weight: normal;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* Empurra a si mesmo e o botão de fechar pra direita do cabeçalho. */
+.headerExtra {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+}
+
+.headerExtra:empty {
+    display: none;
+}
+
+.headerClose {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    margin-left: auto;
+    padding: 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #64748b;
+    font: inherit;
+    font-size: 0.9rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.headerClose:hover {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.body {
+    padding: 0.5rem 1.5rem 1.25rem;
+    background: white;
+}
+
+.card[data-accent="menu"] .body {
+    padding: 1.5rem;
+    background: transparent;
+}
+
+.warning {
+    margin: 0 0 1rem;
+    padding: 0.6rem 0.85rem;
+    border-radius: 10px;
+    background: #fff3cd;
+    color: #856404;
+    font-size: 0.85rem;
+}
+
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.5rem 1.25rem;
+    background: white;
+}
+
+.footerActions {
+    display: flex;
+    gap: 0.5rem;
+    margin-left: auto;
+}
+
+/* Pílulas do Bootstrap: raio total, texto forte, sombra leve. */
+.primaryButton {
+    padding: 0.5rem 2rem;
+    border: none;
+    border-radius: 999px;
+    background: var(--accent);
+    color: white;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: normal;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+    transition: all 0.2s ease;
+}
+
+/* O amarelo do monitor de luz pede texto preto pra ler. */
+.card[data-accent="light"] .primaryButton {
+    color: #212529;
+}
+
+.primaryButton:hover:not(:disabled) {
+    filter: brightness(0.95);
+    transform: translateY(-1px);
+}
+
+.primaryButton:disabled {
+    background: #cbd5e1;
+    color: white;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+/* Parar é o contrário de começar: vira contorno vermelho, como no
+   btn-outline-danger da referência. */
+.primaryButton[data-stop="true"] {
+    background: transparent;
+    border: 1px solid #dc3545;
+    color: #dc3545;
+    box-shadow: none;
+}
+
+.primaryButton[data-stop="true"]:hover:not(:disabled) {
+    background: #dc3545;
+    color: white;
+    filter: none;
+}
+
+.secondaryButton {
+    padding: 0.4rem 1rem;
+    border: 1px solid #94a3b8;
+    border-radius: 999px;
+    background: white;
+    color: #64748b;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: normal;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.secondaryButton:hover {
+    background: #f1f5f9;
+    color: #334155;
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: #64748b;
+    font-size: 0.82rem;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+/* --- menu de ferramentas (cards coloridos) --- */
+
+.toolGrid {
+    display: grid;
+    /* Quatro numa linha, como na referência (col-6 col-md-3 do Bootstrap):
+       com o card quadrado, duas colunas num modal de 600px davam cards de
+       270px de lado - enormes. Em tela estreita vira duas colunas. */
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+}
+
+.toolCard {
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    border: none;
+    /* A borda inferior grossa é o que dá a cara de botão de jogo - e some ao
+       apertar, junto com a descida de 2px. */
+    border-bottom: 6px solid rgba(0, 0, 0, 0.2);
+    border-radius: 24px;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.toolCard:hover {
+    transform: translateY(-8px);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.toolCard:active {
+    transform: translateY(2px);
+    border-bottom-width: 2px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.toolCard[data-accent="serial"] {
+    background-color: #4cbf88;
+}
+
+.toolCard[data-accent="serial"]:hover {
+    box-shadow: 0 20px 40px rgba(76, 191, 136, 0.55);
+}
+
+.toolCard[data-accent="humidity"] {
+    background-color: #5cb1d6;
+}
+
+.toolCard[data-accent="humidity"]:hover {
+    box-shadow: 0 20px 40px rgba(92, 177, 214, 0.55);
+}
+
+.toolCard[data-accent="camera"] {
+    background-color: #9966ff;
+}
+
+.toolCard[data-accent="camera"]:hover {
+    box-shadow: 0 20px 40px rgba(153, 102, 255, 0.55);
+}
+
+.toolCard[data-accent="light"] {
+    background-color: #ca8a04;
+    transition: background-color 0.4s ease, transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+        box-shadow 0.4s ease;
+}
+
+.toolCard[data-accent="light"]:hover {
+    background-color: #ffbf00;
+    box-shadow: 0 20px 40px rgba(255, 191, 0, 0.65);
+}
+
+.toolIcon {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+}
+
+.toolIcon svg {
+    width: 2.4rem;
+    height: 2.4rem;
+}
+
+.toolLabel {
+    flex-shrink: 0;
+    padding: 0.5rem 0.25rem;
+    background: rgba(0, 0, 0, 0.15);
+    font-size: 13px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+    text-align: center;
+}
+
+/* Micro-animações de ícone no hover, uma por ferramenta. */
+
+/* Terminal flutuando, como um holograma. */
+.toolCard[data-accent="serial"]:hover .toolIcon svg {
+    animation: float-hologram 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
+}
+
+/* Gota inchando, como se enchesse de água. */
+.toolCard[data-accent="humidity"]:hover .toolIcon svg {
+    animation: swell-water 1.5s ease-in-out infinite;
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.6));
+}
+
+/* Olho que olha pra um lado, pisca, olha pro outro e pisca de novo - o
+   "lookAndBlink" da referência. O piscar é o próprio olho achatando
+   (scaleY), que com o ícone cheio lê como pálpebra. */
+.toolCard[data-accent="camera"]:hover .toolIcon svg {
+    animation: look-and-blink 2.5s infinite;
+}
+
+/* Sol fechado (só o miolo) que abre revelando os raios. */
+.toolCard[data-accent="light"] .toolIcon svg {
+    transform: scale(0.6);
+    clip-path: circle(28% at 50% 50%);
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.toolCard[data-accent="light"]:hover .toolIcon svg {
+    transform: scale(1.1) rotate(90deg);
+    clip-path: circle(100% at 50% 50%);
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.8));
+}
+
+@media (max-width: 36rem) {
+    .toolGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .toolIcon svg {
+        width: 2.2rem;
+        height: 2.2rem;
+    }
+
+    .toolLabel {
+        padding: 0.5rem 0.25rem;
+        font-size: 13px;
+    }
+
+    .toolCard {
+        border-radius: 16px;
+    }
+}
+
+/* --- monitor serial --- */
+
+.baudSelect {
+    width: 130px;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid #94a3b8;
+    border-radius: 10px;
+    background: white;
+    color: #64748b;
+    font: inherit;
+    font-size: 0.8rem;
+}
+
+.terminal {
+    width: 100%;
+    /* Sem isto o padding e a borda ENTRAM POR FORA dos 100%: o terminal
+       passava por cima da margem direita do modal e parecia descentralizado. */
+    box-sizing: border-box;
+    /* Alto o suficiente pra acompanhar um log rolando; encolhe junto com a
+       janela em telas baixas. */
+    height: min(50vh, 26rem);
+    min-height: 15rem;
+    padding: 0.6rem;
+    border: 1px solid #444;
+    border-radius: 0.5rem;
+    background: #000;
+    color: #198754;
+    font-family: "Source Code Pro", Consolas, Menlo, monospace;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    resize: none;
+    outline: none;
+}
+
+.sendRow {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.sendInput {
+    flex-grow: 1;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid #ced4da;
+    border-radius: 0.375rem;
+    background: #f8f9fa;
+    font: inherit;
+    font-size: 0.9rem;
+    outline: none;
+}
+
+.sendInput:focus {
+    border-color: var(--accent);
+}
+
+/* --- monitor de luz --- */
+
+.lightStage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    min-height: 250px;
+    height: 40vh;
+    max-height: 70vh;
+    padding: 1.5rem 1rem;
+    border-radius: 0.5rem;
+    /* Rápido de propósito (0,1s na referência): mexer a mão na frente do
+       sensor tem que mudar a tela na hora. */
+    transition: background-color 0.1s ease;
+}
+
+.sun {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(120px, 30vw);
+    height: min(120px, 30vw);
+    margin-bottom: 0.5rem;
+}
+
+/* Halo: o brilho ao redor do sol cresce junto com a luz medida. */
+.sunGlow {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 193, 7, 0.4) 0%, rgba(255, 193, 7, 0) 70%);
+    transition: all 0.1s ease;
+}
+
+.sun svg {
+    position: relative;
+    width: min(80px, 20vw);
+    height: min(80px, 20vw);
+    color: #ffc107;
+    transition: all 0.1s ease;
+}
+
+.bigValue {
+    font-size: min(4.5rem, 15vw);
+    font-weight: normal;
+    line-height: 1;
+    color: #f8f9fa;
+    transition: color 0.2s;
+}
+
+.bigValue[data-dark="true"] {
+    color: #212529;
+}
+
+.lightStage .rawValue {
+    background: rgba(255, 255, 255, 0.25);
+    color: inherit;
+}
+
+.rawValue {
+    display: inline-block;
+    margin-top: 0.75rem;
+    padding: 0.25rem 0.85rem;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 0.8rem;
+    font-weight: normal;
+}
+
+/* --- monitor de umidade --- */
+
+.tank {
+    position: relative;
+    width: min(220px, 55vw);
+    height: min(220px, 55vw);
+    margin: 0 auto 1rem;
+    border: 6px solid white;
+    border-radius: 50%;
+    background: #f8f9fa;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.05), 0 10px 20px rgba(13, 202, 240, 0.2);
+    overflow: hidden;
+}
+
+/* Círculo maior que o tanque, girando: a borda curva cruzando a janela é o
+   que dá a impressão de água balançando. */
+.wave {
+    position: absolute;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    border-radius: 38%;
+    background: linear-gradient(to top, #0d6efd, #0dcaf0);
+    opacity: 0.9;
+    transition: top 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: spin-wave 5s linear infinite;
+}
+
+.tankValue {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    transform: translate(-50%, -50%);
+    color: #495057;
+    font-size: min(3.5rem, 12vw);
+    font-weight: normal;
+    transition: color 0.3s;
+}
+
+.tankValue small {
+    font-size: 0.6em;
+}
+
+.tankValue[data-over-water="true"] {
+    color: white;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.humidityStage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem 0 0;
+}
+
+@keyframes spin-wave {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes float-hologram {
+    0%,
+    100% {
+        transform: translateY(0) scale(1.1);
+    }
+
+    50% {
+        transform: translateY(-8px) scale(1.15);
+    }
+}
+
+@keyframes look-and-blink {
+    0%,
+    10%,
+    100% {
+        transform: scale(1.2) translateX(0) scaleY(1);
+    }
+
+    20%,
+    25% {
+        transform: scale(1.2) translateX(-6px) scaleY(1);
+    }
+
+    30% {
+        transform: scale(1.2) translateX(-6px) scaleY(0.1);
+    }
+
+    35% {
+        transform: scale(1.2) translateX(-6px) scaleY(1);
+    }
+
+    50%,
+    55% {
+        transform: scale(1.2) translateX(6px) scaleY(1);
+    }
+
+    60% {
+        transform: scale(1.2) translateX(6px) scaleY(0.1);
+    }
+
+    65% {
+        transform: scale(1.2) translateX(6px) scaleY(1);
+    }
+}
+
+@keyframes swell-water {
+    0%,
+    100% {
+        transform: scale(1) translateY(0);
+    }
+
+    50% {
+        transform: scale(1.15) translateY(-3px);
+    }
+}
+
+@keyframes overlay-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes overlay-out {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes pop-in {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pop-out {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modal-overlay,
+    .modal-overlay-open,
+    .modal-overlay-closing,
+    .modal-content,
+    .modal-content-open,
+    .modal-content-closing,
+    .toolCard,
+    .wave,
+    .toolCard[data-accent="camera"]:hover .toolIcon svg,
+    .toolCard[data-accent="serial"]:hover .toolIcon svg,
+    .toolCard[data-accent="humidity"]:hover .toolIcon svg,
+    .toolCard[data-accent="light"] .toolIcon svg {
+        transition: none;
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}

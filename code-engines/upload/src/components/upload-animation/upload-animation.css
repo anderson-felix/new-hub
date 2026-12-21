@@ -1,0 +1,406 @@
+/*
+ * Overlay de tela cheia mostrado durante compilar+gravar o sketch na placa.
+ * Porta visual de RocketLoader.tsx do hub-web (mesmas animações/fases),
+ * adaptada pra CSS Modules em vez de <style> injetado, e com um foguete em
+ * SVG inline no lugar do PNG que o hub-web usa (asset que não existe aqui).
+ */
+@keyframes floatPulse {
+    0% {
+        transform: translateY(0) scale(1);
+        filter: drop-shadow(0 0 15px rgba(76, 151, 255, 0.4));
+    }
+
+    50% {
+        transform: translateY(-10px) scale(1.02);
+        filter: drop-shadow(0 0 30px rgba(76, 151, 255, 0.8));
+    }
+
+    100% {
+        transform: translateY(0) scale(1);
+        filter: drop-shadow(0 0 15px rgba(76, 151, 255, 0.4));
+    }
+}
+
+@keyframes flyAway {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+
+    40% {
+        transform: translateY(20px) scale(0.9);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-150vh) scale(0.5);
+        opacity: 0;
+    }
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0) translateY(0);
+    }
+
+    25% {
+        transform: translateX(-2px) translateY(2px) rotate(-1deg);
+    }
+
+    75% {
+        transform: translateX(2px) translateY(-2px) rotate(1deg);
+    }
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes starFall {
+    from {
+        transform: translateY(-50%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+@keyframes nebulaPulse {
+    from {
+        opacity: 0.2;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    to {
+        opacity: 0.5;
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+}
+
+@keyframes flameFlicker {
+    0% {
+        transform: scaleY(1) scaleX(1);
+        opacity: 0.9;
+    }
+
+    50% {
+        transform: scaleY(1.2) scaleX(0.9);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scaleY(0.9) scaleX(1.1);
+        opacity: 0.8;
+    }
+}
+
+@keyframes failurePulse {
+    0% {
+        background-color: rgba(30, 5, 5, 0.95);
+    }
+
+    50% {
+        background-color: rgba(45, 5, 5, 0.98);
+    }
+
+    100% {
+        background-color: rgba(30, 5, 5, 0.95);
+    }
+}
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(2, 2, 8, 1);
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    transition: opacity 0.6s ease-in-out, visibility 0.6s ease-in-out, background-color 0.8s ease;
+}
+
+.overlay[data-visible="true"] {
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+}
+
+.overlay[data-failing="true"] {
+    background-color: rgba(30, 5, 5, 0.95);
+    animation: failurePulse 2s infinite;
+}
+
+.galaxyBackground {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.overlay[data-flying="true"] .galaxyBackground {
+    opacity: 1;
+}
+
+.starLayer {
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 200%;
+}
+
+.stars1 {
+    background-image:
+        radial-gradient(1px 1px at 20px 30px, #fff, rgba(0, 0, 0, 0)),
+        radial-gradient(1px 1px at 40px 70px, #fff, rgba(0, 0, 0, 0)),
+        radial-gradient(1px 1px at 50px 160px, #fff, rgba(0, 0, 0, 0)),
+        radial-gradient(1px 1px at 90px 40px, #fff, rgba(0, 0, 0, 0)),
+        radial-gradient(1px 1px at 130px 80px, #fff, rgba(0, 0, 0, 0));
+    background-repeat: repeat;
+    background-size: 200px 200px;
+    animation: starFall 2s linear infinite;
+}
+
+.stars2 {
+    background-image:
+        radial-gradient(2px 2px at 50px 50px, #8bb0f6, rgba(0, 0, 0, 0)),
+        radial-gradient(2px 2px at 100px 150px, #8bb0f6, rgba(0, 0, 0, 0)),
+        radial-gradient(1.5px 1.5px at 150px 200px, #fff, rgba(0, 0, 0, 0));
+    background-repeat: repeat;
+    background-size: 300px 300px;
+    animation: starFall 1s linear infinite;
+}
+
+.nebula {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100vw;
+    height: 100vh;
+    background:
+        radial-gradient(circle at 30% 70%, rgba(76, 151, 255, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 70% 30%, rgba(139, 92, 246, 0.1) 0%, transparent 50%);
+    filter: blur(60px);
+    animation: nebulaPulse 8s ease-in-out infinite alternate;
+}
+
+.rocketScene {
+    position: relative;
+    margin-bottom: 40px;
+    z-index: 10;
+}
+
+.rocketIcon {
+    width: 120px;
+    height: auto;
+    transition: all 0.5s ease;
+    position: relative;
+    z-index: 10;
+    filter: drop-shadow(0 0 15px rgba(76, 151, 255, 0.4));
+}
+
+.rocketScene[data-phase="compiling"] .rocketIcon {
+    animation: floatPulse 1.5s ease-in-out infinite;
+}
+
+.rocketScene[data-phase="flying"] .rocketIcon,
+.rocketScene[data-phase="firmware"] .rocketIcon {
+    animation: shake 0.2s infinite;
+    filter: drop-shadow(0 0 40px rgba(76, 151, 255, 0.9));
+}
+
+.rocketScene[data-phase="success"] .rocketIcon {
+    animation: flyAway 1.2s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards;
+}
+
+.rocketScene[data-phase="failure"] .rocketIcon {
+    filter: grayscale(1) opacity(0.5);
+}
+
+.rocketFlames {
+    position: absolute;
+    bottom: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 5;
+}
+
+.rocketScene[data-phase="flying"] .rocketFlames,
+.rocketScene[data-phase="firmware"] .rocketFlames {
+    opacity: 1;
+}
+
+.rocketScene[data-phase="success"] .rocketFlames {
+    opacity: 0;
+}
+
+.flameCore {
+    width: 12px;
+    height: 35px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 20px white, 0 0 40px #4c97ff;
+    animation: flameFlicker 0.1s infinite alternate;
+}
+
+.flameMid {
+    width: 22px;
+    height: 50px;
+    background: #4c97ff;
+    border-radius: 50%;
+    margin-top: -25px;
+    filter: blur(2px);
+    opacity: 0.8;
+    animation: flameFlicker 0.15s infinite alternate-reverse;
+}
+
+.flameOuter {
+    width: 35px;
+    height: 70px;
+    background: #8b5cf6;
+    border-radius: 50%;
+    margin-top: -40px;
+    filter: blur(5px);
+    opacity: 0.5;
+    animation: flameFlicker 0.2s infinite alternate;
+}
+
+.feedback {
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    z-index: 20;
+}
+
+.loadingText {
+    font-weight: normal;
+    letter-spacing: 1px;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+    font-size: clamp(1.2rem, 4vw, 1.8rem);
+}
+
+/* Explicação embaixo do título, só na gravação do firmware do MicroPython
+   (ver upload-animation.jsx). */
+.loadingNote {
+    max-width: min(520px, 80vw);
+    margin: 10px auto 0;
+    font-size: clamp(0.9rem, 2.4vw, 1.05rem);
+    line-height: 1.4;
+    opacity: 0.85;
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.2);
+}
+
+/* Compilando, gravando o firmware ou gravando o código (ver
+   upload-animation.jsx): as etapas que demoram o bastante pra parecerem
+   travadas sem uma barra. */
+.progressBar {
+    width: min(320px, 70vw);
+    height: 6px;
+    margin-top: 18px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.18);
+    overflow: hidden;
+}
+
+.progressFill {
+    height: 100%;
+    border-radius: 3px;
+    background: white;
+    box-shadow: 0 0 12px white, 0 0 24px #4c97ff;
+    transition: width 200ms ease-out;
+}
+
+/* Sem percentual pra mostrar (compilação no backend, escrita do main.py):
+   um pedaço da barra corre de ponta a ponta - avisa que está trabalhando sem
+   fingir que sabe quanto falta. */
+.progressBar[data-indeterminate="true"] .progressFill {
+    width: 35%;
+    transition: none;
+    animation: progress-slide 1.3s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes progress-slide {
+    from {
+        transform: translateX(-110%);
+    }
+
+    to {
+        transform: translateX(320%);
+    }
+}
+
+.resultBox {
+    animation: fadeInScale 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    position: relative;
+    z-index: 20;
+}
+
+.resultIcon {
+    display: inline-block;
+    padding: 15px;
+    border-radius: 50%;
+    margin-bottom: 15px;
+}
+
+.resultIcon[data-kind="success"] {
+    background-color: rgba(46, 204, 113, 0.2);
+}
+
+.resultIcon[data-kind="failure"] {
+    background-color: rgba(231, 76, 60, 0.2);
+}
+
+.resultTitle {
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+.resultSubtitle {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.errorBox {
+    background-color: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(231, 76, 60, 0.3);
+    border-radius: 12px;
+    padding: 15px 25px;
+    color: #ff7979;
+    font-size: 0.95rem;
+    max-width: 90vw;
+    margin: 0 auto 20px;
+}
+
+.countdown {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.9rem;
+}

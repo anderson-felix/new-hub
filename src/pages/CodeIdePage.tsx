@@ -1,12 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
 import { CombinedProviders } from '@/_base/context/CombinedProviders';
 import { useUI } from '@/_base/context/UIContext';
 import { useFirmware } from '@/_base/context/FirmwareContext';
 import { useProject } from '@/_base/context/ProjectContext';
 import { useExecutionRunner } from '@/_base/context/ExecutionRunnerContext';
 import { useCodeExecution } from '@/_base/hooks/Code/useCodeExecution';
-import { getCodeProject } from '@/_base/services/codeProject';
 import { ICodeProject } from '@/_base/interfaces/codeProject/IProject';
 import { BlocklyWorkspaceRef } from '@/_base/domain/entities';
 
@@ -22,12 +20,11 @@ import { DeviceLostModal } from './code/components/modals/DeviceLostModal';
 import { RestoreConfirmModal } from './code/components/modals/RestoreConfirmModal';
 import { UploadTimeoutModal } from './code/components/modals/UploadTimeoutModal';
 
-function CodeIdeContent() {
-  const { folderId, projectId } = useParams<{ folderId: string; projectId: string }>();
-  const navigate = useNavigate();
+interface CodeIdeProps {
+  initialProject: ICodeProject;
+}
 
-  const [project, setProject] = useState<ICodeProject | null>(null);
-  const [loading, setLoading] = useState(true);
+function CodeIdeContent({ initialProject: project }: CodeIdeProps) {
   const [isCodePanelOpen, setIsCodePanelOpen] = useState(false);
 
   const blocklyRef = useRef<BlocklyWorkspaceRef | null>(null);
@@ -55,49 +52,6 @@ function CodeIdeContent() {
   }, [setBlocklyWorkspaceRef]);
 
   const { handleRun, handleStop, handleBlockClick, handleRunCode } = useCodeExecution(blocklyRef);
-
-  // Fetch project details
-  useEffect(() => {
-    if (!projectId) return;
-
-    let mounted = true;
-    const fetchProj = async () => {
-      try {
-        const data = await getCodeProject(projectId);
-        if (mounted && data) {
-          setProject(data);
-        }
-      } catch (err) {
-        console.warn('Usando projeto inicial local:', err);
-        if (mounted) {
-          setProject({
-            id: projectId,
-            name: 'Meu Projeto Robótica',
-            folder_id: folderId || '1',
-            metadata: {
-              settings: { mode: 'stage' },
-              sprites: [],
-            },
-            source_code: {
-              code: '',
-              mode: 'block',
-              simulation_elements_layout: [],
-              variables: [],
-            },
-            created_at: new Date().toISOString(),
-            updated_at: new Date().toISOString(),
-          } as any);
-        }
-      } finally {
-        if (mounted) setLoading(false);
-      }
-    };
-
-    fetchProj();
-    return () => {
-      mounted = false;
-    };
-  }, [projectId, folderId]);
 
   useEffect(() => {
     if (isUploadMode) {
@@ -322,10 +276,10 @@ function CodeIdeContent() {
   );
 }
 
-export default function CodeIdePage() {
+export default function CodeIdePage({ initialProject }: CodeIdeProps) {
   return (
     <CombinedProviders>
-      <CodeIdeContent />
+      <CodeIdeContent initialProject={initialProject} />
     </CombinedProviders>
   );
 }

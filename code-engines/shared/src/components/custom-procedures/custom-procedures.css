@@ -1,0 +1,160 @@
+@import "../../css/colors.css";
+@import "../../css/units.css";
+
+.modal-content {
+    width: 800px !important;
+    border: none !important;
+    border-radius: 25px !important;
+    padding: 0 !important;
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    margin: 0 !important;
+    background-color: #F8F9FA !important;
+    box-shadow: 0 0 0 5px #FF6680, 0 10px 30px rgba(0, 0, 0, 0.3) !important;
+    overflow: hidden;
+}
+
+:global(#customProceduresModal) :global([class*="modal_header_"]) {
+    background-color: #FF6680 !important;
+    color: white !important;
+    font-weight: normal !important;
+    font-size: 1.15rem !important;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start !important;
+    padding: 0.75rem 1.25rem !important;
+    height: auto !important;
+    border-radius: 25px 25px 0 0 !important;
+}
+
+:global(#customProceduresModal) :global([class*="modal_header-item-title"]) {
+    justify-content: flex-start !important;
+    font-size: 1.15rem !important;
+    font-weight: normal !important;
+    color: white !important;
+}
+
+.body {
+    background-color: #FFFFFF !important;
+    padding: 1.5rem;
+}
+
+.body input[type="checkbox"],
+.body input[type="radio"] {
+    margin: 3px;
+}
+
+/* Blocks workspace for custom procedure declaration editor */
+.workspace {
+    min-height: 200px;
+    position: relative;
+    border-bottom: 2px solid #EAEAEA;
+}
+
+.workspace :global(.injectionDiv){
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+}
+
+.workspace :global(.blocklySvg) {
+    background-color: #FFFFFF !important;
+}
+
+/* Row of "card" buttons for modifying custom procedures */
+.options-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.option-card {
+    background: #FFFFFF;
+    border: 2px solid #EAEAEA;
+    border-radius: 15px;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    flex-grow: 1;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-basis: 100px;
+    color: #666;
+}
+
+.option-card:hover {
+    border: 2px solid #FF6680;
+    box-shadow: 0px 4px 15px rgba(255, 102, 128, 0.2);
+    color: #FF6680;
+}
+
+.option-card + .option-card {
+    margin-left: 0; /* Gap handles this */
+}
+
+.option-icon {
+    max-height: 48px;
+    margin-bottom: 0.5rem;
+}
+
+.option-title {
+    font-weight: normal;
+    font-size: 1rem;
+}
+
+.option-description {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+/* "Run without screen refresh" row */
+.checkbox-row {
+    margin-top: 1rem;
+    font-weight: normal;
+    color: #666;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Confirmation buttons at the bottom of the modal */
+.button-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1.5rem;
+    gap: 20px;
+    background-color: #F8F9FA;
+    padding-top: 10px;
+}
+
+.cancel-button,
+.ok-button {
+    box-sizing: border-box;
+    padding: 0.75rem 2rem;
+    border-radius: 0.5rem;
+    font-weight: normal;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 150px;
+}
+
+.cancel-button {
+    background: #6c757d;
+    color: #FFF;
+    border: 2px solid #6c757d;
+}
+
+.ok-button {
+    background: #FF6680;
+    border: 2px solid #FF6680;
+    color: white;
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.15);
+}

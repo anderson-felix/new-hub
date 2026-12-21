@@ -1,0 +1,380 @@
+@import "../../css/colors.css";
+@import "../../css/units.css";
+
+/* O modal base ($ui-white-transparent, $space) fica sutil demais pra um
+   modal chamativo feito pra criança - seguimos a mesma receita do modal de
+   "Criar um Bloco" (custom-procedures.css): anel colorido na cor do próprio
+   cabeçalho via box-shadow (em vez de borda) + cantos bem mais arredondados. */
+.modal-content {
+    max-width: 560px;
+    margin: 24px auto;
+    border: none !important;
+    border-radius: 1.5625rem !important;
+    box-shadow: 0 0 0 5px $ui-modal-header-background, 0 10px 30px $shadow !important;
+}
+
+/* .header (Modal component) não tem classe própria acessível daqui, mas
+   tem altura fixa ($library-header-height) - o corpo é o resto do
+   orçamento vertical até a janela. É um flex column: .scroll-area (os
+   cards + a lista) cresce/encolhe e rola sozinha, e o botão de
+   adicionar fica de fora, como rodapé fixo - assim ele nunca se move
+   conforme bibliotecas são anexadas, só a área acima dele rola. */
+.body {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - $library-header-height - 48px);
+    background: $ui-white;
+    padding: 1.75rem;
+    box-sizing: border-box;
+}
+
+.scroll-area {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: $ui-black-transparent transparent;
+}
+
+.scroll-area::-webkit-scrollbar {
+    width: 6px;
+}
+
+.scroll-area::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.scroll-area::-webkit-scrollbar-thumb {
+    background: $ui-black-transparent;
+    border-radius: 999px;
+}
+
+/* Altura FIXA (não max-height): o modal não pode crescer conforme
+   bibliotecas são anexadas - com 0 ou com 20 arquivos essa área ocupa
+   sempre os mesmos 15rem, só o conteúdo de dentro rola. */
+.attached-area {
+    height: 15rem;
+    margin: 0 0 1rem;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: $ui-black-transparent transparent;
+}
+
+.attached-area::-webkit-scrollbar {
+    width: 6px;
+}
+
+.attached-area::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.attached-area::-webkit-scrollbar-thumb {
+    background: $ui-black-transparent;
+    border-radius: 999px;
+}
+
+.empty-message {
+    margin: 0;
+    color: $text-primary;
+    opacity: 0.75;
+    font-size: 0.9rem;
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.6rem;
+    border: 1px solid $ui-black-transparent;
+    border-radius: $form-radius;
+    background: $ui-white;
+}
+
+.row-icon {
+    width: 1.1rem;
+    height: 1.1rem;
+    flex-shrink: 0;
+    color: $text-primary;
+    opacity: 0.7;
+}
+
+.row-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: $text-primary;
+    font-size: 0.9rem;
+}
+
+.remove-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    flex-shrink: 0;
+    border: none;
+    border-radius: $form-radius;
+    background: transparent;
+    color: $red-primary;
+    cursor: pointer;
+}
+
+.remove-button:hover {
+    background: rgba(255, 102, 26, 0.15);
+}
+
+.remove-icon {
+    width: 1rem;
+    height: 1rem;
+}
+
+.section-title {
+    margin: 0 0 0.5rem;
+    color: $text-primary;
+    opacity: 0.6;
+    font-size: 0.75rem;
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* Botão que abre o modal de bibliotecas populares (ver isPopularModalOpen
+   no jsx) - fica fechado por padrão, então os 8 cards só ocupam espaço na
+   tela quando o usuário realmente quer escolher uma biblioteca. Visual de
+   card clicável (mesmo padrão de .option no connect-board-modal): caixa
+   com borda, respiro e hover roxo com elevação - não texto solto. */
+.popular-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    margin: 0 0 1rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid $ui-black-transparent;
+    border-radius: $space;
+    background: $ui-white;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: border-color 120ms ease-out, background 120ms ease-out;
+}
+
+/* Sem transform/box-shadow aqui de propósito: este botão é o 1º filho de
+   .scroll-area (que rola), e um deslocamento pra cima + sombra por fora
+   da caixa fica cortado pela borda de cima do container assim que ele
+   ganha overflow. box-shadow "inset" no foco não tem esse problema por
+   desenhar por dentro da própria caixa do botão. */
+.popular-toggle:hover {
+    border-color: $looks-secondary;
+    background: $looks-light-transparent;
+}
+
+.popular-toggle:focus-visible {
+    outline: none;
+    border-color: $looks-secondary;
+    box-shadow: inset 0 0 0 2px $looks-secondary;
+}
+
+.popular-toggle .section-title {
+    margin: 0;
+}
+
+.popular-toggle-icon {
+    width: 1.1rem;
+    height: 1.1rem;
+    flex-shrink: 0;
+    box-sizing: content-box;
+    padding: 0.4rem;
+    border-radius: $form-radius;
+    background: $looks-light-transparent;
+    color: $looks-secondary;
+}
+
+/* O modal de bibliotecas populares reusa a mesma receita visual do modal
+   principal (anel colorido + cantos bem arredondados - ver .modal-content
+   acima) e a mesma grade de cards (.popular-grid), só num modal à parte. */
+.popular-modal-content {
+    max-width: 560px;
+    margin: 24px auto;
+    border: none !important;
+    border-radius: 1.5625rem !important;
+    box-shadow: 0 0 0 5px $ui-modal-header-background, 0 10px 30px $shadow !important;
+}
+
+.popular-modal-body {
+    max-height: calc(100vh - $library-header-height - 48px);
+    overflow-y: auto;
+    background: $ui-white;
+    padding: 1.75rem;
+    box-sizing: border-box;
+    scrollbar-width: thin;
+    scrollbar-color: $ui-black-transparent transparent;
+}
+
+.popular-modal-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.popular-modal-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.popular-modal-body::-webkit-scrollbar-thumb {
+    background: $ui-black-transparent;
+    border-radius: 999px;
+}
+
+.popular-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 1.625rem;
+    column-gap: 1.25rem;
+    padding: 1.25rem 0 0;
+}
+
+.popular-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    box-sizing: border-box;
+    padding: 0 0.5rem;
+    border: 2px solid $ui-black-transparent;
+    border-radius: $space;
+    background: $ui-white;
+    font: inherit;
+    cursor: pointer;
+    transition: transform 0.15s ease-out, box-shadow 0.15s ease-out, border-color 0.15s ease-out;
+}
+
+.popular-card:hover,
+.popular-card:focus-visible {
+    border-color: $looks-secondary;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px $shadow;
+}
+
+.popular-card:hover .popular-badge,
+.popular-card:focus-visible .popular-badge {
+    transform: scale(1.15) rotate(-8deg);
+}
+
+.popular-badge {
+    margin-top: -1.25rem;
+    width: 3.5rem;
+    height: 3.5rem;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid $ui-white;
+    border-radius: $space;
+    color: $ui-white;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.popular-badge svg {
+    width: 1.75rem;
+    height: 1.75rem;
+}
+
+.popular-card-name {
+    margin-top: 1rem;
+    color: $text-primary;
+    font-size: 0.8rem;
+    font-weight: normal;
+    text-align: center;
+    line-height: 1.25;
+}
+
+.popular-card-footer {
+    box-sizing: border-box;
+    width: calc(100% + 1rem);
+    margin: auto -0.5rem 0;
+    padding: 0.3rem 0.4rem;
+    border-radius: 0 0 $form-radius $form-radius;
+    color: $ui-white;
+    font-weight: normal;
+    font-size: 0.65rem;
+    text-align: center;
+}
+
+.added-badge {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.4rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: $pen-primary;
+    box-shadow: 0 0 0 2px $ui-white;
+    color: $ui-white;
+}
+
+.added-badge svg {
+    width: 0.65rem;
+    height: 0.65rem;
+}
+
+.add-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 0.4rem;
+    width: 100%;
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    border: 2px dashed $ui-black-transparent;
+    border-radius: $space;
+    background: $ui-white;
+    color: $text-primary;
+    font: inherit;
+    font-weight: normal;
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background 120ms ease-out, border-color 120ms ease-out;
+}
+
+.add-button:hover {
+    background: $looks-light-transparent;
+    border-color: $looks-secondary;
+}
+
+.add-icon {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* O <input type="file"> real fica escondido - o <label> acima (com
+   htmlFor apontando pro id dele) é o botão visível que dispara o seletor
+   de arquivo do SO ao ser clicado, sem precisar de ref/onClick manual. */
+.hidden-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}

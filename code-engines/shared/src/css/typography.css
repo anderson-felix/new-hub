@@ -1,0 +1,20 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap');
+
+body {
+    font-family: "Outfit", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* Sem negrito em todo o projeto */
+b, strong, h1, h2, h3, h4, h5, h6, th, label, button {
+    font-weight: normal;
+}
+
+h2 {
+    font-size: 1.5rem;
+    font-weight: normal;
+}
+
+p {
+    font-size: 1rem;
+    line-height: 1.5em;
+}

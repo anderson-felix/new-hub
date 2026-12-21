@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { isAxiosError } from 'axios';
 import { useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Plus, MoreVertical, Pencil, Trash2, Share2, Code2, Sparkles, Globe, Lock, Loader2 } from 'lucide-react';
@@ -12,7 +13,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import ShareProjectDialog from './ShareProjectDialog';
 import CodeThumbnail from './CodeThumbnail';
-import { createCodeProject, removeCodeProject, updateCodeProject } from '@/_base/services/codeProject';
+import { createCodeProject, createSb3Project, removeCodeProject, updateCodeProject } from '@/_base/services/codeProject';
 import { getCodeProjectFolder } from '@/_base/services/codeProjectFolder';
 import { createVisionLabProject, getVisionLabFolder, removeVisionLabProject, updateVisionLabProject } from '@/_base/services/visionLab';
 import { listRelatedUsers } from '@/_base/services/user';
@@ -64,6 +65,10 @@ const FolderDetailView = ({
   const [isLoading, setIsLoading] = useState(true);
   const [showNewProject, setShowNewProject] = useState(false);
   const [newProjectName, setNewProjectName] = useState('');
+  const [editor, setEditor] = useState('legacy');
+  const creation = useRef<AbortController | null>(null);
+  const [creating, setCreating] = useState(false);
+  const [creationError, setCreationError] = useState('');
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editName, setEditName] = useState('');
   const [shareProject, setShareProject] = useState<Project | null>(null);
@@ -77,6 +82,8 @@ const FolderDetailView = ({
   };
 
   useEffect(() => {
+    setCreating(false);
+    setCreationError('');
     if (!actualFolderId) return;
     let mounted = true;
 
@@ -132,6 +139,8 @@ const FolderDetailView = ({
     loadFolder();
     return () => {
       mounted = false;
+      creation.current?.abort();
+      creation.current = null;
     };
   }, [actualFolderId, isVisionLab]);
 
@@ -144,8 +153,43 @@ const FolderDetailView = ({
   };
 
   const handleCreateProject = async () => {
-    if (!newProjectName.trim() || !actualFolderId) return;
+    if (!newProjectName.trim() || !actualFolderId || creation.current) return;
     const name = newProjectName.trim();
+    if (!isVisionLab && (editor === 'upload' || editor === 'palco')) {
+      const request = new AbortController();
+      creation.current = request;
+      setCreating(true);
+      setCreationError('');
+      try {
+        const id = await createSb3Project(actualFolderId, name, editor, request.signal);
+        if (request.signal.aborted) return;
+        if (!id) {
+          setCreationError('O servidor não confirmou o projeto .sb3. Atualize a pasta antes de tentar novamente.');
+          return;
+        }
+        setShowNewProject(false);
+        setNewProjectName('');
+        handleOpenProject(id);
+      } catch (err) {
+        if (request.signal.aborted) return;
+        const response = isAxiosError(err) ? err.response : undefined;
+        if (response?.data?.error === 'codeStorageUnavailable') {
+          setCreationError('O servidor está sem armazenamento para projetos .sb3. Verifique a configuração do Code.');
+        } else if (response?.status === 401 || response?.status === 403) {
+          setCreationError('Verifique sua sessão e a permissão para criar projetos nesta pasta.');
+        } else if (response?.status === 400) {
+          setCreationError('O servidor recusou a criação. Verifique o nome, a pasta e o suporte a projetos .sb3.');
+        } else {
+          setCreationError('Não foi possível confirmar a criação. Confira a conexão e atualize a pasta antes de tentar novamente.');
+        }
+      } finally {
+        if (creation.current === request) {
+          creation.current = null;
+          setCreating(false);
+        }
+      }
+      return;
+    }
     setNewProjectName('');
     setShowNewProject(false);
 
@@ -207,8 +251,7 @@ const FolderDetailView = ({
           setProjects(prev => [{ id: Date.now().toString(), name, createdAt: 'agora', codePreview: DEFAULT_CODE_PREVIEW }, ...prev]);
         }
       }
-    } catch (err) {
-      console.error('Erro ao criar projeto:', err);
+    } catch {
       toast.error('Erro ao criar projeto no servidor');
     }
   };
@@ -381,7 +424,11 @@ const FolderDetailView = ({
       )}
 
       {/* New Project Dialog */}
-      <Dialog open={showNewProject} onOpenChange={setShowNewProject}>
+      <Dialog open={showNewProject} onOpenChange={open => {
+        if (creating) return;
+        setCreationError('');
+        setShowNewProject(open);
+      }}>
         <DialogContent className="sm:max-w-md rounded-3xl">
           <DialogHeader>
             <div className="w-11 h-11 rounded-2xl bg-primary/10 flex items-center justify-center mb-2 ring-1 ring-primary/20">
@@ -394,17 +441,28 @@ const FolderDetailView = ({
             <Input
               placeholder="Ex: Seguidor de Linha v2"
               value={newProjectName}
-              onChange={e => setNewProjectName(e.target.value)}
+              disabled={creating}
+              onChange={e => { setNewProjectName(e.target.value); setCreationError(''); }}
               onKeyDown={e => e.key === 'Enter' && handleCreateProject()}
               className="rounded-2xl"
             />
+            {!isVisionLab && <label className="mt-4 block text-sm font-medium">
+              Editor
+              <select className="mt-2 w-full rounded-xl border bg-background p-2" disabled={creating} value={editor}
+                onChange={e => { setEditor(e.target.value); setCreationError(''); }}>
+                <option value="upload">Upload (.sb3)</option>
+                <option value="palco">Palco (.sb3)</option>
+                <option value="legacy">Editor anterior</option>
+              </select>
+            </label>}
+            {creationError && <p role="alert" className="mt-3 text-sm text-destructive">{creationError}</p>}
           </div>
           <DialogFooter className="gap-2 sm:gap-0">
-            <Button variant="outline" onClick={() => setShowNewProject(false)} className="rounded-2xl">
+            <Button variant="outline" disabled={creating} onClick={() => { setCreationError(''); setShowNewProject(false); }} className="rounded-2xl">
               Cancelar
             </Button>
-            <Button onClick={handleCreateProject} disabled={!newProjectName.trim()} className="rounded-2xl">
-              Criar Projeto
+            <Button onClick={handleCreateProject} disabled={creating || !newProjectName.trim()} className="rounded-2xl">
+              {creating ? 'Criando…' : 'Criar Projeto'}
             </Button>
           </DialogFooter>
         </DialogContent>

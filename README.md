@@ -1,3 +1,9 @@
+## Code · Upload e Palco
+
+Os dois motores são mantidos em [code-engines](code-engines/README.md). Para preparar o ambiente, execute `npm ci --legacy-peer-deps` e `npm run dev`. Os scripts do npm instalam o pacote isolado e compilam os motores antes de iniciar o Vite ou executar `npm run build`. A primeira instalação acessa o registro npm e os arquivos de dependências do GitHub. Os repositórios de origem não são necessários.
+
+Na pasta do Code, escolha **Novo Projeto** e selecione Upload, Palco ou o editor anterior. A persistência de SB3 requer o contrato do `hub-api` e o bucket privado configurado no servidor. Para abrir arquivos locais sem conta ou bucket, rode `npm run dev -- --mode code-poc` e acesse `/experimentos/code`. Veja os [testes e limites](docs/migration/STATUS.md#incorporação-dos-motores).
+
 ## 🚀 DevOps & Containerization
 
 This is a Frontend application built with Vite, React, and TypeScript. It is containerized for deployment on AWS App Runner using a multi-stage Docker build.

@@ -1,0 +1,168 @@
+/*
+ * Painel deslizante de preview do código C++, visual igual ao CodePreview.tsx
+ * do hub-web: cartão branco flutuante que desliza a partir da borda direita
+ * (não é um modal com backdrop) e uma área de código escura com realce de
+ * sintaxe simples.
+ */
+@import "../../css/units.css";
+@import "../../css/z-index.css";
+
+.panel {
+    position: absolute;
+    right: -450px;
+    top: 107px;
+    bottom: 10px;
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    z-index: $z-index-card;
+    opacity: 0;
+    pointer-events: none;
+    transition: right 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.4s ease;
+}
+
+.panel[data-open="true"] {
+    right: 10px;
+    opacity: 1;
+    pointer-events: all;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+}
+
+.headerLeft {
+    display: flex;
+    align-items: center;
+}
+
+.statusDot {
+    color: #22c55e;
+    font-size: 0.6rem;
+    margin-right: 0.5rem;
+}
+
+.title {
+    margin: 0;
+    font-weight: normal;
+    font-size: 0.95rem;
+    color: #1e293b;
+}
+
+.languageBadge {
+    margin-left: 0.5rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: $form-radius;
+    background: #eef2f8;
+    color: #475569;
+    font-size: 0.7rem;
+    font-weight: normal;
+}
+
+.headerActions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.uploadButton {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid #d7e1ee;
+    border-radius: $form-radius;
+    background: #eef2f8;
+    color: #3b5bdb;
+    font-size: 0.8rem;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.uploadButton:hover {
+    background: #e3e9f4;
+}
+
+.copyButton {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid #e2e8f0;
+    border-radius: $form-radius;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.copyButton[data-copied="true"] {
+    background: #22c55e;
+    border-color: #22c55e;
+    color: white;
+}
+
+.closeButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border: 1px solid #e2e8f0;
+    border-radius: $form-radius;
+    background: #f1f5f9;
+    color: #64748b;
+    cursor: pointer;
+}
+
+.icon {
+    width: 0.9rem;
+    height: 0.9rem;
+}
+
+.codeArea {
+    flex: 1;
+    margin: 0 15px 15px;
+    padding: 1rem;
+    overflow: auto;
+    border-radius: 12px;
+    background: #1e293b;
+    color: #e2e8f0;
+    font-family: monospace;
+    font-size: 0.85rem;
+    white-space: pre-wrap;
+}
+
+.emptyMessage {
+    color: #64748b;
+}
+
+.errorMessage {
+    color: #f87171;
+}
+
+.needsBoardMessage {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    color: #94a3b8;
+}
+
+.needsBoardButton {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: $form-radius;
+    background: #3b5bdb;
+    color: white;
+    font: inherit;
+    font-weight: normal;
+    cursor: pointer;
+}

@@ -4,8 +4,13 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "engines:install": "node code-engines/install.cjs",
+    "engines:build": "node code-engines/build.cjs",
+    "predev": "node code-engines/build.cjs --dev",
     "dev": "vite",
+    "prebuild": "node code-engines/build.cjs",
     "build": "vite build",
+    "prebuild:dev": "node code-engines/build.cjs --dev",
     "build:dev": "vite build --mode development",
     "typecheck": "tsc -p tsconfig.app.json --noEmit",
     "lint": "eslint .",

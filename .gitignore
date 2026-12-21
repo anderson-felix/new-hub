@@ -8,6 +8,9 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
+.code-poc/
+/public/code-engines/
+/code-engines/.work/
 dist
 dist-ssr
 *.local

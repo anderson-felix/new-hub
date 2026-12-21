@@ -7,9 +7,9 @@ interface IParams {
   code: string;
 }
 
-type FuncType = (params: IParams) => Promise<ICompiledCode>;
+type FuncType = (params: IParams, signal?: AbortSignal) => Promise<ICompiledCode>;
 
-export const compileCode: FuncType = async (params) => {
-  const response = await api.post('/code/compile', params);
+export const compileCode: FuncType = async (params, signal) => {
+  const response = await api.post('/code/compile', params, {signal, timeout: 60000});
   return response.data;
 };

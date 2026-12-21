@@ -1,0 +1,339 @@
+@import "../../css/colors.css";
+@import "../../css/units.css";
+@import "../../css/z-index.css";
+
+/*
+ * Tudo aqui é @keyframes (com `both`), não `transition`.
+ *
+ * O react-modal monta o overlay/conteúdo já com a classe "afterOpen" no mesmo
+ * commit do React (ModalPortal.open: setState({isOpen}) -> callback
+ * setState({afterOpen})), então o navegador nunca chega a pintar o estado
+ * inicial - uma transition de opacity/transform simplesmente não roda, e o
+ * modal aparecia estático. Uma animação de entrada dispara na montagem, sem
+ * depender de dois frames pintados. As classes de saída (-closing) trocam o
+ * animation-name, o que reinicia a animação - por isso precisam vir DEPOIS das
+ * regras base neste arquivo (mesma especificidade, quem vem por último ganha).
+ */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: $z-index-modal;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Escurecer, não tingir. O $ui-modal-overlay do tema claro é o azul da
+       marca (motion-primary transparente) e pintava a tela inteira de azul
+       atrás do modal; um véu neutro deixa as fotos das placas serem a única
+       cor forte aqui. */
+    background-color: rgba(17, 24, 39, 0.55);
+    backdrop-filter: blur(4px);
+    animation: overlay-in 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 760px;
+    max-height: calc(100vh - 4rem);
+    margin: 2rem 1rem;
+    outline: none;
+    border-radius: 24px;
+    background: $ui-modal-background;
+    box-shadow: 0 32px 64px rgba(15, 23, 42, 0.28);
+    font-family: "Outfit", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    overflow-y: auto;
+    transform-origin: 50% 40%;
+    animation: dialog-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Sem nada extra na abertura: a animação de entrada já mora na classe base
+   (ver o comentário no topo). Existem só porque o react-modal exige as três
+   chaves quando className/overlayClassName vêm como objeto. */
+.modal-overlay-open,
+.modal-content-open {
+    animation-play-state: running;
+}
+
+.modal-overlay-closing {
+    animation: overlay-out 160ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+.modal-content-closing {
+    animation: dialog-out 160ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+/* Tamanho grande (ver connect-board-modal.jsx), mas mantendo o azul que o
+   botão já tinha em vez do cinza translúcido padrão. */
+.close-button {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    z-index: 1;
+    background-color: $looks-secondary;
+    box-shadow: none;
+}
+
+.close-button:hover {
+    background-color: $looks-secondary-dark;
+}
+
+[dir="rtl"] .close-button {
+    right: auto;
+    left: 1.25rem;
+}
+
+.header {
+    padding: 2.25rem 3.5rem 0 2.25rem;
+}
+
+.title {
+    margin: 0;
+    color: $ui-modal-foreground;
+    font-size: 1.6rem;
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+.intro {
+    margin: 0.5rem 0 0;
+    color: $text-primary;
+    font-size: 1rem;
+}
+
+/* Duas colunas pras quatro placas. Em tela estreita vira uma coluna só - o
+   card ainda funciona deitado porque a foto tem altura fixa. */
+.options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    padding: 1.75rem 2.25rem 2.25rem;
+}
+
+@media (max-width: 34rem) {
+    .options {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        padding: 1.75rem 3rem 0 1.75rem;
+    }
+}
+
+.option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem 1rem 1.25rem;
+    border: 1.5px solid rgba(15, 23, 42, 0.1);
+    border-radius: 16px;
+    background: $ui-modal-background;
+    cursor: pointer;
+    text-align: center;
+    font: inherit;
+    color: inherit;
+    animation: option-in 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    transition: border-color 150ms ease-out, background 150ms ease-out,
+        transform 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.option:nth-child(1) {
+    animation-delay: 70ms;
+}
+
+.option:nth-child(2) {
+    animation-delay: 120ms;
+}
+
+.option:nth-child(3) {
+    animation-delay: 170ms;
+}
+
+.option:nth-child(4) {
+    animation-delay: 220ms;
+}
+
+.option:hover {
+    border-color: $looks-secondary;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+}
+
+.option:focus-visible {
+    border-color: $looks-secondary;
+    outline: none;
+    box-shadow: 0 0 0 3px $looks-light-transparent;
+}
+
+.option:active {
+    transform: translateY(0) scale(0.97);
+    transition-duration: 80ms;
+}
+
+/* A placa escolhida "afunda" enquanto o modal sai, em vez de sumir junto com
+   as outras sem nenhum retorno do clique. */
+.option[data-picked="true"] {
+    animation: option-picked 220ms cubic-bezier(0.4, 0, 0.2, 1) both;
+    border-color: $looks-secondary;
+    background: $looks-light-transparent;
+}
+
+/* Altura fixa e FUNDO NENHUM: as quatro ilustrações têm proporções bem
+   diferentes (a PiBoard é quase quadrada, o Nano é comprido), então o que
+   alinha os cards é a caixa, não um quadro cinza atrás da foto. */
+.optionIllustration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 6.5rem;
+}
+
+.optionIcon {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.16));
+}
+
+.optionTitle {
+    font-weight: normal;
+    font-size: 1.05rem;
+    color: $ui-modal-foreground;
+}
+
+@keyframes overlay-in {
+    from {
+        opacity: 0;
+        backdrop-filter: blur(0px);
+    }
+
+    to {
+        opacity: 1;
+        backdrop-filter: blur(4px);
+    }
+}
+
+@keyframes overlay-out {
+    from {
+        opacity: 1;
+        backdrop-filter: blur(4px);
+    }
+
+    to {
+        opacity: 0;
+        backdrop-filter: blur(0px);
+    }
+}
+
+@keyframes dialog-in {
+    from {
+        opacity: 0;
+        transform: scale(0.94) translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes dialog-out {
+    from {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(0.96) translateY(6px);
+    }
+}
+
+@keyframes option-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes option-picked {
+    from {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(0.95);
+    }
+
+    to {
+        transform: scale(0.97);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modal-overlay,
+    .modal-overlay-open,
+    .modal-overlay-closing,
+    .modal-content,
+    .modal-content-open,
+    .modal-content-closing,
+    .option,
+    .option[data-picked="true"] {
+        transition: none;
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Passo de aviso: aparece no lugar da grade de placas quando a escolhida não
+   serve pra uma extensão que já está no projeto (ver connect-board-modal.jsx). */
+.warning-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 0.5rem 2.25rem 2.25rem;
+}
+
+.cancel-button {
+    padding: 0.6rem 1.25rem;
+    border: 1px solid rgba(15, 23, 42, 0.15);
+    border-radius: 999px;
+    background: white;
+    color: $text-primary;
+    font: inherit;
+    font-weight: normal;
+    cursor: pointer;
+    transition: background 150ms ease-out;
+}
+
+.cancel-button:hover {
+    background: rgba(15, 23, 42, 0.05);
+}
+
+/* Vermelho porque o que está do outro lado do clique é apagar blocos. */
+.confirm-button {
+    padding: 0.6rem 1.25rem;
+    border: none;
+    border-radius: 999px;
+    background: #dc2626;
+    color: white;
+    font: inherit;
+    font-weight: normal;
+    cursor: pointer;
+    transition: background 150ms ease-out;
+}
+
+.confirm-button:hover {
+    background: #b91c1c;
+}

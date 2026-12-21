@@ -1,0 +1,261 @@
+/*
+ * position: absolute (não height: 100%): o ancestral (.blocksWrapper do
+ * gui.css) cresce via flex-grow dentro de um pai flex, mas não tem uma
+ * altura CSS explícita própria — só o Blockly, que mede o espaço via JS,
+ * consegue preencher aquele container com height:100% puro. position:
+ * absolute + inset:0 ancora certo em qualquer container com
+ * position:relative (que .blocksWrapper já tem), independente disso.
+ */
+.wrapper {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.65rem 1rem;
+    background: white;
+    border-bottom: 1px solid #e2e8f0;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.environment {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.esp32LanguageToggle {
+    display: flex;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.25rem;
+    overflow: hidden;
+}
+
+.esp32LanguageButton {
+    padding: 0.35rem 0.75rem;
+    border: none;
+    background: white;
+    color: #64748b;
+    font-size: 0.8rem;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.esp32LanguageButton:not(:first-child) {
+    border-left: 1px solid #cbd5e1;
+}
+
+.esp32LanguageButton[data-active="true"] {
+    background: #2563eb;
+    color: white;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.copyButton {
+    padding: 0.45rem 1rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.25rem;
+    background: white;
+    color: #475569;
+    font-size: 0.85rem;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.copyButton:hover {
+    background: #f1f5f9;
+}
+
+.copyButton[data-copied="true"] {
+    background: #22c55e;
+    border-color: #22c55e;
+    color: white;
+}
+
+/* Compilar é ação secundária (o Upload continua sendo o botão cheio): mesmo
+   peso visual de "Copiar"/"Bibliotecas", com a borda azul pra destacar que é
+   uma ação de verdade no código, não um utilitário. */
+.compileButton {
+    padding: 0.45rem 1rem;
+    border: 1px solid #2563eb;
+    border-radius: 0.25rem;
+    background: white;
+    color: #2563eb;
+    font-size: 0.85rem;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.compileButton:hover:not(:disabled) {
+    background: #eff6ff;
+}
+
+.compileButton:disabled {
+    border-color: #cbd5e1;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+.compileStatus {
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 0.85rem;
+    line-height: 1.35;
+    animation: compile-status-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes compile-status-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .compileStatus {
+        animation: none;
+    }
+}
+
+.compileStatus[data-kind="success"] {
+    background: #ecfdf5;
+    color: #047857;
+}
+
+.compileStatus[data-kind="error"] {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.uploadButton {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 1.25rem;
+    border: none;
+    border-radius: 0.25rem;
+    background: #2563eb;
+    color: white;
+    font-size: 0.85rem;
+    font-weight: normal;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+}
+
+.uploadButton:hover {
+    background: #1d4ed8;
+}
+
+.uploadButton:disabled {
+    background: #93b4f0;
+    cursor: not-allowed;
+}
+
+.uploadIcon {
+    width: 1rem;
+    height: 1rem;
+}
+
+.librariesButton {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 1rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.25rem;
+    background: white;
+    color: #475569;
+    font-size: 0.85rem;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.librariesButton:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+}
+
+.librariesBadge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.1rem;
+    height: 1.1rem;
+    padding: 0 0.3rem;
+    border-radius: 999px;
+    background: #2563eb;
+    color: white;
+    font-size: 0.7rem;
+    font-weight: normal;
+    line-height: 1;
+}
+
+.libraryIcon {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+}
+
+.themeButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.25rem;
+    background: white;
+    color: #475569;
+    cursor: pointer;
+}
+
+.themeButton:hover {
+    background: #f1f5f9;
+}
+
+.themeIcon {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.editorArea {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    background: #282a36;
+}
+
+.editorArea[data-theme="light"] {
+    background: white;
+}
+
+/* CodeMirror define altura fixa (300px) por padrão; preenche o wrapper e
+   deixa o próprio CodeMirror rolar o conteúdo internamente. */
+.editorArea :global(.CodeMirror) {
+    height: 100%;
+    font-size: 0.9rem;
+}
+
+/* O addon de lint (highlightLines: true - ver text-code-editor.jsx) marca a
+   linha de erro com só 8% de opacidade por padrão (lint.css da lib) - quase
+   invisível, principalmente no tema escuro. Reforça pra ficar claramente
+   vermelho. */
+.editorArea :global(.CodeMirror-lint-line-error) {
+    background-color: rgba(239, 68, 68, 0.28);
+}

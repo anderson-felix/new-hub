@@ -4,10 +4,11 @@ FROM node:20-alpine AS builder
 WORKDIR /app
 
 # Copy package files
-COPY package.json bun.lockb ./
+COPY package.json package-lock.json ./
+COPY code-engines/package.json code-engines/package-lock.json code-engines/install.cjs ./code-engines/
 
 # Install dependencies
-RUN npm install --legacy-peer-deps
+RUN npm ci --legacy-peer-deps && npm run engines:install
 
 # Copy application source
 COPY . .

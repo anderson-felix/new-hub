@@ -1,0 +1,44 @@
+@import "../../css/colors.css";
+@import "../../css/units.css";
+
+.modal-content {
+    max-width: 420px;
+    margin-top: 60px;
+}
+
+.body {
+    background: $ui-white;
+    padding: 1.5rem;
+}
+
+.warning {
+    margin: 0 0 1.5rem;
+    color: $text-primary;
+}
+
+.button-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+.cancel-button {
+    padding: 0.6rem 1rem;
+    border: 1px solid $ui-black-transparent;
+    border-radius: $form-radius;
+    background: white;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+.confirm-button {
+    padding: 0.6rem 1rem;
+    border: none;
+    border-radius: $form-radius;
+    background: #dc2626;
+    color: white;
+    font: inherit;
+    font-weight: normal;
+    cursor: pointer;
+}

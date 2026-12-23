@@ -6,6 +6,7 @@
 import { STK, uploadConfig } from './serialConfig';
 import { EventEmitter } from './EventEmitter';
 import { delay } from './byteUtils';
+import { t } from '@/i18n';
 
 // ==========================================
 // 1. Definições de Tipos e Utilitários
@@ -43,7 +44,7 @@ class SerialConnection extends EventEmitter<SerialEvents> {
    * Inicia a conexão e o loop de leitura
    */
   public async open(baudRate: number) {
-    if (!this.port) throw new Error('Porta não definida');
+    if (!this.port) throw new Error(t('Porta não definida'));
 
     // Se já estiver aberto que não seja readable, tenta abrir
     if (!this.port.readable) {
@@ -85,7 +86,7 @@ class SerialConnection extends EventEmitter<SerialEvents> {
    * Envia dados brutos para a porta
    */
   public async write(data: Uint8Array) {
-    if (!this.writer) throw new Error('Writer não disponível');
+    if (!this.writer) throw new Error(t('Writer não disponível'));
     await this.writer.write(data);
   }
 
@@ -155,7 +156,7 @@ const waitForDeviceSync = (serial: SerialConnection, timeoutMs = 1000): Promise<
 
     const timer = setTimeout(() => {
       cleanup();
-      reject(new Error(`Timeout aguardando resposta do dispositivo (${timeoutMs}ms)`));
+      reject(new Error(t('Timeout aguardando resposta do dispositivo ({0}ms)', timeoutMs)));
     }, timeoutMs);
 
     function cleanup() {
@@ -272,7 +273,7 @@ export async function uploadFirmware(
       }
     }
 
-    if (!synced) throw new Error('FALHA DE SINCRONIZAÇÃO: A placa não respondeu.');
+    if (!synced) throw new Error(t('FALHA DE SINCRONIZAÇÃO: A placa não respondeu.'));
     onLog?.('✓ Placa Sincronizada!\n');
 
     // --- 3. Gravação ---

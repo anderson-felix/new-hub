@@ -6,6 +6,7 @@ import React from 'react';
 import Image from 'next/image';
 import { SpriteData } from '@/_base/domain/entities';
 import { ScratchAddButton } from '../shared/ScratchAddButton';
+import { t } from '@/i18n';
 
 interface SpriteGridProps {
   sprites: SpriteData[];
@@ -123,15 +124,15 @@ export function SpriteGrid({
 
       {/* Scratch-style Hover Menu for Adding Sprites */}
       <ScratchAddButton
-        mainLabel="Selecione um Ator"
-        mainTitle="Escolher um Ator"
+        mainLabel={t('Selecione um Ator')}
+        mainTitle={t('Escolher um Ator')}
         mainIcon="bi-person-plus-fill"
         onMainClick={() => openSpriteGallery()}
         items={[
-          { icon: 'bi-upload', title: 'Carregar Ator', onClick: () => spriteInputRef.current?.click() },
-          { icon: 'bi-stars', title: 'Surpresa', onClick: () => addSurpriseSprite() },
-          { icon: 'bi-brush', title: 'Pintar', onClick: () => openPaintEditor() },
-          { icon: 'bi-search', title: 'Procurar', onClick: () => openSpriteGallery() },
+          { icon: 'bi-upload', title: t('Carregar Ator'), onClick: () => spriteInputRef.current?.click() },
+          { icon: 'bi-stars', title: t('Surpresa'), onClick: () => addSurpriseSprite() },
+          { icon: 'bi-brush', title: t('Pintar'), onClick: () => openPaintEditor() },
+          { icon: 'bi-search', title: t('Procurar'), onClick: () => openSpriteGallery() },
         ]}
       />
 
@@ -155,7 +156,7 @@ export function SpriteGrid({
             }}
             style={{ fontSize: '13px', fontWeight: '500' }}
           >
-            duplicar
+            {t('duplicar')}
           </button>
           <div className="h-[1px] bg-gray-200 my-1"></div>
           <button
@@ -166,7 +167,7 @@ export function SpriteGrid({
             }}
             style={{ fontSize: '13px', fontWeight: '500' }}
           >
-            apagar
+            {t('apagar')}
           </button>
         </div>
       )}

@@ -31,6 +31,7 @@ import { BrainCircuit } from "lucide-react";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import BootstrapStyles from "@/components/BootstrapStyles";
 import { lazy, Suspense } from "react";
+import { t } from '@/i18n';
 
 const CodeProjectPage = lazy(() => import("./pages/CodeProjectPage"));
 
@@ -87,7 +88,7 @@ const router = createBrowserRouter(createRoutesFromElements(
         element={
           <MeusCodigosView
             title="Vision Lab"
-            subtitle="Organize seus modelos de inteligência artificial"
+            subtitle={t('Organize seus modelos de inteligência artificial')}
             icon={BrainCircuit}
           />
         }
@@ -127,7 +128,7 @@ const router = createBrowserRouter(createRoutesFromElements(
       <BootstrapStyles><Suspense fallback={null}><CodeProjectPage /></Suspense></BootstrapStyles>
     } />}
     <Route path="/code/:folderId/:projectId" element={
-      <BootstrapStyles><Suspense fallback={<p role="status">Carregando editor…</p>}><CodeProjectPage /></Suspense></BootstrapStyles>
+      <BootstrapStyles><Suspense fallback={<p role="status">{t('Carregando editor…')}</p>}><CodeProjectPage /></Suspense></BootstrapStyles>
     } />
     <Route path="/vision-lab/:folderId/:projectId" element={<BootstrapStyles><VisionLabPage /></BootstrapStyles>} />
 
@@ -140,7 +141,7 @@ const router = createBrowserRouter(createRoutesFromElements(
 ));
 
 const App = () => (
-  <ErrorBoundary fallbackTitle="Erro ao iniciar a aplicação PiCode">
+  <ErrorBoundary fallbackTitle={t('Erro ao iniciar a aplicação PiCode')}>
     <QueryClientProvider client={queryClient}>
       <UserProvider>
         <StudentAvatarProvider>

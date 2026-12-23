@@ -9,6 +9,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import * as Blockly from 'blockly/core';
 import { useProject } from '@/_base/context/ProjectContext';
+import { t } from '@/i18n';
 
 interface ListModalProps {
   isOpen: boolean;
@@ -34,7 +35,7 @@ export default function ListModal({ isOpen, onClose, workspace, isUploadMode }: 
   const handleConfirm = () => {
     const listName = name.trim();
     if (!listName) {
-      alert('Por favor, digite um nome para a lista.');
+      alert(t('Por favor, digite um nome para a lista.'));
       return;
     }
     if (!workspace) return;
@@ -43,7 +44,7 @@ export default function ListModal({ isOpen, onClose, workspace, isUploadMode }: 
     const created = addList(mode, listName, scope as 'global' | 'local');
 
     if (!created) {
-      alert(`Já existe uma lista com o nome "${listName}". Escolha um nome diferente.`);
+      alert(t('Já existe uma lista com o nome "{0}". Escolha um nome diferente.', listName));
       return;
     }
 
@@ -84,7 +85,7 @@ export default function ListModal({ isOpen, onClose, workspace, isUploadMode }: 
           >
             <h4 className="modal-title fw-bold" style={{ textShadow: '2px 2px 0px rgba(0,0,0,0.1)' }}>
               <i className="bi bi-list-ul me-2"></i>
-              Nova Lista
+              {t('Nova Lista')}
             </h4>
             <button type="button" className="btn-close btn-close-white" onClick={onClose} style={{ opacity: 1 }}></button>
           </div>
@@ -92,14 +93,14 @@ export default function ListModal({ isOpen, onClose, workspace, isUploadMode }: 
           <div className="modal-body p-4 bg-light">
             <div className="mb-4">
               <label className="form-label fw-bold text-secondary text-uppercase" style={{ fontSize: '0.9rem', letterSpacing: '1px' }}>
-                Nome da Lista:
+                {t('Nome da Lista:')}
               </label>
               <input
                 ref={inputRef}
                 type="text"
                 className="form-control form-control-lg border-2 shadow-sm"
                 style={{ borderRadius: '15px', color: '#333', fontWeight: 'bold' }}
-                placeholder="Minha Lista..."
+                placeholder={t('Minha Lista...')}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleConfirm()}
@@ -109,7 +110,7 @@ export default function ListModal({ isOpen, onClose, workspace, isUploadMode }: 
             {!isUploadMode && (
               <div className="mb-2">
                 <label className="form-label fw-bold text-secondary text-uppercase" style={{ fontSize: '0.9rem', letterSpacing: '1px' }}>
-                  Para quem?
+                  {t('Para quem?')}
                 </label>
                 <div className="d-flex gap-2">
                   <button
@@ -126,7 +127,7 @@ export default function ListModal({ isOpen, onClose, workspace, isUploadMode }: 
                     onClick={() => setScope('global')}
                   >
                     <i className="bi bi-globe2 me-2"></i>
-                    Para todos os atores
+                    {t('Para todos os atores')}
                   </button>
                   <button
                     type="button"
@@ -142,7 +143,7 @@ export default function ListModal({ isOpen, onClose, workspace, isUploadMode }: 
                     onClick={() => setScope('local')}
                   >
                     <i className="bi bi-person me-2"></i>
-                    Apenas para este ator
+                    {t('Apenas para este ator')}
                   </button>
                 </div>
               </div>
@@ -154,7 +155,7 @@ export default function ListModal({ isOpen, onClose, workspace, isUploadMode }: 
             style={{ borderBottomLeftRadius: '25px', borderBottomRightRadius: '25px' }}
           >
             <button type="button" className="btn btn-secondary px-4 fw-bold" onClick={onClose} style={{ borderRadius: '25px', minWidth: '120px' }}>
-              Cancelar
+              {t('Cancelar')}
             </button>
             <button
               type="button"
@@ -163,7 +164,7 @@ export default function ListModal({ isOpen, onClose, workspace, isUploadMode }: 
               style={{ borderRadius: '25px', minWidth: '150px', ...activeStyle }}
             >
               <i className="bi bi-check-lg me-2"></i>
-              CRIAR
+              {t('CRIAR')}
             </button>
           </div>
         </div>

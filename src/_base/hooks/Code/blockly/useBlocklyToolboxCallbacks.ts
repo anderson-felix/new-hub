@@ -13,6 +13,7 @@ import { RefObject } from 'react';
  */
 import * as Blockly from 'blockly/core';
 import { getProjectService } from '@/_base/services/code';
+import { tb } from '@/i18n/blocks';
 
 export interface ToolboxCallbackHandlers {
   setIsVarModalOpen: (open: boolean) => void;
@@ -85,14 +86,14 @@ export function registerToolboxCallbacks(workspace: Blockly.WorkspaceSvg, handle
 
     // Botão Criar
     const btnCreate = document.createElement('button');
-    btnCreate.setAttribute('text', 'Criar Variável');
+    btnCreate.setAttribute('text', tb('Criar Variável'));
     btnCreate.setAttribute('callbackKey', 'OPEN_VARIABLE_MODAL');
     xmlList.push(btnCreate);
 
     // Botão Apagar (Só mostra se houver variáveis)
     if (currentVars.length > 0) {
       const btnDelete = document.createElement('button');
-      btnDelete.setAttribute('text', 'Apagar Variável');
+      btnDelete.setAttribute('text', tb('Apagar Variável'));
       btnDelete.setAttribute('callbackKey', 'OPEN_VARIABLE_DELETE_MODAL');
       xmlList.push(btnDelete);
     }
@@ -235,14 +236,14 @@ export function registerToolboxCallbacks(workspace: Blockly.WorkspaceSvg, handle
 
     // Botão Criar Lista
     const btnCreate = document.createElement('button');
-    btnCreate.setAttribute('text', 'Criar Lista');
+    btnCreate.setAttribute('text', tb('Criar Lista'));
     btnCreate.setAttribute('callbackKey', 'OPEN_LIST_MODAL');
     xmlList.push(btnCreate);
 
     // Botão Apagar Lista (só se houver listas)
     if (currentLists.length > 0) {
       const btnDelete = document.createElement('button');
-      btnDelete.setAttribute('text', 'Apagar Lista');
+      btnDelete.setAttribute('text', tb('Apagar Lista'));
       btnDelete.setAttribute('callbackKey', 'OPEN_LIST_DELETE_MODAL');
       xmlList.push(btnDelete);
     }
@@ -515,7 +516,7 @@ export function registerToolboxCallbacks(workspace: Blockly.WorkspaceSvg, handle
     const xmlList: Element[] = [];
 
     const btnCreate = document.createElement('button');
-    btnCreate.setAttribute('text', 'Criar um Bloco');
+    btnCreate.setAttribute('text', tb('Criar um Bloco'));
     btnCreate.setAttribute('callbackKey', 'CREATE_MY_BLOCK_BTN');
     xmlList.push(btnCreate);
 

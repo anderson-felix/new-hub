@@ -10,6 +10,7 @@ import { useProject } from '@/_base/context/ProjectContext';
 import dynamic from 'next/dynamic';
 import { ScratchAddButton } from '../shared/ScratchAddButton';
 import { LoadingEditor } from '../shared/LoadingEditor';
+import { t } from '@/i18n';
 
 const PaintEditor = dynamic(() => import('./PaintEditor/index'), {
     ssr: false,
@@ -33,7 +34,7 @@ export default function BackdropEditor() {
     }, []);
 
     if (!activeSprite || activeSprite.id !== 'stage') {
-        return <div className="p-4 flex-1 h-full bg-white flex items-center justify-center text-gray-500">Nenhum cenário selecionado</div>;
+        return <div className="p-4 flex-1 h-full bg-white flex items-center justify-center text-gray-500">{t('Nenhum cenário selecionado')}</div>;
     }
 
     const handleUploadClick = () => fileInputRef.current?.click();
@@ -208,7 +209,7 @@ export default function BackdropEditor() {
                                             e.currentTarget.style.backgroundColor = 'white';
                                             e.currentTarget.style.color = '#575e75';
                                         }}
-                                        title="Excluir cenário"
+                                        title={t('Excluir cenário')}
                                     >
                                         <i className="bi bi-x-lg" style={{ fontSize: '8px' }}></i>
                                     </button>
@@ -218,7 +219,7 @@ export default function BackdropEditor() {
 
                         {(!activeSprite.costumes || activeSprite.costumes.length === 0) && (
                             <div className="text-gray-400 text-center py-4 text-xs w-full">
-                                Nenhum cenário.
+                                {t('Nenhum cenário.')}
                             </div>
                         )}
                     </div>
@@ -227,17 +228,17 @@ export default function BackdropEditor() {
                     <div style={{ position: 'absolute', bottom: 0, width: '100%', height: '80px', pointerEvents: 'none' }}>
                         <div style={{ pointerEvents: 'auto' }}>
                             <ScratchAddButton
-                                mainLabel="Escolha um Cenário"
-                                mainTitle="Escolher um Cenário"
+                                mainLabel={t('Escolha um Cenário')}
+                                mainTitle={t('Escolher um Cenário')}
                                 mainIcon="bi-image-fill"
                                 onMainClick={() => {}}
                                 center={true}
                                 alignLabel="right"
                                 items={[
-                                    { icon: 'bi-upload', title: 'Carregar Cenário', onClick: handleUploadClick },
-                                    { icon: 'bi-stars', title: 'Surpresa', onClick: () => {} },
-                                    { icon: 'bi-brush', title: 'Pintar', onClick: async () => { await addCostumeToSprite('stage'); } },
-                                    { icon: 'bi-search', title: 'Procurar', onClick: () => {} },
+                                    { icon: 'bi-upload', title: t('Carregar Cenário'), onClick: handleUploadClick },
+                                    { icon: 'bi-stars', title: t('Surpresa'), onClick: () => {} },
+                                    { icon: 'bi-brush', title: t('Pintar'), onClick: async () => { await addCostumeToSprite('stage'); } },
+                                    { icon: 'bi-search', title: t('Procurar'), onClick: () => {} },
                                 ]}
                             />
                             <input
@@ -259,7 +260,7 @@ export default function BackdropEditor() {
                                 key="stage"
                                 spriteId="stage"
                                 costumeId={activeCostumeId}
-                                costumeName={currentCostume?.name || 'Cenário'}
+                                costumeName={currentCostume?.name || t('Cenário')}
                                 initialUrl={currentCostume?.stageUrl || currentCostume?.url || activeSprite.costume || ''}
                                 isBackdrop={true}
                             />
@@ -269,7 +270,7 @@ export default function BackdropEditor() {
                     </div>
                 ) : (
                     <div className="flex-1 flex items-center justify-center bg-[#e9eef2] text-gray-500">
-                        Nenhum cenário selecionado.
+                        {t('Nenhum cenário selecionado.')}
                     </div>
                 )}
             </div>
@@ -287,7 +288,7 @@ export default function BackdropEditor() {
                         style={{ fontSize: '14px', fontWeight: '500' }}
                     >
                         <i className="bi bi-download"></i>
-                        Exportar
+                        {t('Exportar')}
                     </button>
                     <button
                         className="w-full text-left px-4 py-2 hover:bg-blue-50 text-slate-700 flex items-center gap-2 border-0 bg-transparent transition-colors"
@@ -299,7 +300,7 @@ export default function BackdropEditor() {
                         style={{ fontSize: '14px', fontWeight: '500' }}
                     >
                         <i className="bi bi-pencil"></i>
-                        Renomear
+                        {t('Renomear')}
                     </button>
                     <div className="h-[1px] bg-gray-100 my-1"></div>
                     <button
@@ -311,7 +312,7 @@ export default function BackdropEditor() {
                         style={{ fontSize: '14px', fontWeight: '500' }}
                     >
                         <i className="bi bi-trash"></i>
-                        Excluir
+                        {t('Excluir')}
                     </button>
                 </div>
             )}

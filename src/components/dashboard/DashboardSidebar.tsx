@@ -22,6 +22,7 @@ import { AvatarPreview } from '@/components/dashboard/student/AvatarCustomizer';
 import { formatCoin } from '@/_base/utils';
 
 import { useSelectedSchool } from '@/hooks/useSelectedSchool';
+import { t } from '@/i18n';
 
 interface Props {
   open: boolean;
@@ -71,7 +72,7 @@ const DashboardSidebar = ({ open, onClose, activeNav, onNavChange }: Props) => {
       : user?.metadata?.first_access
       ? Math.max(0, Math.floor((Date.now() - new Date(user.metadata.first_access).getTime()) / (1000 * 60 * 60 * 24)))
       : 0;
-  const schoolName = school?.display_name || user?.school_group?.display_name || 'Escola PiCode';
+  const schoolName = school?.display_name || user?.school_group?.display_name || t('Escola PiCode');
 
   return (
     <AnimatePresence>
@@ -96,7 +97,7 @@ const DashboardSidebar = ({ open, onClose, activeNav, onNavChange }: Props) => {
                 </div>
               )}
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-semibold text-foreground truncate">{user?.name ?? 'Convidado'}</p>
+                <p className="text-sm font-semibold text-foreground truncate">{user?.name ?? t('Convidado')}</p>
                 <p className="text-[11px] text-muted-foreground truncate leading-tight">
                   {isStudent ? schoolName : user?.email ?? schoolName}
                 </p>
@@ -114,7 +115,7 @@ const DashboardSidebar = ({ open, onClose, activeNav, onNavChange }: Props) => {
                 <div className="flex-1 flex items-center gap-2 px-3 py-2">
                   <Coins className="h-4 w-4 shrink-0 text-amber-500" />
                   <div className="min-w-0 leading-tight">
-                    <p className="text-[9px] font-medium uppercase tracking-wider text-muted-foreground">Saldo</p>
+                    <p className="text-[9px] font-medium uppercase tracking-wider text-muted-foreground">{t('Saldo')}</p>
                     <p className="truncate text-xs font-bold text-foreground">
                       {formatCoin(userCoins)}
                     </p>
@@ -124,9 +125,9 @@ const DashboardSidebar = ({ open, onClose, activeNav, onNavChange }: Props) => {
                 <div className="flex items-center gap-2 px-3 py-2">
                   <Flame className="h-4 w-4 shrink-0 text-rose-500" />
                   <div className="min-w-0 leading-tight">
-                    <p className="text-[9px] font-medium uppercase tracking-wider text-muted-foreground">Sequência</p>
+                    <p className="text-[9px] font-medium uppercase tracking-wider text-muted-foreground">{t('Sequência')}</p>
                     <p className="truncate text-xs font-bold text-foreground">
-                      {userStreak} dias
+                      {userStreak} {t('dias')}
                     </p>
                   </div>
                 </div>
@@ -137,7 +138,7 @@ const DashboardSidebar = ({ open, onClose, activeNav, onNavChange }: Props) => {
               <div className="mt-3 space-y-2 md:hidden">
                 {isMaster && schoolGroups.length > 0 && (
                   <div className="space-y-1">
-                    <label className="text-[10px] font-semibold text-muted-foreground uppercase">Rede</label>
+                    <label className="text-[10px] font-semibold text-muted-foreground uppercase">{t('Rede')}</label>
                     <select
                       value={selectedSchoolGroup?.id || ''}
                       onChange={(e) => changeSchoolGroup(e.target.value)}
@@ -151,7 +152,7 @@ const DashboardSidebar = ({ open, onClose, activeNav, onNavChange }: Props) => {
                 )}
                 {schools.length > 0 && (
                   <div className="space-y-1">
-                    <label className="text-[10px] font-semibold text-muted-foreground uppercase">Escola Ativa</label>
+                    <label className="text-[10px] font-semibold text-muted-foreground uppercase">{t('Escola Ativa')}</label>
                     <select
                       value={school?.hub_school_id || ''}
                       onChange={(e) => changeSchool(e.target.value)}
@@ -191,7 +192,7 @@ const DashboardSidebar = ({ open, onClose, activeNav, onNavChange }: Props) => {
                   }`}
                 >
                   <item.icon className="flex-shrink-0" style={{ width: 18, height: 18 }} />
-                  <span className="truncate">{item.label}</span>
+                  <span className="truncate">{t(item.label)}</span>
                   {item.badge && (
                     <span className="ml-auto w-2 h-2 rounded-full bg-destructive" />
                   )}

@@ -11,6 +11,7 @@
 
 import { useSerialLine } from '@/_base/hooks/Code/useSerialLine';
 import { useEffect, useMemo } from 'react';
+import { t } from '@/i18n';
 
 interface LuminosityModalProps {
   isOpen: boolean;
@@ -87,9 +88,9 @@ export default function LuminosityModal({ isOpen, onClose, onBack }: LuminosityM
                 <i className="bi bi-brightness-high-fill fs-5"></i>
               </div>
               <div>
-                <h5 className="modal-title fw-bold text-dark lh-1">Monitor de Luz</h5>
+                <h5 className="modal-title fw-bold text-dark lh-1">{t('Monitor de Luz')}</h5>
                 <small className="text-muted" style={{ fontSize: '0.75rem' }}>
-                  Intensidade luminosa ambiente
+                  {t('Intensidade luminosa ambiente')}
                 </small>
               </div>
             </div>
@@ -165,7 +166,7 @@ export default function LuminosityModal({ isOpen, onClose, onBack }: LuminosityM
               className="mt-2 fw-bold bg-white bg-opacity-25 d-inline-block px-3 py-1 rounded-pill"
               style={{ color: textColor, fontSize: '0.8rem' }}
             >
-              Valor Serial: {value}
+              {t('Valor Serial:')} {value}
             </div>
           </div>
 
@@ -183,11 +184,11 @@ export default function LuminosityModal({ isOpen, onClose, onBack }: LuminosityM
                 }}
               >
                 <i className="bi bi-play-circle-fill me-2"></i>
-                Iniciar
+                {t('Iniciar')}
               </button>
             ) : (
               <button className="btn btn-outline-danger rounded-pill px-5 fw-bold" onClick={disconnect}>
-                Parar
+                {t('Parar')}
               </button>
             )}
           </div>

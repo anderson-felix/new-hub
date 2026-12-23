@@ -3,6 +3,7 @@
  */
 import {Transport, ESPLoader} from 'esptool-js';
 import {translateEsptoolError} from './esptool-errors';
+import uiText from '../ui-text';
 
 const FIRMWARE_FLASH_ADDRESS = 0x1000;
 const ESP32_ROM_BAUD_RATE = 115200;
@@ -21,8 +22,10 @@ const textEncoder = new TextEncoder();
 const FIRMWARE_URL = process.env.MICROPYTHON_FIRMWARE_URL ||
     `${process.env.ROOT || ''}firmware/esp32-micropython.bin`;
 
-const FIRMWARE_MISSING_MESSAGE = 'O arquivo de firmware do MicroPython não foi encontrado em ' +
-    '"static/firmware/esp32-micropython.bin" (ou MICROPYTHON_FIRMWARE_URL).';
+const FIRMWARE_MISSING_MESSAGE = uiText(
+    'O arquivo de firmware do MicroPython não foi encontrado em ' +
+    '"static/firmware/esp32-micropython.bin" (ou MICROPYTHON_FIRMWARE_URL).'
+);
 
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 

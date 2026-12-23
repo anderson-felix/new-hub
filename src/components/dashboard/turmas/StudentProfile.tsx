@@ -32,6 +32,7 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
+import { t } from '@/i18n';
 
 interface Props {
   onBack?: () => void;
@@ -68,7 +69,7 @@ export const StudentProfile = ({ onBack }: Props) => {
       })
       .catch((err) => {
         console.error('Erro ao buscar dados do estudante:', err);
-        toast.error('Não foi possível carregar o perfil do aluno.');
+        toast.error(t('Não foi possível carregar o perfil do aluno.'));
       })
       .finally(() => {
         if (mounted) setLoading(false);
@@ -112,7 +113,7 @@ export const StudentProfile = ({ onBack }: Props) => {
     if (!student || !coinModalMode) return;
     const val = Number(coinAmount);
     if (isNaN(val) || val <= 0) {
-      toast.error('Informe um valor numérico válido maior que zero.');
+      toast.error(t('Informe um valor numérico válido maior que zero.'));
       return;
     }
 
@@ -123,7 +124,7 @@ export const StudentProfile = ({ onBack }: Props) => {
       newBalance = currentBalance + val;
     } else {
       if (val > currentBalance) {
-        toast.error('O valor a descontar não pode ultrapassar o saldo atual do aluno.');
+        toast.error(t('O valor a descontar não pode ultrapassar o saldo atual do aluno.'));
         return;
       }
       newBalance = Math.max(0, currentBalance - val);
@@ -134,13 +135,13 @@ export const StudentProfile = ({ onBack }: Props) => {
       const updated = await updateStudentData(student.id, newBalance);
       setStudent((prev) => (prev ? { ...prev, ...updated } : prev));
       toast.success(
-        `Moedas ${coinModalMode === 'add' ? 'creditadas' : 'descontadas'} com sucesso!`
+        coinModalMode === 'add' ? t('Moedas creditadas com sucesso!') : t('Moedas descontadas com sucesso!')
       );
       setCoinModalMode(null);
       setCoinAmount('');
     } catch (err) {
       console.error('Erro ao atualizar moedas do aluno:', err);
-      toast.error('Erro ao atualizar saldo de moedas.');
+      toast.error(t('Erro ao atualizar saldo de moedas.'));
     } finally {
       setIsUpdatingCoins(false);
     }
@@ -150,24 +151,24 @@ export const StudentProfile = ({ onBack }: Props) => {
   const handleRedefinePassword = async () => {
     if (!student) return;
     if (newPassword.length < 8) {
-      toast.error('A senha deve conter no mínimo 8 caracteres.');
+      toast.error(t('A senha deve conter no mínimo 8 caracteres.'));
       return;
     }
     if (newPassword !== confirmPassword) {
-      toast.error('As senhas não coincidem.');
+      toast.error(t('As senhas não coincidem.'));
       return;
     }
 
     setIsUpdatingPassword(true);
     try {
       await redefineStudentPassword(student.id, newPassword);
-      toast.success('Senha redefinida com sucesso!');
+      toast.success(t('Senha redefinida com sucesso!'));
       setPasswordModalOpen(false);
       setNewPassword('');
       setConfirmPassword('');
     } catch (err) {
       console.error('Erro ao redefinir senha do aluno:', err);
-      toast.error('Erro ao redefinir senha.');
+      toast.error(t('Erro ao redefinir senha.'));
     } finally {
       setIsUpdatingPassword(false);
     }
@@ -182,7 +183,7 @@ export const StudentProfile = ({ onBack }: Props) => {
     return (
       <div className="flex flex-col items-center justify-center py-24 gap-3">
         <Loader2 className="w-8 h-8 text-primary animate-spin" />
-        <p className="text-sm text-muted-foreground font-semibold">Carregando dados do aluno...</p>
+        <p className="text-sm text-muted-foreground font-semibold">{t('Carregando dados do aluno...')}</p>
       </div>
     );
   }
@@ -190,12 +191,12 @@ export const StudentProfile = ({ onBack }: Props) => {
   if (!student) {
     return (
       <div className="glass-card p-12 text-center rounded-2xl border border-border bg-card space-y-4">
-        <p className="text-muted-foreground font-semibold">Aluno não encontrado.</p>
+        <p className="text-muted-foreground font-semibold">{t('Aluno não encontrado.')}</p>
         <button
           onClick={handleBack}
           className="px-5 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-bold shadow-md hover:brightness-105"
         >
-          Voltar
+          {t('Voltar')}
         </button>
       </div>
     );
@@ -216,12 +217,12 @@ export const StudentProfile = ({ onBack }: Props) => {
           <button
             onClick={handleBack}
             className="p-2.5 rounded-xl border border-border/70 bg-card hover:bg-accent text-foreground transition-colors"
-            title="Voltar"
+            title={t('Voltar')}
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
           <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-            Perfil do Aluno
+            {t('Perfil do Aluno')}
           </span>
         </div>
 
@@ -245,7 +246,7 @@ export const StudentProfile = ({ onBack }: Props) => {
                 {student.name}
               </h1>
               <p className="text-xs text-muted-foreground mt-0.5">
-                @{student.username || student.id} • {student.email || 'Email não cadastrado'}
+                @{student.username || student.id} • {student.email || t('Email não cadastrado')}
               </p>
             </div>
           </div>
@@ -262,7 +263,7 @@ export const StudentProfile = ({ onBack }: Props) => {
               {/* + Button */}
               <button
                 type="button"
-                title="Creditar moedas"
+                title={t('Creditar moedas')}
                 onClick={() => {
                   setCoinModalMode('add');
                   setCoinAmount('');
@@ -275,7 +276,7 @@ export const StudentProfile = ({ onBack }: Props) => {
               {/* - Button */}
               <button
                 type="button"
-                title="Descontar moedas"
+                title={t('Descontar moedas')}
                 disabled={currentCoins <= 0}
                 onClick={() => {
                   setCoinModalMode('remove');
@@ -294,7 +295,7 @@ export const StudentProfile = ({ onBack }: Props) => {
               className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border/80 bg-card hover:bg-accent text-foreground text-xs font-bold transition-all shadow-sm"
             >
               <KeyRound className="w-4 h-4 text-primary" />
-              <span>Resetar Senha</span>
+              <span>{t('Resetar Senha')}</span>
             </button>
           </div>
         </div>
@@ -309,7 +310,7 @@ export const StudentProfile = ({ onBack }: Props) => {
               <div className="w-8 h-8 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-500">
                 <UsersIcon className="w-4 h-4" />
               </div>
-              <h3 className="font-bold text-foreground text-base">Grupos do Aluno</h3>
+              <h3 className="font-bold text-foreground text-base">{t('Grupos do Aluno')}</h3>
             </div>
 
             <div className="space-y-2">
@@ -323,14 +324,14 @@ export const StudentProfile = ({ onBack }: Props) => {
                     {group.display_name}
                   </span>
                   <span className="text-[10px] font-semibold text-muted-foreground bg-muted px-2 py-0.5 rounded-md">
-                    Ver Grupo →
+                    {t('Ver Grupo →')}
                   </span>
                 </Link>
               ))}
 
               {(student.groups || []).length === 0 && (
                 <p className="text-xs text-muted-foreground italic text-center py-6">
-                  Aluno não participa de nenhum grupo ativo.
+                  {t('Aluno não participa de nenhum grupo ativo.')}
                 </p>
               )}
             </div>
@@ -343,8 +344,8 @@ export const StudentProfile = ({ onBack }: Props) => {
                 <TrendingUp className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="font-bold text-foreground text-base">Habilidades em Destaque</h3>
-                <p className="text-[11px] text-muted-foreground">Critérios com nota 3 ou superior</p>
+                <h3 className="font-bold text-foreground text-base">{t('Habilidades em Destaque')}</h3>
+                <p className="text-[11px] text-muted-foreground">{t('Critérios com nota 3 ou superior')}</p>
               </div>
             </div>
 
@@ -360,7 +361,7 @@ export const StudentProfile = ({ onBack }: Props) => {
 
               {skills.length === 0 && (
                 <p className="text-xs text-muted-foreground italic py-4">
-                  Nenhuma habilidade avaliada com nota satisfatória ainda.
+                  {t('Nenhuma habilidade avaliada com nota satisfatória ainda.')}
                 </p>
               )}
             </div>
@@ -373,8 +374,8 @@ export const StudentProfile = ({ onBack }: Props) => {
                 <TrendingDown className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="font-bold text-foreground text-base">Pontos de Atenção</h3>
-                <p className="text-[11px] text-muted-foreground">Critérios com nota inferior a 3</p>
+                <h3 className="font-bold text-foreground text-base">{t('Pontos de Atenção')}</h3>
+                <p className="text-[11px] text-muted-foreground">{t('Critérios com nota inferior a 3')}</p>
               </div>
             </div>
 
@@ -390,7 +391,7 @@ export const StudentProfile = ({ onBack }: Props) => {
 
               {difficulties.length === 0 && (
                 <p className="text-xs text-muted-foreground italic py-4">
-                  Nenhum ponto de atenção crítico registrado.
+                  {t('Nenhum ponto de atenção crítico registrado.')}
                 </p>
               )}
             </div>
@@ -406,9 +407,9 @@ export const StudentProfile = ({ onBack }: Props) => {
               <div className="w-12 h-12 rounded-2xl bg-muted/60 flex items-center justify-center text-muted-foreground mb-3">
                 <Target className="w-6 h-6" />
               </div>
-              <h3 className="font-bold text-base text-foreground">Sem histórico de avaliações</h3>
+              <h3 className="font-bold text-base text-foreground">{t('Sem histórico de avaliações')}</h3>
               <p className="text-xs text-muted-foreground mt-1 max-w-sm">
-                Assim que o professor registrar avaliações quinzenais para este aluno, o gráfico de evolução por habilidade aparecerá aqui.
+                {t('Assim que o professor registrar avaliações quinzenais para este aluno, o gráfico de evolução por habilidade aparecerá aqui.')}
               </p>
             </div>
           )}
@@ -431,10 +432,10 @@ export const StudentProfile = ({ onBack }: Props) => {
               </div>
               <div>
                 <DialogTitle>
-                  {coinModalMode === 'add' ? 'Creditar Moedas' : 'Descontar Moedas'}
+                  {coinModalMode === 'add' ? t('Creditar Moedas') : t('Descontar Moedas')}
                 </DialogTitle>
                 <DialogDescription>
-                  Saldo atual: {formatCoin(currentCoins)}
+                  {t('Saldo atual:')} {formatCoin(currentCoins)}
                 </DialogDescription>
               </div>
             </div>
@@ -443,14 +444,14 @@ export const StudentProfile = ({ onBack }: Props) => {
           <div className="space-y-4 py-2">
             <div className="space-y-1.5">
               <label className="text-xs font-bold text-foreground">
-                Quantidade de Moedas ({coinModalMode === 'add' ? 'a adicionar' : 'a subtrair'})
+                {t('Quantidade de Moedas (')}{coinModalMode === 'add' ? t('a adicionar') : t('a subtrair')})
               </label>
               <Input
                 type="number"
                 min="0.01"
                 step="0.01"
                 autoFocus
-                placeholder="Ex: 10.00"
+                placeholder={t('Ex: 10.00')}
                 value={coinAmount}
                 onChange={(e) => setCoinAmount(e.target.value)}
                 className="h-11 rounded-xl text-base font-bold"
@@ -465,7 +466,7 @@ export const StudentProfile = ({ onBack }: Props) => {
               onClick={() => setCoinModalMode(null)}
               className="px-4 py-2 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-accent"
             >
-              Cancelar
+              {t('Cancelar')}
             </button>
             <button
               type="button"
@@ -480,10 +481,10 @@ export const StudentProfile = ({ onBack }: Props) => {
               {isUpdatingCoins ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Atualizando...</span>
+                  <span>{t('Atualizando...')}</span>
                 </>
               ) : (
-                <span>Confirmar</span>
+                <span>{t('Confirmar')}</span>
               )}
             </button>
           </DialogFooter>
@@ -499,9 +500,9 @@ export const StudentProfile = ({ onBack }: Props) => {
                 <KeyRound className="w-5 h-5" />
               </div>
               <div>
-                <DialogTitle>Resetar Senha do Aluno</DialogTitle>
+                <DialogTitle>{t('Resetar Senha do Aluno')}</DialogTitle>
                 <DialogDescription>
-                  Defina uma nova senha de acesso para {student.name}
+                  {t('Defina uma nova senha de acesso para')} {student.name}
                 </DialogDescription>
               </div>
             </div>
@@ -509,10 +510,10 @@ export const StudentProfile = ({ onBack }: Props) => {
 
           <div className="space-y-3 py-2">
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-foreground">Nova Senha (mínimo 8 caracteres)</label>
+              <label className="text-xs font-bold text-foreground">{t('Nova Senha (mínimo 8 caracteres)')}</label>
               <Input
                 type="password"
-                placeholder="Digite a nova senha"
+                placeholder={t('Digite a nova senha')}
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 className="h-10 rounded-xl text-sm font-medium"
@@ -520,10 +521,10 @@ export const StudentProfile = ({ onBack }: Props) => {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-foreground">Confirmar Nova Senha</label>
+              <label className="text-xs font-bold text-foreground">{t('Confirmar Nova Senha')}</label>
               <Input
                 type="password"
-                placeholder="Repita a nova senha"
+                placeholder={t('Repita a nova senha')}
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 className="h-10 rounded-xl text-sm font-medium"
@@ -538,7 +539,7 @@ export const StudentProfile = ({ onBack }: Props) => {
               onClick={() => setPasswordModalOpen(false)}
               className="px-4 py-2 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-accent"
             >
-              Cancelar
+              {t('Cancelar')}
             </button>
             <button
               type="button"
@@ -549,10 +550,10 @@ export const StudentProfile = ({ onBack }: Props) => {
               {isUpdatingPassword ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Salvando...</span>
+                  <span>{t('Salvando...')}</span>
                 </>
               ) : (
-                <span>Atualizar Senha</span>
+                <span>{t('Atualizar Senha')}</span>
               )}
             </button>
           </DialogFooter>

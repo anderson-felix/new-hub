@@ -1,6 +1,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { DirectionPicker } from '../blockly/DirectionPicker';
 import { SpriteData } from '@/_base/domain/entities';
+import { t } from '@/i18n';
 
 interface SpritePropertiesPanelProps {
   displaySprite: SpriteData;
@@ -53,7 +54,7 @@ export function SpritePropertiesPanel({ displaySprite, updateSprite }: SpritePro
       <div className="d-flex align-items-center gap-2 mb-2">
         <div className="d-flex align-items-center gap-1 flex-grow-1 overflow-hidden">
           <span className=" text-secondary text-truncate" style={{ minWidth: '35px' }}>
-            Ator
+            {t('Ator')}
           </span>
           <input
             type="text"
@@ -100,7 +101,7 @@ export function SpritePropertiesPanel({ displaySprite, updateSprite }: SpritePro
 
       <div className="d-flex align-items-center justify-content-between gap-1 flex-wrap">
         <div className="d-flex align-items-center gap-1">
-          <span className=" text-secondary">Mostrar</span>
+          <span className=" text-secondary">{t('Mostrar')}</span>
           <div className="btn-group btn-group-sm">
             <button
               className={`btn ${displaySprite.visible ? 'btn-primary-subtle border-primary' : 'btn-outline-secondary'}`}
@@ -120,7 +121,7 @@ export function SpritePropertiesPanel({ displaySprite, updateSprite }: SpritePro
         </div>
 
         <div className="d-flex align-items-center gap-1">
-          <span className=" text-secondary">Tamanho</span>
+          <span className=" text-secondary">{t('Tamanho')}</span>
           <input
             type="number"
             className="form-control form-control-sm text-center px-1"
@@ -138,7 +139,7 @@ export function SpritePropertiesPanel({ displaySprite, updateSprite }: SpritePro
         </div>
 
         <div className="d-flex align-items-center gap-1 pe-1 position-relative">
-          <span className=" text-secondary">Direção</span>
+          <span className=" text-secondary">{t('Direção')}</span>
           <input
             ref={directionInputRef}
             type="number"

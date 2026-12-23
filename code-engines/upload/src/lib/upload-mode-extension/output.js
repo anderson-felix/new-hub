@@ -11,6 +11,7 @@ import formatMessage from 'format-message';
 import BlockType from 'scratch-vm/src/extension-support/block-type';
 import ArgumentType from 'scratch-vm/src/extension-support/argument-type';
 import {getActivePins, getActiveFeatures} from './active-board';
+import uiText from '../ui-text';
 
 const EXTENSION_ID = 'uploadOutput';
 
@@ -150,8 +151,8 @@ class UploadOutputExtension {
                 digitalState: {
                     acceptReporters: false,
                     items: [
-                        {text: 'alto', value: 'HIGH'},
-                        {text: 'baixo', value: 'LOW'}
+                        {text: uiText('alto'), value: 'HIGH'},
+                        {text: uiText('baixo'), value: 'LOW'}
                     ]
                 },
                 motorMenu: {
@@ -173,7 +174,7 @@ class UploadOutputExtension {
                     items: [
                         {text: 'A', value: 'MOTOR_A'},
                         {text: 'B', value: 'MOTOR_B'},
-                        {text: 'A e B', value: 'MOTOR_AB'}
+                        {text: uiText('A e B'), value: 'MOTOR_AB'}
                     ]
                 }
             }

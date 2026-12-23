@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { UserX, Coins, ChevronRight } from 'lucide-react';
 import { Turma } from './turmasData';
 import { formatCoin } from '@/_base/utils';
+import { t } from '@/i18n';
 
 interface Props {
   turma: Turma;
@@ -20,7 +21,7 @@ const StudentsTab = ({ turma }: Props) => {
     return (
       <div className="glass-card p-12 flex flex-col items-center justify-center text-center rounded-2xl border border-border/70 bg-card">
         <UserX className="w-12 h-12 text-muted-foreground/40 mb-3" />
-        <p className="text-base font-semibold text-foreground">Nenhum aluno cadastrado nesta turma</p>
+        <p className="text-base font-semibold text-foreground">{t('Nenhum aluno cadastrado nesta turma')}</p>
       </div>
     );
   }
@@ -35,7 +36,7 @@ const StudentsTab = ({ turma }: Props) => {
     >
       {students.map((student, i) => {
         const groupsList: string[] = (student.groups || []).map((g: any) =>
-          typeof g === 'string' ? g : g.display_name || g.name || 'Grupo'
+          typeof g === 'string' ? g : g.display_name || g.name || t('Grupo')
         );
 
         return (

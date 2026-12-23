@@ -1,5 +1,6 @@
 import React from 'react';
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
+import { t } from '@/i18n';
 
 export interface IDailySkillAverage {
   date: string;
@@ -28,8 +29,8 @@ export const ClassSkillChart: React.FC<IClassSkillChartProps> = ({ skillName, da
             <XAxis dataKey="date" tick={{ fontSize: 11 }} axisLine={{ stroke: '#A0AEC0' }} />
             <YAxis domain={[0, 5]} ticks={[0, 1, 2, 3, 4, 5]} tick={{ fontSize: 11 }} axisLine={{ stroke: '#A0AEC0' }} />
             <Tooltip
-              formatter={(value: any) => [`${Number(value).toFixed(2)}`, 'Média']}
-              labelFormatter={(label) => `Data: ${label}`}
+              formatter={(value: any) => [`${Number(value).toFixed(2)}`, t('Média')]}
+              labelFormatter={(label) => t('Data: {0}', label)}
               contentStyle={{
                 backgroundColor: 'hsl(var(--card))',
                 borderColor: 'hsl(var(--border))',

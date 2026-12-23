@@ -10,6 +10,7 @@
 
 import { useSerialLine } from '@/_base/hooks/Code/useSerialLine';
 import { useEffect, useMemo } from 'react';
+import { t } from '@/i18n';
 
 interface HumidityModalProps {
   isOpen: boolean;
@@ -59,9 +60,9 @@ export default function HumidityModal({ isOpen, onClose, onBack }: HumidityModal
                 <i className="bi bi-droplet-fill fs-5"></i>
               </div>
               <div>
-                <h5 className="modal-title fw-bold text-dark lh-1">Monitor de Umidade</h5>
+                <h5 className="modal-title fw-bold text-dark lh-1">{t('Monitor de Umidade')}</h5>
                 <small className="text-muted" style={{ fontSize: '0.75rem' }}>
-                  Nível de água e umidade do solo
+                  {t('Nível de água e umidade do solo')}
                 </small>
               </div>
             </div>
@@ -140,7 +141,7 @@ export default function HumidityModal({ isOpen, onClose, onBack }: HumidityModal
             </div>
 
             {/* RAW VALUE */}
-            <div className="text-muted small fw-bold bg-light d-inline-block px-3 py-1 rounded-pill">Entrada Analógica: {value}</div>
+            <div className="text-muted small fw-bold bg-light d-inline-block px-3 py-1 rounded-pill">{t('Entrada Analógica:')} {value}</div>
           </div>
 
           {/* FOOTER */}
@@ -157,11 +158,11 @@ export default function HumidityModal({ isOpen, onClose, onBack }: HumidityModal
                   }}
                 >
                   <i className="bi bi-play-circle-fill me-2"></i>
-                  Iniciar
+                  {t('Iniciar')}
                 </button>
               ) : (
                 <button className="btn btn-outline-danger px-5 rounded-pill fw-bold" onClick={disconnect}>
-                  Parar
+                  {t('Parar')}
                 </button>
               )}
             </div>

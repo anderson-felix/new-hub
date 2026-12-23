@@ -14,6 +14,7 @@ import { MLExtensionModal } from '../ml/MLExtensionModal';
 import { useProject } from '@/_base/context/ProjectContext';
 import { useFirmware } from '@/_base/context/FirmwareContext';
 import { ITMModel } from '@/_base/domain/entities';
+import { t } from '@/i18n';
 
 type InputTab = 'webcam' | 'arquivo';
 
@@ -121,13 +122,13 @@ export default function MLMonitorModal({ isOpen, onClose, onBack }: MLMonitorMod
   // --- Inicialização de Modelo & Câmera ---
   const startMonitoring = async () => {
     if (!isOpen || !activeUploadMLModel) {
-      if (!activeUploadMLModel) setCameraError('Nenhum modelo carregado no projeto.');
+      if (!activeUploadMLModel) setCameraError(t('Nenhum modelo carregado no projeto.'));
       return;
     }
 
     // Verifica se a placa está conectada para o modo Upload
     if (!isSerialConnected) {
-      setCameraError('A placa não está conectada. Conecte a placa primeiro para enviar os dados.');
+      setCameraError(t('A placa não está conectada. Conecte a placa primeiro para enviar os dados.'));
       return;
     }
 
@@ -155,9 +156,9 @@ export default function MLMonitorModal({ isOpen, onClose, onBack }: MLMonitorMod
           fetch(activeUploadMLModel.modelBinUrl),
         ]);
         if (!modelResponse.ok)
-          throw new Error(`Falha ao baixar model.json (HTTP ${modelResponse.status})`);
+          throw new Error(t('Falha ao baixar model.json (HTTP {0})', modelResponse.status));
         if (!binResponse.ok)
-          throw new Error(`Falha ao baixar weights.bin (HTTP ${binResponse.status})`);
+          throw new Error(t('Falha ao baixar weights.bin (HTTP {0})', binResponse.status));
 
         const modelJson = await modelResponse.json();
         const weightData = await binResponse.arrayBuffer();
@@ -190,7 +191,7 @@ export default function MLMonitorModal({ isOpen, onClose, onBack }: MLMonitorMod
       loop(); // Iniciar predição (com a fonte baseada na aba)
     } catch (err: unknown) {
       console.error('Erro ao iniciar ML:', err);
-      const msg = err instanceof Error ? err.message : 'Erro ao carregar modelo ou câmera';
+      const msg = err instanceof Error ? err.message : t('Erro ao carregar modelo ou câmera');
       setCameraError(msg);
       setModelLoading(false);
       setIsMonitoring(false);
@@ -222,7 +223,7 @@ export default function MLMonitorModal({ isOpen, onClose, onBack }: MLMonitorMod
             const data = preds.dataSync() as Float32Array;
 
             formattedData = Array.from(data).map((val: number, i: number) => ({
-              label: labelsRef.current[i] || `Classe ${i}`,
+              label: labelsRef.current[i] || t('Classe {0}', i),
               value: Number((val * 100).toFixed(1)),
             }));
           });
@@ -312,9 +313,9 @@ export default function MLMonitorModal({ isOpen, onClose, onBack }: MLMonitorMod
                 <i className="bi bi-eye-fill fs-5"></i>
               </div>
               <div>
-                <h5 className="modal-title fw-bold text-dark lh-1">Câmera de IA</h5>
+                <h5 className="modal-title fw-bold text-dark lh-1">{t('Câmera de IA')}</h5>
                 <small className="text-muted" style={{ fontSize: '0.75rem' }}>
-                  Visão Computacional e Inteligência Artificial
+                  {t('Visão Computacional e Inteligência Artificial')}
                 </small>
               </div>
             </div>
@@ -342,16 +343,16 @@ export default function MLMonitorModal({ isOpen, onClose, onBack }: MLMonitorMod
                       borderRadius: '4px',
                     }}
                   >
-                    {tab === 'webcam' ? 'Webcam' : 'Arquivo'}
+                    {tab === 'webcam' ? 'Webcam' : t('Arquivo')}
                   </button>
                 ))}
               </div>
               <button
                 className="btn btn-sm btn-outline-primary px-3 rounded-pill fw-bold"
                 onClick={() => setIsModelSelectorOpen(true)}
-                title="Trocar ou escolher um modelo Picode Hub"
+                title={t('Trocar ou escolher um modelo Picode Hub')}
               >
-                <i className="bi bi-box-seam me-1"></i> Modelo
+                <i className="bi bi-box-seam me-1"></i> {t('Modelo')}
               </button>
               <button
                 className="btn btn-sm px-2 py-1"
@@ -395,7 +396,7 @@ export default function MLMonitorModal({ isOpen, onClose, onBack }: MLMonitorMod
                     <div className="position-absolute top-50 start-50 translate-middle text-center font-monospace" style={{ zIndex: 10 }}>
                       <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
                       <span className={modelLoading ? 'text-info' : 'text-warning'}>
-                        {modelLoading ? '// Carregando modelo...' : '// Ligando câmera...'}
+                        {modelLoading ? t('// Carregando modelo...') : t('// Ligando câmera...')}
                       </span>
                     </div>
                   )}
@@ -419,7 +420,7 @@ export default function MLMonitorModal({ isOpen, onClose, onBack }: MLMonitorMod
                       <img
                         ref={fileImgRef}
                         src={uploadedImageUrl}
-                        alt="Upload IA"
+                        alt={t('Upload IA')}
                         onLoad={handleFileImageLoad}
                         className="h-100 w-100 object-fit-contain"
                         crossOrigin="anonymous"
@@ -431,7 +432,7 @@ export default function MLMonitorModal({ isOpen, onClose, onBack }: MLMonitorMod
                       )}
                       <div className="position-absolute bottom-0 end-0 p-2 opacity-75">
                         <button onClick={() => fileInputRef.current?.click()} className="btn btn-sm btn-dark bg-opacity-75 rounded border-0">
-                          <i className="bi bi-arrow-repeat me-1"></i>Trocar
+                          <i className="bi bi-arrow-repeat me-1"></i>{t('Trocar')}
                         </button>
                       </div>
                     </>
@@ -441,7 +442,7 @@ export default function MLMonitorModal({ isOpen, onClose, onBack }: MLMonitorMod
                       className="btn btn-outline-secondary rounded-4 border-2 border-secondary d-flex flex-column align-items-center p-3"
                     >
                       <i className="bi bi-cloud-upload fs-2 mb-1"></i>
-                      <span className="font-monospace small text-uppercase fw-bold">Escolher Imagem</span>
+                      <span className="font-monospace small text-uppercase fw-bold">{t('Escolher Imagem')}</span>
                     </button>
                   )}
                   <input
@@ -458,11 +459,11 @@ export default function MLMonitorModal({ isOpen, onClose, onBack }: MLMonitorMod
             {/* Área das Barras de Previsão */}
             <div className="bg-light rounded-3 p-3 shadow-sm border overflow-auto" style={{ minHeight: '120px', maxHeight: '30vh' }}>
               <h6 className="fw-bold text-secondary mb-3 fs-6">
-                <i className="bi bi-bar-chart-fill me-2"></i>Classes Detectadas
+                <i className="bi bi-bar-chart-fill me-2"></i>{t('Classes Detectadas')}
               </h6>
               <div className="d-flex flex-column gap-2">
                 {!activeUploadMLModel ? (
-                  <span className="text-muted small font-monospace">Nenhum modelo selecionado no Vision Lab.</span>
+                  <span className="text-muted small font-monospace">{t('Nenhum modelo selecionado no Vision Lab.')}</span>
                 ) : (
                   (() => {
                     const items = predictions.length > 0 ? predictions : (activeUploadMLModel.labels || []).map((label) => ({ label, value: 0 }));
@@ -470,7 +471,7 @@ export default function MLMonitorModal({ isOpen, onClose, onBack }: MLMonitorMod
                     if (items.length === 0) {
                       return (
                         <span className="text-muted small font-monospace">
-                          {activeTab === 'webcam' ? 'Ligue a câmera para começar' : 'Envie uma imagem para análise'}
+                          {activeTab === 'webcam' ? t('Ligue a câmera para começar') : t('Envie uma imagem para análise')}
                         </span>
                       );
                     }
@@ -508,11 +509,11 @@ export default function MLMonitorModal({ isOpen, onClose, onBack }: MLMonitorMod
                 onClick={startMonitoring}
                 disabled={!activeUploadMLModel || isModelSelectorOpen}
               >
-                <i className="bi bi-play-fill me-1"></i> Conectar
+                <i className="bi bi-play-fill me-1"></i> {t('Conectar')}
               </button>
             ) : (
               <button className="btn btn-sm btn-danger px-4 rounded-pill fw-bold" onClick={stopCameraAndIA}>
-                <i className="bi bi-power me-1"></i> Parar
+                <i className="bi bi-power me-1"></i> {t('Parar')}
               </button>
             )}
           </div>

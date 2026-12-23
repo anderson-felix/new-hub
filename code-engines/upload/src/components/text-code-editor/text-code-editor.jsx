@@ -20,6 +20,7 @@ import 'codemirror/addon/lint/lint';
 import 'codemirror/addon/lint/lint.css';
 import {checkSyntax} from '../../lib/syntax-check';
 import styles from './text-code-editor.css';
+import uiText from '../../lib/ui-text';
 
 // CodeMirror 5 (não o pacote "codemirror" atual, que já é a reescrita CM6 em
 // ESM) — CM5 é CommonJS/UMD clássico, sem os problemas de bundling que o
@@ -116,7 +117,7 @@ const getSyntaxAnnotations = (text, options, cm) => {
         annotations.push({
             from: CM.Pos(lineIndex, fromCh),
             to: CM.Pos(lineIndex, Math.max(lineLength, fromCh + 1)),
-            message: `${backendError.errorType || 'SyntaxError'}: ${backendError.message || 'Erro de sintaxe.'}`,
+            message: `${backendError.errorType || 'SyntaxError'}: ${backendError.message || uiText('Erro de sintaxe.')}`,
             severity: 'error'
         });
     }

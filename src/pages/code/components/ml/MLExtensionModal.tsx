@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import { useProject } from '@/_base/context/ProjectContext';
 import { IGlobalWindow, IMLModel } from '@/_base/domain/entities';
 import { getVisionLabFolders } from '@/_base/services/visionLab/getVisionLabFolders';
+import { t } from '@/i18n';
 
 interface DisplayModel {
   id: string;
@@ -18,14 +19,14 @@ interface DisplayModel {
 const DEFAULT_MODEL_DEFS = [
   {
     id: 'model_especies',
-    name: 'Classificador de Espécies',
+    name: t('Classificador de Espécies'),
     modelJsonUrl: '/mock_api/model_especies/teachable-machine-model.json',
     modelBinUrl: '/mock_api/model_especies/teachable-machine-model.weights.bin',
     metadataUrl: '/mock_api/model_especies/metadata.json',
   },
   {
     id: 'model_libras',
-    name: 'Classificador de Libras',
+    name: t('Classificador de Libras'),
     modelJsonUrl: '/mock_api/model_libras/teachable-machine-model.json',
     modelBinUrl: '/mock_api/model_libras/teachable-machine-model.weights.bin',
     metadataUrl: '/mock_api/model_libras/metadata.json',
@@ -43,10 +44,10 @@ async function loadDefaultModels(): Promise<DisplayModel[]> {
           modelJsonUrl: m.modelJsonUrl,
           modelBinUrl: m.modelBinUrl,
           labels: meta.labels ?? [],
-          folderName: 'Modelos Padrão',
+          folderName: t('Modelos Padrão'),
         };
       } catch {
-        return { id: m.id, name: m.name, modelJsonUrl: m.modelJsonUrl, modelBinUrl: m.modelBinUrl, labels: [], folderName: 'Modelos Padrão' };
+        return { id: m.id, name: m.name, modelJsonUrl: m.modelJsonUrl, modelBinUrl: m.modelBinUrl, labels: [], folderName: t('Modelos Padrão') };
       }
     }),
   );
@@ -63,7 +64,7 @@ async function loadApiModels(): Promise<DisplayModel[]> {
           name: p.name,
           modelJsonUrl: p.model_path!,
           modelBinUrl: p.bin_path!,
-          labels: p.labels.length > 0 ? p.labels : ['Desconhecido'],
+          labels: p.labels.length > 0 ? p.labels : [t('Desconhecido')],
           folderName: folder.name,
         })),
     );
@@ -134,7 +135,7 @@ export const MLExtensionModal: React.FC<MLExtensionModalProps> = ({ isOpen, onCl
       modelJsonUrl: model.modelJsonUrl,
       modelBinUrl: model.modelBinUrl,
       metadataUrl: '',
-      labels: model.labels.length > 0 ? model.labels : ['Desconhecido'],
+      labels: model.labels.length > 0 ? model.labels : [t('Desconhecido')],
     };
 
     if (mode === 'stage') {
@@ -167,7 +168,7 @@ export const MLExtensionModal: React.FC<MLExtensionModalProps> = ({ isOpen, onCl
             </div>
             <div className="flex flex-col">
               <h2 className="m-0 text-xl font-bold text-[#1e293b] leading-tight">Vision Lab</h2>
-              <p className="m-0 text-[10px] font-bold text-blue-400 uppercase tracking-widest mt-1 text-left">Escolha seu Modelo</p>
+              <p className="m-0 text-[10px] font-bold text-blue-400 uppercase tracking-widest mt-1 text-left">{t('Escolha seu Modelo')}</p>
             </div>
           </div>
           <div className="absolute right-4">
@@ -175,7 +176,7 @@ export const MLExtensionModal: React.FC<MLExtensionModalProps> = ({ isOpen, onCl
               onClick={onClose}
               className="p-2 transition-all duration-200"
               style={{ backgroundColor: '#f1f5f9', border: '1px solid #e2e8f0', color: '#64748b', borderRadius: '8px' }}
-              title="Fechar"
+              title={t('Fechar')}
             >
               <i className="bi bi-x-lg text-lg"></i>
             </button>
@@ -189,7 +190,7 @@ export const MLExtensionModal: React.FC<MLExtensionModalProps> = ({ isOpen, onCl
               <div className="relative w-20 h-20 animate-bounce">
                 <i className="bi bi-cpu text-6xl text-blue-400"></i>
               </div>
-              <p className="mt-4 font-black text-blue-500 text-lg animate-pulse tracking-wide">Despertando os robôs...</p>
+              <p className="mt-4 font-black text-blue-500 text-lg animate-pulse tracking-wide">{t('Despertando os robôs...')}</p>
             </div>
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6">
@@ -234,7 +235,7 @@ export const MLExtensionModal: React.FC<MLExtensionModalProps> = ({ isOpen, onCl
                         isSelected ? 'bg-[#0d6efd] text-white shadow-sm' : 'bg-gray-100 text-gray-500 group-hover:bg-gray-200'
                       }`}
                     >
-                      {isSelected ? 'Em Uso' : 'Selecionar'}
+                      {isSelected ? t('Em Uso') : t('Selecionar')}
                     </div>
                   </div>
                 );

@@ -26,6 +26,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { listRelatedUsers } from '@/_base/services/user';
 import { shareCodeProject, updateCodeProject } from '@/_base/services/codeProject';
 import { toast } from 'sonner';
+import { t } from '@/i18n';
 
 interface ShareUser {
   id: string;
@@ -96,7 +97,7 @@ const ShareProjectDialog = ({
       .then((data) => {
         if (mounted && Array.isArray(data)) {
           const mapped: ShareUser[] = data.map((u: any) => {
-            const displayName = u.name || u.display_name || u.username || 'Usuário';
+            const displayName = u.name || u.display_name || u.username || t('Usuário');
             const roleStr = (u.role || '').toLowerCase();
             const role: 'professor' | 'aluno' = roleStr === 'teacher' || roleStr === 'master' ? 'professor' : 'aluno';
             return {
@@ -175,15 +176,15 @@ const ShareProjectDialog = ({
             shareCodeProject({ hub_user_id: uId, code_project_id: targetProject.id })
           )
         );
-        toast.success(`Projeto compartilhado com ${newUsersToShare.length} novo(s) usuário(s)!`);
+        toast.success(t('Projeto compartilhado com {0} novo(s) usuário(s)!', newUsersToShare.length));
       } else {
-        toast.info('Permissões de compartilhamento salvas.');
+        toast.info(t('Permissões de compartilhamento salvas.'));
       }
 
       onOpenChange(false);
     } catch (err) {
       console.error('Erro ao compartilhar projeto:', err);
-      toast.error('Erro ao salvar compartilhamento');
+      toast.error(t('Erro ao salvar compartilhamento'));
     } finally {
       setIsSaving(false);
     }
@@ -205,12 +206,12 @@ const ShareProjectDialog = ({
         onSavePermissions(null, nextPublic, nextPrivacyType);
       }
       toast.success(
-        nextPublic ? 'Projeto agora é público!' : 'Projeto agora é privado (apenas você e convidados)!'
+        nextPublic ? t('Projeto agora é público!') : t('Projeto agora é privado (apenas você e convidados)!')
       );
     } catch (err) {
       console.error('Erro ao alternar privacidade:', err);
       setIsPublic(!nextPublic);
-      toast.error('Erro ao alterar privacidade do projeto');
+      toast.error(t('Erro ao alterar privacidade do projeto'));
     }
   };
 
@@ -228,7 +229,7 @@ const ShareProjectDialog = ({
     <Dialog open={open} onOpenChange={handleClose}>
       <DialogContent className="sm:max-w-lg rounded-3xl p-0 overflow-hidden glass-card border-border/50">
         <DialogHeader className="p-6 pb-0">
-          <DialogTitle className="text-lg font-bold text-foreground">Compartilhar Projeto</DialogTitle>
+          <DialogTitle className="text-lg font-bold text-foreground">{t('Compartilhar Projeto')}</DialogTitle>
           <DialogDescription className="text-sm text-muted-foreground">
             {projectName}
           </DialogDescription>
@@ -238,11 +239,11 @@ const ShareProjectDialog = ({
           <TabsList className="w-full rounded-2xl bg-muted/50 p-1 mb-4">
             <TabsTrigger value="users" className="flex-1 rounded-xl gap-2 text-xs">
               <Users className="w-3.5 h-3.5" />
-              Usuários ({selectedUsers.length})
+              {t('Usuários (')}{selectedUsers.length})
             </TabsTrigger>
             <TabsTrigger value="link" className="flex-1 rounded-xl gap-2 text-xs">
               <Link2 className="w-3.5 h-3.5" />
-              Privacidade & Link
+              {t('Privacidade & Link')}
             </TabsTrigger>
           </TabsList>
 
@@ -251,7 +252,7 @@ const ShareProjectDialog = ({
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
               <Input
-                placeholder="Buscar usuário por nome..."
+                placeholder={t('Buscar usuário por nome...')}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="pl-9 rounded-2xl text-xs"
@@ -261,9 +262,9 @@ const ShareProjectDialog = ({
             {/* Role filter */}
             <div className="flex gap-2">
               {([
-                { key: 'todos', label: 'Todos', icon: Users },
-                { key: 'professor', label: 'Professores', icon: GraduationCap },
-                { key: 'aluno', label: 'Alunos', icon: User },
+                { key: 'todos', label: t('Todos'), icon: Users },
+                { key: 'professor', label: t('Professores'), icon: GraduationCap },
+                { key: 'aluno', label: t('Alunos'), icon: User },
               ] as const).map((f) => (
                 <button
                   key={f.key}
@@ -305,7 +306,7 @@ const ShareProjectDialog = ({
                   >
                     {allSelected && <Check className="w-2.5 h-2.5 text-primary-foreground" />}
                   </div>
-                  {allSelected ? 'Desmarcar todos' : 'Selecionar todos os resultados'}
+                  {allSelected ? t('Desmarcar todos') : t('Selecionar todos os resultados')}
                 </button>
               );
             })()}
@@ -319,11 +320,11 @@ const ShareProjectDialog = ({
               {loadingUsers ? (
                 <div className="flex items-center justify-center h-full py-10 gap-2 text-muted-foreground text-xs">
                   <Loader2 className="w-4 h-4 animate-spin text-primary" />
-                  <span>Carregando usuários...</span>
+                  <span>{t('Carregando usuários...')}</span>
                 </div>
               ) : filteredUsers.length === 0 ? (
                 <p className="text-center text-xs text-muted-foreground py-12">
-                  Nenhum usuário encontrado
+                  {t('Nenhum usuário encontrado')}
                 </p>
               ) : (
                 filteredUsers.map((user) => {
@@ -351,11 +352,11 @@ const ShareProjectDialog = ({
                       <div className="flex-1 min-w-0">
                         <p className="text-xs font-semibold text-foreground truncate">{user.name}</p>
                         {isAlreadyShared && (
-                          <span className="text-[10px] text-primary font-medium">Já compartilhado</span>
+                          <span className="text-[10px] text-primary font-medium">{t('Já compartilhado')}</span>
                         )}
                       </div>
                       <Badge variant="secondary" className="rounded-lg text-[10px] capitalize">
-                        {user.role}
+                        {t(user.role)}
                       </Badge>
                       <div
                         className={`w-4 h-4 rounded-md border flex items-center justify-center transition-colors ${
@@ -373,7 +374,7 @@ const ShareProjectDialog = ({
             {/* Confirm buttons */}
             <div className="flex items-center justify-between pt-2 border-t border-border/40">
               <p className="text-xs text-muted-foreground">
-                {selectedUsers.length} selecionado(s)
+                {selectedUsers.length} {t('selecionado(s)')}
               </p>
               <div className="flex gap-2">
                 <Button
@@ -381,7 +382,7 @@ const ShareProjectDialog = ({
                   onClick={() => handleClose(false)}
                   className="rounded-2xl text-xs"
                 >
-                  Cancelar
+                  {t('Cancelar')}
                 </Button>
                 <Button
                   onClick={handleSaveShare}
@@ -389,7 +390,7 @@ const ShareProjectDialog = ({
                   className="rounded-2xl text-xs gap-1.5"
                 >
                   {isSaving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-                  Salvar
+                  {t('Salvar')}
                 </Button>
               </div>
             </div>
@@ -408,12 +409,12 @@ const ShareProjectDialog = ({
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-foreground">
-                    {isPublic ? 'Projeto Público' : 'Projeto Privado'}
+                    {isPublic ? t('Projeto Público') : t('Projeto Privado')}
                   </h4>
                   <p className="text-xs text-muted-foreground">
                     {isPublic
-                      ? 'Qualquer pessoa com o link pode visualizar este projeto.'
-                      : 'Apenas você e usuários com quem compartilhou podem ver.'}
+                      ? t('Qualquer pessoa com o link pode visualizar este projeto.')
+                      : t('Apenas você e usuários com quem compartilhou podem ver.')}
                   </p>
                 </div>
               </div>
@@ -424,13 +425,13 @@ const ShareProjectDialog = ({
                 onClick={handleTogglePrivacy}
                 className="rounded-xl text-xs"
               >
-                {isPublic ? 'Tornar Privado' : 'Tornar Público'}
+                {isPublic ? t('Tornar Privado') : t('Tornar Público')}
               </Button>
             </div>
 
             {/* Link box */}
             <div className="space-y-2">
-              <label className="text-xs font-semibold text-muted-foreground">Link do Projeto</label>
+              <label className="text-xs font-semibold text-muted-foreground">{t('Link do Projeto')}</label>
               <div className="flex items-center gap-2 p-2 rounded-2xl bg-accent/40 border border-border/50">
                 <Input
                   readOnly
@@ -443,14 +444,14 @@ const ShareProjectDialog = ({
                   className="rounded-xl gap-1.5 shrink-0 text-xs"
                 >
                   {linkCopied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                  {linkCopied ? 'Copiado!' : 'Copiar'}
+                  {linkCopied ? t('Copiado!') : t('Copiar')}
                 </Button>
               </div>
             </div>
 
             <div className="flex justify-end pt-2">
               <Button variant="outline" onClick={() => handleClose(false)} className="rounded-2xl text-xs">
-                Fechar
+                {t('Fechar')}
               </Button>
             </div>
           </TabsContent>

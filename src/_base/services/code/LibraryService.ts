@@ -11,6 +11,7 @@
  */
 
 import { LibrarySprite } from '@/_base/config/sprite_library';
+import { t } from '@/i18n';
 
 export class LibraryService {
   private static instance: LibraryService;
@@ -36,7 +37,7 @@ export class LibraryService {
       // MOCK: Para usar um banco de dados real, basta trocar esta URL pelo seu endpoint de API
       const response = await fetch('/mock_api/characters.json');
       if (!response.ok) {
-        throw new Error('Erro ao buscar biblioteca de personagens');
+        throw new Error(t('Erro ao buscar biblioteca de personagens'));
       }
       return await response.json();
     } catch (error) {
@@ -52,7 +53,7 @@ export class LibraryService {
       await new Promise((resolve) => setTimeout(resolve, 300));
       const response = await fetch('/mock_api/backdrops.json');
       if (!response.ok) {
-        throw new Error('Erro ao buscar biblioteca de cenários');
+        throw new Error(t('Erro ao buscar biblioteca de cenários'));
       }
       return await response.json();
     } catch (error) {

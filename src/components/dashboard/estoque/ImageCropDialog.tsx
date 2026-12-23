@@ -4,6 +4,7 @@ import Cropper, { Area } from 'react-easy-crop';
 import { Check, X, RotateCw } from 'lucide-react';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { Slider } from '@/components/ui/slider';
+import { t } from '@/i18n';
 
 interface Props {
   open: boolean;
@@ -96,9 +97,9 @@ const ImageCropDialog = ({ open, imageSrc, onClose, onConfirm }: Props) => {
           className="p-6"
         >
           <div className="mb-4">
-            <h2 className="text-lg font-bold text-foreground tracking-tight">Ajustar imagem</h2>
+            <h2 className="text-lg font-bold text-foreground tracking-tight">{t('Ajustar imagem')}</h2>
             <p className="text-xs text-muted-foreground mt-0.5">
-              Arraste para reposicionar e use o slider para aproximar
+              {t('Arraste para reposicionar e use o slider para aproximar')}
             </p>
           </div>
 
@@ -136,7 +137,7 @@ const ImageCropDialog = ({ open, imageSrc, onClose, onConfirm }: Props) => {
               className="flex items-center gap-2 px-3 py-2 rounded-xl bg-accent hover:bg-accent/80 transition-colors text-xs font-medium text-foreground"
             >
               <RotateCw className="w-3.5 h-3.5" />
-              Girar 90°
+              {t('Girar 90°')}
             </button>
           </div>
 
@@ -146,7 +147,7 @@ const ImageCropDialog = ({ open, imageSrc, onClose, onConfirm }: Props) => {
               onClick={handleClose}
               className="px-4 py-2.5 rounded-xl text-sm font-medium text-foreground hover:bg-accent transition-colors"
             >
-              Cancelar
+              {t('Cancelar')}
             </button>
             <button
               onClick={handleConfirm}
@@ -154,7 +155,7 @@ const ImageCropDialog = ({ open, imageSrc, onClose, onConfirm }: Props) => {
               className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-medium text-sm hover:brightness-110 transition-all shadow-sm disabled:opacity-50"
             >
               <Check className="w-4 h-4" />
-              {processing ? 'Processando...' : 'Aplicar'}
+              {processing ? t('Processando...') : t('Aplicar')}
             </button>
           </div>
         </motion.div>

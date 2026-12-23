@@ -412,7 +412,32 @@ const picodeTranslations = {
         'uploadMode.actuators.name': 'Actuators',
         'uploadMode.actuators.playTone': 'play pin [PIN] at frequency [FREQUENCY] Hz for [DURATION] ms',
         'uploadMode.actuators.playNote': 'play pin [PIN] with note [NOTE] for [DURATION] ms',
-        'uploadMode.actuators.servoMove': 'move servo on pin [PIN] to [DEGREE]'
+        'uploadMode.actuators.servoMove': 'move servo on pin [PIN] to [DEGREE]',
+        'artbot.move': 'walk [DIR] [STEPS] steps',
+        'artbot.turn': 'turn [DIR] [STEPS] steps',
+        'artbot.dance': 'dance [DANCE]',
+        'artbot.sing': 'sing [SONG]',
+        'artbot.home': 'initial position',
+        'artbot.isObstacle': 'distance [OP] [DISTANCE] cm',
+        'gui.extension.artbot.description': 'Control the Artbot robot.',
+        'uploadMode.lists.newListPrompt': 'New list name:',
+        'uploadMode.lists.name': 'Lists',
+        'uploadMode.lists.create': 'Make a List',
+        'uploadMode.lists.contents': 'contents of [LIST]',
+        'uploadMode.lists.add': 'add [ITEM] to list [LIST]',
+        'uploadMode.lists.delete': 'delete item [INDEX] of [LIST]',
+        'uploadMode.lists.deleteAll': 'delete all of [LIST]',
+        'uploadMode.lists.insert': 'insert [ITEM] at position [INDEX] of [LIST]',
+        'uploadMode.lists.replace': 'replace item [INDEX] of [LIST] with [ITEM]',
+        'uploadMode.lists.item': 'item [INDEX] of [LIST]',
+        'uploadMode.lists.itemNum': 'position of [ITEM] in [LIST]',
+        'uploadMode.lists.length': 'length of [LIST]',
+        'uploadMode.lists.contains': '[LIST] contains [ITEM]?',
+        'uploadMode.variables.newVarPrompt': 'New variable name:',
+        'uploadMode.variables.name': 'Variables',
+        'uploadMode.variables.create': 'Make a Variable',
+        'uploadMode.variables.set': 'set [VAR] to [VALUE]',
+        'uploadMode.variables.change': 'change [VAR] by [DELTA]'
     }
 };
 

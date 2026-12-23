@@ -5,6 +5,7 @@ import { hubLogin, googleLogin, validateSession } from '@/_base/services/auth';
 import { updateChosenSchool, updateChosenSchoolGroup } from '@/_base/services/user';
 import { listSchoolGroups } from '@/_base/services/school';
 import { cookieManager } from '@/_base/utils';
+import { t } from '@/i18n';
 
 export type UserRole = 'student' | 'teacher' | 'master';
 
@@ -49,7 +50,7 @@ export interface AuthStoreState {
 const STORAGE_KEY = 'picode.currentUser';
 
 const formatUser = (user: any): ExtendedHubUser => {
-  const name = user?.name || user?.display_name || user?.username || 'Usuário';
+  const name = user?.name || user?.display_name || user?.username || t('Usuário');
   const initial = name.trim().charAt(0).toUpperCase() || 'U';
   const rawRole = (user?.role || 'student').toLowerCase();
   const role: HubUserRole =
@@ -320,7 +321,7 @@ export const useAuthStore = create<AuthStoreState>((set, get) => ({
       return demoUser;
     }
 
-    if (!password) throw new Error('Senha necessária');
+    if (!password) throw new Error(t('Senha necessária'));
     set({ isLoadingSession: true });
 
     try {

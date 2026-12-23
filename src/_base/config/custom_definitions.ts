@@ -16,6 +16,8 @@ import { registerDynamicGenerator } from '../generators/custom_generators';
 
 import { CustomBlockSpec } from '../domain/entities';
 import { getProjectService } from '../services/code';
+import { tb } from '@/i18n/blocks';
+import { t } from '@/i18n';
 
 export const CustomBlockDefinitions = [
   // --- REPORTERES (Auxiliares redondos/hexagonais para argumentos) ---
@@ -203,9 +205,9 @@ export function registerCustomExtensions() {
           const project = getProjectService();
           const activeSprite = project.getActiveSprite();
           const options: [string, string][] = [
-            ['próxima fantasia', 'NEXT'],
-            ['fantasia anterior', 'PREVIOUS'],
-            ['fantasia aleatória', 'RANDOM'],
+            [tb('próxima fantasia'), 'NEXT'],
+            [tb('fantasia anterior'), 'PREVIOUS'],
+            [tb('fantasia aleatória'), 'RANDOM'],
           ];
 
           if (activeSprite && activeSprite.costumes) {
@@ -227,9 +229,9 @@ export function registerCustomExtensions() {
           const project = getProjectService();
           const backdrops = project.getBackdrops();
           const options: [string, string][] = [
-            ['próximo cenário', 'NEXT'],
-            ['cenário anterior', 'PREVIOUS'],
-            ['cenário aleatório', 'RANDOM'],
+            [tb('próximo cenário'), 'NEXT'],
+            [tb('cenário anterior'), 'PREVIOUS'],
+            [tb('cenário aleatório'), 'RANDOM'],
           ];
 
           if (backdrops) {
@@ -253,7 +255,7 @@ export function registerCustomExtensions() {
           const sounds = activeSprite?.sounds ?? [];
 
           if (sounds.length === 0) {
-            return [['(sem sons)', 'NONE']] as [string, string][];
+            return [[tb('(sem sons)'), 'NONE']] as [string, string][];
           }
 
           return sounds.map((s) => [s.name, s.name] as [string, string]);
@@ -286,15 +288,15 @@ export function registerCustomExtensions() {
 
           // Opções base dependendo do tipo do bloco
           if (blockType === 'sensing_touchingobject') {
-            options.push(['ponteiro do mouse', '_mouse_']);
-            options.push(['borda', '_edge_']);
+            options.push([tb('ponteiro do mouse'), '_mouse_']);
+            options.push([tb('borda'), '_edge_']);
           } else if (blockType === 'sensing_distanceto') {
-            options.push(['ponteiro do mouse', '_mouse_']);
+            options.push([tb('ponteiro do mouse'), '_mouse_']);
           } else if (blockType === 'va_para') {
-            options.push(['posição aleatória', 'posiAleatoria']);
-            options.push(['ponteiro do mouse', 'posiMouse']);
+            options.push([tb('posição aleatória'), 'posiAleatoria']);
+            options.push([tb('ponteiro do mouse'), 'posiMouse']);
           } else if (blockType === 'aponte_para') {
-            options.push(['ponteiro do mouse', 'posiMouse']);
+            options.push([tb('ponteiro do mouse'), 'posiMouse']);
           }
 
           // Adiciona todos os sprites reais (não clones), exceto o próprio.
@@ -306,7 +308,7 @@ export function registerCustomExtensions() {
             }
           });
 
-          return options.length > 0 ? options : [['Nenhum', 'NONE']];
+          return options.length > 0 ? options : [[tb('Nenhum'), 'NONE']];
         };
       }
     });
@@ -321,7 +323,7 @@ export function registerCustomExtensions() {
           const project = getProjectService();
           const messages = project.getBroadcastMessages();
           const options: [string, string][] = messages.map((m) => [m, m]);
-          options.push(['nova mensagem...', 'nova_mensagem']);
+          options.push([tb('nova mensagem...'), 'nova_mensagem']);
           return options;
         };
 
@@ -347,7 +349,7 @@ export function registerCustomExtensions() {
         // Instancia o Dropdown diretamente com a função geradora para evitar cache de opções estáticas JSON
         const dropdown = new Blockly.FieldDropdown(function () {
           const win = window as unknown as { activeMLModelLabels?: string[] };
-          const labels: string[] = win.activeMLModelLabels || ['Carregando...'];
+          const labels: string[] = win.activeMLModelLabels || [tb('Carregando...')];
           const options: [string, string][] = labels.map((label) => [label, label]);
           return options;
         });
@@ -358,7 +360,7 @@ export function registerCustomExtensions() {
           input.appendField(' ?');
         }
         if (this.type === 'ml_when_predicted') {
-          input.appendField(' for prevista');
+          input.appendField(tb(' for prevista'));
         }
       }
     });
@@ -370,7 +372,7 @@ export function registerCustomExtensions() {
       if (input && !this.getField('CLASS')) {
         const dropdown = new Blockly.FieldDropdown(function () {
           const win = window as unknown as { activeUploadMLModelLabels?: string[] };
-          const labels: string[] = win.activeUploadMLModelLabels || ['Carregando...'];
+          const labels: string[] = win.activeUploadMLModelLabels || [tb('Carregando...')];
           const options: [string, string][] = labels.map((label) => [label, label]);
           return options;
         });
@@ -444,7 +446,7 @@ export function registerCustomBlockFromSpec(spec: CustomBlockSpec) {
     },
     {
       type: defBlockType,
-      message0: 'Defina %1',
+      message0: tb('Defina %1'),
       args0: [{ type: 'input_value', name: 'PROTOTYPE' }],
       nextStatement: true,
       inputsInline: true,

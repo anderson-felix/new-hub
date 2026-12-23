@@ -18,6 +18,7 @@ import { getCodeProjectFolder } from '@/_base/services/codeProjectFolder';
 import { createVisionLabProject, getVisionLabFolder, removeVisionLabProject, updateVisionLabProject } from '@/_base/services/visionLab';
 import { listRelatedUsers } from '@/_base/services/user';
 import { toast } from 'sonner';
+import { locale, t } from '@/i18n';
 
 interface Project {
   id: string;
@@ -60,7 +61,7 @@ const FolderDetailView = ({
   const params = useParams<{ folderId?: string }>();
   const actualFolderId = propFolderId || params.folderId || '';
 
-  const [folderName, setFolderName] = useState(propFolderName || 'Pasta');
+  const [folderName, setFolderName] = useState(propFolderName || t('Pasta'));
   const [projects, setProjects] = useState<Project[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [showNewProject, setShowNewProject] = useState(false);
@@ -93,12 +94,12 @@ const FolderDetailView = ({
         if (isVisionLab) {
           const res = await getVisionLabFolder(actualFolderId);
           if (mounted && res) {
-            setFolderName(res.name || 'Pasta de Modelos');
+            setFolderName(res.name || t('Pasta de Modelos'));
             const mapped = (res.projects || []).map((p: any) => ({
               id: p.id,
               name: p.name,
-              createdAt: p.created_at ? new Date(p.created_at).toLocaleDateString('pt-BR') : 'Recente',
-              codePreview: ['// Modelo de Visão Computacional', `// ${p.name}`, 'Classes: ' + ((p.labels || []).join(', ') || 'Nenhuma'), 'void setup() {}'],
+              createdAt: p.created_at ? new Date(p.created_at).toLocaleDateString(locale) : t('Recente'),
+              codePreview: [t('// Modelo de Visão Computacional'), `// ${p.name}`, t('Classes: {0}', (p.labels || []).join(', ') || t('Nenhuma')), 'void setup() {}'],
               isPublished: p.is_published,
               privacy_type: p.privacy_type,
               share_links: p.share_links || [],
@@ -112,14 +113,14 @@ const FolderDetailView = ({
             listRelatedUsers().catch(() => []),
           ]);
           if (mounted && projectFolder) {
-            setFolderName(projectFolder.name || 'Pasta');
+            setFolderName(projectFolder.name || t('Pasta'));
             const recentFirst = [...(projectFolder.projects || [])].sort(
               (a, b) => new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime()
             );
             const mapped = recentFirst.map((p: any) => ({
               id: p.id,
               name: p.name,
-              createdAt: p.created_at ? new Date(p.created_at).toLocaleDateString('pt-BR') : 'Recente',
+              createdAt: p.created_at ? new Date(p.created_at).toLocaleDateString(locale) : t('Recente'),
               codePreview: p.source_code?.code
                 ? p.source_code.code.split('\n').slice(0, 10)
                 : DEFAULT_CODE_PREVIEW,
@@ -133,7 +134,7 @@ const FolderDetailView = ({
         }
       } catch (err) {
         console.error('Erro ao carregar dados da pasta:', err);
-        toast.error('Não foi possível carregar os projetos da pasta.');
+        toast.error(t('Não foi possível carregar os projetos da pasta.'));
       } finally {
         if (mounted) setIsLoading(false);
       }
@@ -167,7 +168,7 @@ const FolderDetailView = ({
         const id = await createSb3Project(actualFolderId, name, editor, request.signal);
         if (request.signal.aborted) return;
         if (!id) {
-          setCreationError('O servidor não confirmou o projeto .sb3. Atualize a pasta antes de tentar novamente.');
+          setCreationError(t('O servidor não confirmou o projeto .sb3. Atualize a pasta antes de tentar novamente.'));
           return;
         }
         setShowNewProject(false);
@@ -177,13 +178,13 @@ const FolderDetailView = ({
         if (request.signal.aborted) return;
         const response = isAxiosError(err) ? err.response : undefined;
         if (response?.data?.error === 'codeStorageUnavailable') {
-          setCreationError('O servidor está sem armazenamento para projetos .sb3. Verifique a configuração do Code.');
+          setCreationError(t('O servidor está sem armazenamento para projetos .sb3. Verifique a configuração do Code.'));
         } else if (response?.status === 401 || response?.status === 403) {
-          setCreationError('Verifique sua sessão e a permissão para criar projetos nesta pasta.');
+          setCreationError(t('Verifique sua sessão e a permissão para criar projetos nesta pasta.'));
         } else if (response?.status === 400) {
-          setCreationError('O servidor recusou a criação. Verifique o nome, a pasta e o suporte a projetos .sb3.');
+          setCreationError(t('O servidor recusou a criação. Verifique o nome, a pasta e o suporte a projetos .sb3.'));
         } else {
-          setCreationError('Não foi possível confirmar a criação. Confira a conexão e atualize a pasta antes de tentar novamente.');
+          setCreationError(t('Não foi possível confirmar a criação. Confira a conexão e atualize a pasta antes de tentar novamente.'));
         }
       } finally {
         if (creation.current === request) {
@@ -199,11 +200,11 @@ const FolderDetailView = ({
     try {
       if (isVisionLab) {
         const created = await createVisionLabProject({ name, folder_id: actualFolderId } as any);
-        toast.success('Modelo criado com sucesso!');
+        toast.success(t('Modelo criado com sucesso!'));
         if (created?.id) {
           navigate(`/vision-lab/${actualFolderId}/${created.id}`);
         } else {
-          setProjects(prev => [{ id: Date.now().toString(), name, createdAt: 'agora', codePreview: ['// Novo Modelo'] }, ...prev]);
+          setProjects(prev => [{ id: Date.now().toString(), name, createdAt: t('agora'), codePreview: [t('// Novo Modelo')] }, ...prev]);
         }
       } else {
         const initialMetadata = {
@@ -247,15 +248,15 @@ const FolderDetailView = ({
           metadata: initialMetadata,
         } as any);
 
-        toast.success('Projeto criado com sucesso!');
+        toast.success(t('Projeto criado com sucesso!'));
         if (created?.id) {
           navigate(`/code/${actualFolderId}/${created.id}`);
         } else {
-          setProjects(prev => [{ id: Date.now().toString(), name, createdAt: 'agora', codePreview: DEFAULT_CODE_PREVIEW }, ...prev]);
+          setProjects(prev => [{ id: Date.now().toString(), name, createdAt: t('agora'), codePreview: DEFAULT_CODE_PREVIEW }, ...prev]);
         }
       }
     } catch {
-      toast.error('Erro ao criar projeto no servidor');
+      toast.error(t('Erro ao criar projeto no servidor'));
     }
   };
 
@@ -271,7 +272,7 @@ const FolderDetailView = ({
       } else {
         await updateCodeProject({ id, name } as any);
       }
-      toast.success('Projeto renomeado!');
+      toast.success(t('Projeto renomeado!'));
     } catch (err) {
       console.warn('Erro ao renomear projeto remoto:', err);
     }
@@ -285,7 +286,7 @@ const FolderDetailView = ({
       } else {
         await removeCodeProject(id);
       }
-      toast.success('Projeto excluído!');
+      toast.success(t('Projeto excluído!'));
     } catch (err) {
       console.warn('Erro ao excluir projeto remoto:', err);
     }
@@ -304,7 +305,7 @@ const FolderDetailView = ({
           </button>
           <div>
             <h1 className="text-2xl font-bold text-foreground">{folderName}</h1>
-            <p className="text-sm text-muted-foreground">{projects.length} projetos nesta pasta</p>
+            <p className="text-sm text-muted-foreground">{projects.length} {t('projetos nesta pasta')}</p>
           </div>
         </div>
 
@@ -313,24 +314,24 @@ const FolderDetailView = ({
           className="rounded-2xl gap-2 bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/20"
         >
           <Plus className="w-4 h-4" />
-          Novo Projeto
+          {t('Novo Projeto')}
         </Button>
       </div>
 
       {isLoading ? (
         <div className="flex items-center justify-center py-20 text-muted-foreground gap-2">
           <Loader2 className="w-6 h-6 animate-spin text-primary" />
-          <span>Carregando projetos da pasta...</span>
+          <span>{t('Carregando projetos da pasta...')}</span>
         </div>
       ) : projects.length === 0 ? (
         <div className="glass-card rounded-3xl p-12 text-center">
           <div className="w-16 h-16 rounded-3xl bg-muted/50 flex items-center justify-center mx-auto mb-4">
             <Code2 className="w-8 h-8 text-muted-foreground/50" />
           </div>
-          <p className="text-muted-foreground">Nenhum projeto nesta pasta</p>
+          <p className="text-muted-foreground">{t('Nenhum projeto nesta pasta')}</p>
           <Button onClick={() => setShowNewProject(true)} variant="outline" className="mt-4 rounded-2xl gap-2">
             <Plus className="w-4 h-4" />
-            Criar Primeiro Projeto
+            {t('Criar Primeiro Projeto')}
           </Button>
         </div>
       ) : (
@@ -384,19 +385,19 @@ const FolderDetailView = ({
                         onClick={(e) => { e.stopPropagation(); setEditingId(project.id); setEditName(project.name); }}
                         className="gap-2 rounded-xl"
                       >
-                        <Pencil className="w-3.5 h-3.5" /> Renomear
+                        <Pencil className="w-3.5 h-3.5" /> {t('Renomear')}
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         onClick={(e) => { e.stopPropagation(); setShareProject(project); }}
                         className="gap-2 rounded-xl"
                       >
-                        <Share2 className="w-3.5 h-3.5" /> Compartilhar
+                        <Share2 className="w-3.5 h-3.5" /> {t('Compartilhar')}
                       </DropdownMenuItem>
                       <DropdownMenuItem
                         onClick={(e) => { e.stopPropagation(); handleDelete(project.id); }}
                         className="gap-2 rounded-xl text-destructive focus:text-destructive"
                       >
-                        <Trash2 className="w-3.5 h-3.5" /> Apagar
+                        <Trash2 className="w-3.5 h-3.5" /> {t('Apagar')}
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
@@ -412,10 +413,10 @@ const FolderDetailView = ({
                             ? 'bg-foreground/10 text-foreground border-foreground/20'
                             : 'bg-emerald-500/15 text-emerald-700 border-emerald-500/30 dark:text-emerald-400'
                         }`}
-                        title={isPrivate ? 'Projeto privado — visível apenas para você' : 'Projeto público — visível para todos'}
+                        title={isPrivate ? t('Projeto privado — visível apenas para você') : t('Projeto público — visível para todos')}
                       >
                         {isPrivate ? <Lock className="w-3 h-3" /> : <Globe className="w-3 h-3" />}
-                        {isPrivate ? 'PRIVADO' : 'PÚBLICO'}
+                        {isPrivate ? t('PRIVADO') : t('PÚBLICO')}
                       </span>
                     );
                   })()}
@@ -437,12 +438,12 @@ const FolderDetailView = ({
             <div className="w-11 h-11 rounded-2xl bg-primary/10 flex items-center justify-center mb-2 ring-1 ring-primary/20">
               <Sparkles className="w-5 h-5 text-primary" />
             </div>
-            <DialogTitle>Novo Projeto</DialogTitle>
-            <DialogDescription>Dê um nome para o seu novo projeto</DialogDescription>
+            <DialogTitle>{t('Novo Projeto')}</DialogTitle>
+            <DialogDescription>{t('Dê um nome para o seu novo projeto')}</DialogDescription>
           </DialogHeader>
           <div className="py-2">
             <Input
-              placeholder="Ex: Seguidor de Linha v2"
+              placeholder={t('Ex: Seguidor de Linha v2')}
               value={newProjectName}
               disabled={creating}
               onChange={e => { setNewProjectName(e.target.value); setCreationError(''); }}
@@ -454,18 +455,18 @@ const FolderDetailView = ({
               <select className="mt-2 w-full rounded-xl border bg-background p-2" disabled={creating} value={editor}
                 onChange={e => { setEditor(e.target.value); setCreationError(''); }}>
                 <option value="upload">Upload (.sb3)</option>
-                <option value="palco">Palco (.sb3)</option>
-                <option value="legacy">Editor anterior</option>
+                <option value="palco">{t('Palco (.sb3)')}</option>
+                <option value="legacy">{t('Editor anterior')}</option>
               </select>
             </label>}
             {creationError && <p role="alert" className="mt-3 text-sm text-destructive">{creationError}</p>}
           </div>
           <DialogFooter className="gap-2 sm:gap-0">
             <Button variant="outline" disabled={creating} onClick={() => { setCreationError(''); setShowNewProject(false); }} className="rounded-2xl">
-              Cancelar
+              {t('Cancelar')}
             </Button>
             <Button onClick={handleCreateProject} disabled={creating || !newProjectName.trim()} className="rounded-2xl">
-              {creating ? 'Criando…' : 'Criar Projeto'}
+              {creating ? t('Criando…') : t('Criar Projeto')}
             </Button>
           </DialogFooter>
         </DialogContent>

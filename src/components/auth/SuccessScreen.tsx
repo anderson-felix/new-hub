@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { t } from '@/i18n';
 
 interface SuccessScreenProps {
   onGoToLogin: () => void;
@@ -48,7 +49,7 @@ const SuccessScreen = ({ onGoToLogin }: SuccessScreenProps) => {
         transition={{ delay: 0.4 }}
         className="text-[22px] font-semibold text-foreground mb-2"
       >
-        Conta criada com sucesso!
+        {t('Conta criada com sucesso!')}
       </motion.h1>
 
       <motion.p
@@ -57,7 +58,7 @@ const SuccessScreen = ({ onGoToLogin }: SuccessScreenProps) => {
         transition={{ delay: 0.55 }}
         className="text-sm text-muted-foreground mb-8"
       >
-        Você será redirecionado para o login
+        {t('Você será redirecionado para o login')}
       </motion.p>
 
       <motion.button
@@ -68,7 +69,7 @@ const SuccessScreen = ({ onGoToLogin }: SuccessScreenProps) => {
         onClick={onGoToLogin}
         className="apple-btn-secondary max-w-[200px]"
       >
-        Ir para o login
+        {t('Ir para o login')}
       </motion.button>
     </motion.div>
   );

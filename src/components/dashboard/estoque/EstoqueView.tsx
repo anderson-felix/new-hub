@@ -54,6 +54,7 @@ import {
 } from '@/_base/interfaces/group';
 import { formatClassGrade, formatShortName } from '@/_base/utils';
 import { toast } from 'sonner';
+import { locale, t } from '@/i18n';
 
 const tabs = ['Estoque', 'Solicitações de revenda', 'Reservas', 'Pedidos'] as const;
 type TabType = (typeof tabs)[number];
@@ -103,7 +104,7 @@ const EstoqueView = () => {
       (s.hub_user_id ? s.metadata?.name : s.store_item?.name) ||
       s.metadata?.name ||
       s.store_item?.name ||
-      'Item sem nome'
+      t('Item sem nome')
     );
   }, []);
 
@@ -174,7 +175,7 @@ const EstoqueView = () => {
       }
     } catch (err) {
       console.error('Erro ao carregar dados do estoque:', err);
-      toast.error('Não foi possível carregar os dados do estoque.');
+      toast.error(t('Não foi possível carregar os dados do estoque.'));
     } finally {
       setLoading(false);
     }
@@ -197,10 +198,10 @@ const EstoqueView = () => {
         items: stock.map((s) => ({ id: s.id, quantity: s.quantity })),
       });
       setUnsavedStock(stock);
-      toast.success('Estoque salvo com sucesso!');
+      toast.success(t('Estoque salvo com sucesso!'));
     } catch (err) {
       console.error('Erro ao salvar estoque:', err);
-      toast.error('Erro ao salvar estoque no servidor');
+      toast.error(t('Erro ao salvar estoque no servidor'));
     } finally {
       setIsSaving(false);
     }
@@ -233,10 +234,10 @@ const EstoqueView = () => {
 
       setStock((prev) => [...prev, newItem]);
       setUnsavedStock((prev) => [...prev, newItem]);
-      toast.success('Item adicionado ao estoque!');
+      toast.success(t('Item adicionado ao estoque!'));
     } catch (err) {
       console.error('Erro ao adicionar item:', err);
-      toast.error('Erro ao adicionar item no servidor');
+      toast.error(t('Erro ao adicionar item no servidor'));
     } finally {
       setIsSaving(false);
     }
@@ -282,11 +283,11 @@ const EstoqueView = () => {
       await acceptResaleStockItem(resaleId);
       setResales((prev) => prev.filter((r) => r.id !== resaleId));
       setSelectedResale(null);
-      toast.success('Revenda aceita com sucesso!');
+      toast.success(t('Revenda aceita com sucesso!'));
       await loadData();
     } catch (err) {
       console.error('Erro ao aceitar revenda:', err);
-      toast.error('Erro ao aceitar revenda');
+      toast.error(t('Erro ao aceitar revenda'));
     }
   };
 
@@ -351,12 +352,12 @@ const EstoqueView = () => {
         service_consumed_at: serviceConsumedDate ? new Date(serviceConsumedDate) : null,
         service_consumed_quantity: serviceConsumedQty,
       });
-      toast.success('Consumo do serviço atualizado!');
+      toast.success(t('Consumo do serviço atualizado!'));
       setServiceToUpdate(null);
       await loadData();
     } catch (err) {
       console.error('Erro ao atualizar consumo do serviço:', err);
-      toast.error('Erro ao atualizar consumo do serviço');
+      toast.error(t('Erro ao atualizar consumo do serviço'));
     } finally {
       setIsUpdatingService(false);
     }
@@ -386,11 +387,11 @@ const EstoqueView = () => {
     try {
       await acceptOrder({ order_id: order.id, group_id: order.hub_group_id });
       setSelectedOrder(null);
-      toast.success('Pedido aprovado com sucesso!');
+      toast.success(t('Pedido aprovado com sucesso!'));
       await loadData();
     } catch (err) {
       console.error('Erro ao aprovar pedido:', err);
-      toast.error('Erro ao aprovar pedido');
+      toast.error(t('Erro ao aprovar pedido'));
     }
   };
 
@@ -398,11 +399,11 @@ const EstoqueView = () => {
     try {
       await rejectOrder({ order_id: order.id, group_id: order.hub_group_id });
       setSelectedOrder(null);
-      toast.success('Pedido negado!');
+      toast.success(t('Pedido negado!'));
       await loadData();
     } catch (err) {
       console.error('Erro ao negar pedido:', err);
-      toast.error('Erro ao negar pedido');
+      toast.error(t('Erro ao negar pedido'));
     }
   };
 
@@ -425,10 +426,10 @@ const EstoqueView = () => {
         })
       );
       setSelectedOrder(null);
-      toast.success('Status do pedido atualizado!');
+      toast.success(t('Status do pedido atualizado!'));
     } catch (err) {
       console.error('Erro ao atualizar status do pedido:', err);
-      toast.error('Erro ao atualizar status do pedido');
+      toast.error(t('Erro ao atualizar status do pedido'));
     }
   };
 
@@ -446,9 +447,9 @@ const EstoqueView = () => {
             <Package className="w-5 h-5 text-primary" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-foreground">Estoque Maker</h1>
+            <h1 className="text-2xl font-bold tracking-tight text-foreground">{t('Estoque Maker')}</h1>
             <p className="text-xs text-muted-foreground mt-0.5">
-              Gerencie peças, sensores, serviços, solicitações de revenda e pedidos dos alunos
+              {t('Gerencie peças, sensores, serviços, solicitações de revenda e pedidos dos alunos')}
             </p>
           </div>
         </div>
@@ -466,7 +467,7 @@ const EstoqueView = () => {
                 }`}
               >
                 {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-                <span>{needSave ? 'Salvar Alterações *' : 'Salvar'}</span>
+                <span>{needSave ? t('Salvar Alterações *') : t('Salvar')}</span>
               </button>
 
               <button
@@ -474,7 +475,7 @@ const EstoqueView = () => {
                 className="apple-btn flex items-center gap-2 text-xs py-2.5 px-4"
               >
                 <PackagePlus className="w-4 h-4" />
-                <span>Adicionar Item</span>
+                <span>{t('Adicionar Item')}</span>
               </button>
             </>
           )}
@@ -495,7 +496,7 @@ const EstoqueView = () => {
                 : 'text-muted-foreground hover:text-foreground hover:bg-accent/60'
             }`}
           >
-            {tab}
+            {t(tab)}
             {tab === 'Solicitações de revenda' && pendingResales.length > 0 && (
               <span className="ml-1.5 px-1.5 py-0.5 text-[10px] rounded-full bg-amber-500 text-white font-bold">
                 {pendingResales.length}
@@ -519,7 +520,7 @@ const EstoqueView = () => {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Buscar por nome do componente..."
+              placeholder={t('Buscar por nome do componente...')}
               className="w-full h-10 pl-10 pr-4 rounded-xl bg-card border border-border/60 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 shadow-sm transition-all"
             />
           </div>
@@ -527,14 +528,14 @@ const EstoqueView = () => {
           {loading ? (
             <div className="flex flex-col items-center justify-center py-24 text-muted-foreground gap-3">
               <Loader2 className="w-8 h-8 animate-spin text-primary" />
-              <p className="text-sm">Carregando itens do estoque Maker...</p>
+              <p className="text-sm">{t('Carregando itens do estoque Maker...')}</p>
             </div>
           ) : filteredStock.length === 0 ? (
             <div className="glass-card rounded-3xl p-14 text-center border border-border/50">
               <Package className="w-12 h-12 text-muted-foreground/40 mx-auto mb-3" />
-              <p className="text-base font-semibold text-foreground">Nenhum componente encontrado</p>
+              <p className="text-base font-semibold text-foreground">{t('Nenhum componente encontrado')}</p>
               <p className="text-xs text-muted-foreground mt-1">
-                Adicione novos componentes para que fiquem disponíveis na loja Maker.
+                {t('Adicione novos componentes para que fiquem disponíveis na loja Maker.')}
               </p>
             </div>
           ) : (
@@ -580,7 +581,7 @@ const EstoqueView = () => {
 
                       {isService && (
                         <span className="inline-block px-2 py-0.5 text-[10px] font-semibold rounded-md bg-blue-500/10 text-blue-500 border border-blue-500/20 mb-2">
-                          Serviço
+                          {t('Serviço')}
                         </span>
                       )}
                     </div>
@@ -588,7 +589,7 @@ const EstoqueView = () => {
                     {/* Bottom Actions */}
                     <div className="mt-4 pt-3 border-t border-border/40 flex items-center justify-between">
                       {isService ? (
-                        <span className="text-xs text-muted-foreground font-medium">Controle de Horas</span>
+                        <span className="text-xs text-muted-foreground font-medium">{t('Controle de Horas')}</span>
                       ) : (
                         <div className="flex items-center gap-1.5 bg-muted/40 p-1 rounded-xl border border-border/40">
                           <button
@@ -617,7 +618,7 @@ const EstoqueView = () => {
                         className="text-xs text-muted-foreground hover:text-primary flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-primary/5 transition-colors"
                       >
                         <BarChart3 className="w-3.5 h-3.5" />
-                        <span className="font-medium">Métricas</span>
+                        <span className="font-medium">{t('Métricas')}</span>
                       </button>
                     </div>
                   </motion.div>
@@ -634,9 +635,9 @@ const EstoqueView = () => {
           {pendingResales.length === 0 ? (
             <div className="glass-card rounded-3xl p-14 text-center border border-border/50">
               <CheckCircle2 className="w-12 h-12 text-emerald-500/50 mx-auto mb-3" />
-              <p className="text-base font-semibold text-foreground">Nenhuma solicitação de revenda pendente</p>
+              <p className="text-base font-semibold text-foreground">{t('Nenhuma solicitação de revenda pendente')}</p>
               <p className="text-xs text-muted-foreground mt-1">
-                Todas as solicitações de revenda dos grupos foram analisadas.
+                {t('Todas as solicitações de revenda dos grupos foram analisadas.')}
               </p>
             </div>
           ) : (
@@ -655,10 +656,10 @@ const EstoqueView = () => {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-start justify-between gap-1 flex-wrap">
                         <h4 className="font-semibold text-sm text-foreground line-clamp-1">
-                          {resale.store_maker_item?.name || 'Componente Maker'}
+                          {resale.store_maker_item?.name || t('Componente Maker')}
                         </h4>
                         <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-500 border border-amber-500/20">
-                          Pendente
+                          {t('Pendente')}
                         </span>
                       </div>
                       <span className={`inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded-full border ${
@@ -667,14 +668,14 @@ const EstoqueView = () => {
                           : 'bg-purple-500/15 text-purple-600 dark:text-purple-400 border-purple-500/30'
                       }`}>
                         {resale.metadata?.target_buyer === 'teacher'
-                          ? 'Venda para o Professor (Retorna ao Estoque)'
-                          : 'Venda para Grupos (Marketplace)'}
+                          ? t('Venda para o Professor (Retorna ao Estoque)')
+                          : t('Venda para Grupos (Marketplace)')}
                       </span>
                       <p className="text-xs text-muted-foreground mt-1">
-                        Grupo: <span className="font-medium text-foreground">{resale.seller_group?.display_name || 'Grupo'}</span>
+                        {t('Grupo:')} <span className="font-medium text-foreground">{resale.seller_group?.display_name || t('Grupo')}</span>
                       </p>
                       <p className="text-xs text-muted-foreground">
-                        Qtd: <span className="font-medium text-foreground">{resale.quantity} un.</span>
+                        {t('Qtd:')} <span className="font-medium text-foreground">{resale.quantity} {t('un.')}</span>
                       </p>
                       <p className="text-xs font-semibold text-primary mt-1">
                         R$ {resale.price}
@@ -687,13 +688,13 @@ const EstoqueView = () => {
                       onClick={() => setSelectedResale(resale)}
                       className="text-xs text-muted-foreground hover:text-foreground underline underline-offset-2"
                     >
-                      Ver detalhes
+                      {t('Ver detalhes')}
                     </button>
                     <button
                       onClick={() => handleAcceptResale(resale.id)}
                       className="text-xs px-3.5 py-1.5 rounded-xl bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-all shadow-sm"
                     >
-                      Aprovar Revenda
+                      {t('Aprovar Revenda')}
                     </button>
                   </div>
                 </div>
@@ -716,7 +717,7 @@ const EstoqueView = () => {
                   : 'text-muted-foreground hover:bg-accent'
               }`}
             >
-              Serviços ({reservedServices.length})
+              {t('Serviços (')}{reservedServices.length})
             </button>
             <button
               onClick={() => setReserveTab('consumables')}
@@ -726,7 +727,7 @@ const EstoqueView = () => {
                   : 'text-muted-foreground hover:bg-accent'
               }`}
             >
-              Consumíveis ({reservedConsumables.length})
+              {t('Consumíveis (')}{reservedConsumables.length})
             </button>
           </div>
 
@@ -734,9 +735,9 @@ const EstoqueView = () => {
             reservedConsumables.length === 0 ? (
               <div className="glass-card rounded-3xl p-14 text-center border border-border/50">
                 <Clock className="w-12 h-12 text-muted-foreground/40 mx-auto mb-3" />
-                <p className="text-base font-semibold text-foreground">Nenhuma reserva de consumíveis</p>
+                <p className="text-base font-semibold text-foreground">{t('Nenhuma reserva de consumíveis')}</p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  Itens consumíveis aprovados em pedidos de grupos aparecerão aqui.
+                  {t('Itens consumíveis aprovados em pedidos de grupos aparecerão aqui.')}
                 </p>
               </div>
             ) : (
@@ -751,10 +752,10 @@ const EstoqueView = () => {
                       />
                     </div>
                     <h4 className="font-semibold text-sm text-foreground line-clamp-1">{item.store_item?.name}</h4>
-                    <p className="text-xs text-muted-foreground mt-1">Grupo: {item.group?.display_name}</p>
+                    <p className="text-xs text-muted-foreground mt-1">{t('Grupo:')} {item.group?.display_name}</p>
                     <div className="mt-3 pt-2 border-t border-border/40 flex items-center justify-between">
-                      <span className="text-xs text-muted-foreground">Reservado:</span>
-                      <span className="text-xs font-bold text-foreground">{item.quantity} un.</span>
+                      <span className="text-xs text-muted-foreground">{t('Reservado:')}</span>
+                      <span className="text-xs font-bold text-foreground">{item.quantity} {t('un.')}</span>
                     </div>
                   </div>
                 ))}
@@ -764,9 +765,9 @@ const EstoqueView = () => {
             reservedServices.length === 0 ? (
               <div className="glass-card rounded-3xl p-14 text-center border border-border/50">
                 <Wrench className="w-12 h-12 text-muted-foreground/40 mx-auto mb-3" />
-                <p className="text-base font-semibold text-foreground">Nenhum serviço em aberto</p>
+                <p className="text-base font-semibold text-foreground">{t('Nenhum serviço em aberto')}</p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  Serviços contratados por grupos aparecerão aqui para acompanhamento do consumo.
+                  {t('Serviços contratados por grupos aparecerão aqui para acompanhamento do consumo.')}
                 </p>
               </div>
             ) : (
@@ -782,23 +783,23 @@ const EstoqueView = () => {
                         <div className="flex items-start justify-between gap-2 mb-2">
                           <h4 className="font-semibold text-sm text-foreground">{item.store_item?.name}</h4>
                           <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-500">
-                            Serviço
+                            {t('Serviço')}
                           </span>
                         </div>
-                        <p className="text-xs text-muted-foreground">Grupo: {item.group?.display_name}</p>
-                        <p className="text-xs text-muted-foreground">Solicitante: {item.student?.name}</p>
+                        <p className="text-xs text-muted-foreground">{t('Grupo:')} {item.group?.display_name}</p>
+                        <p className="text-xs text-muted-foreground">{t('Solicitante:')} {item.student?.name}</p>
 
                         <div className="mt-4 p-3 rounded-xl bg-muted/40 border border-border/40 space-y-1.5">
                           <div className="flex justify-between text-xs">
-                            <span className="text-muted-foreground">Contratado:</span>
+                            <span className="text-muted-foreground">{t('Contratado:')}</span>
                             <span className="font-semibold text-foreground">{total}h</span>
                           </div>
                           <div className="flex justify-between text-xs">
-                            <span className="text-muted-foreground">Consumido:</span>
+                            <span className="text-muted-foreground">{t('Consumido:')}</span>
                             <span className="font-semibold text-amber-500">{consumed}h</span>
                           </div>
                           <div className="flex justify-between text-xs font-semibold">
-                            <span>Restante:</span>
+                            <span>{t('Restante:')}</span>
                             <span className={remaining > 0 ? 'text-emerald-500' : 'text-muted-foreground'}>
                               {remaining}h
                             </span>
@@ -815,7 +816,7 @@ const EstoqueView = () => {
                           }}
                           className="text-xs px-3 py-1.5 rounded-xl bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-all"
                         >
-                          Atualizar Consumo
+                          {t('Atualizar Consumo')}
                         </button>
                       </div>
                     </div>
@@ -834,7 +835,7 @@ const EstoqueView = () => {
           <div className="space-y-3">
             <div className="flex items-center justify-between pb-2 border-b-2 border-amber-500">
               <h3 className="font-bold text-sm text-foreground flex items-center gap-2">
-                <span>Pendentes</span>
+                <span>{t('Pendentes')}</span>
                 <span className="px-2 py-0.5 text-xs font-bold rounded-full bg-amber-500 text-white">
                   {pendingOrders.length}
                 </span>
@@ -842,7 +843,7 @@ const EstoqueView = () => {
             </div>
 
             {pendingOrders.length === 0 ? (
-              <p className="text-xs text-muted-foreground py-8 text-center">Nenhum pedido pendente</p>
+              <p className="text-xs text-muted-foreground py-8 text-center">{t('Nenhum pedido pendente')}</p>
             ) : (
               pendingOrders.map((order) => (
                 <div
@@ -856,7 +857,7 @@ const EstoqueView = () => {
                   <div className="flex justify-between items-center text-xs">
                     <span className="font-bold text-amber-500">#{order.readable_id || order.id.slice(0, 6)}</span>
                     <span className="text-muted-foreground">
-                      {new Date(order.created_at).toLocaleDateString('pt-BR')}
+                      {new Date(order.created_at).toLocaleDateString(locale)}
                     </span>
                   </div>
 
@@ -874,7 +875,7 @@ const EstoqueView = () => {
                     ))}
                     {(order.items?.length || 0) > 2 && (
                       <p className="text-[11px] text-muted-foreground italic">
-                        +{order.items.length - 2} outro(s) item(ns)
+                        +{order.items.length - 2} {t('outro(s) item(ns)')}
                       </p>
                     )}
                   </div>
@@ -894,7 +895,7 @@ const EstoqueView = () => {
           <div className="space-y-3">
             <div className="flex items-center justify-between pb-2 border-b-2 border-emerald-500">
               <h3 className="font-bold text-sm text-foreground flex items-center gap-2">
-                <span>Aprovados</span>
+                <span>{t('Aprovados')}</span>
                 <span className="px-2 py-0.5 text-xs font-bold rounded-full bg-emerald-500 text-white">
                   {approvedOrdersList.length}
                 </span>
@@ -902,7 +903,7 @@ const EstoqueView = () => {
             </div>
 
             {approvedOrdersList.length === 0 ? (
-              <p className="text-xs text-muted-foreground py-8 text-center">Nenhum pedido aprovado</p>
+              <p className="text-xs text-muted-foreground py-8 text-center">{t('Nenhum pedido aprovado')}</p>
             ) : (
               approvedOrdersList.map((order) => (
                 <div
@@ -916,7 +917,7 @@ const EstoqueView = () => {
                   <div className="flex justify-between items-center text-xs">
                     <span className="font-bold text-emerald-500">#{order.readable_id || order.id.slice(0, 6)}</span>
                     <span className="text-muted-foreground">
-                      {new Date(order.created_at).toLocaleDateString('pt-BR')}
+                      {new Date(order.created_at).toLocaleDateString(locale)}
                     </span>
                   </div>
 
@@ -934,14 +935,14 @@ const EstoqueView = () => {
                     ))}
                     {(order.items?.length || 0) > 2 && (
                       <p className="text-[11px] text-muted-foreground italic">
-                        +{order.items.length - 2} outro(s) item(ns)
+                        +{order.items.length - 2} {t('outro(s) item(ns)')}
                       </p>
                     )}
                   </div>
 
                   <div className="pt-2 border-t border-border/40 flex justify-between items-center text-xs">
                     <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-primary/10 text-primary">
-                      {LABEL_STATUSES[order.metadata?.status as HubOrderStatusType] || 'Em separação'}
+                      {LABEL_STATUSES[order.metadata?.status as HubOrderStatusType] || t('Em separação')}
                     </span>
                     <span className="font-bold text-foreground">R$ {order.total}</span>
                   </div>
@@ -954,7 +955,7 @@ const EstoqueView = () => {
           <div className="space-y-3">
             <div className="flex items-center justify-between pb-2 border-b-2 border-red-500">
               <h3 className="font-bold text-sm text-foreground flex items-center gap-2">
-                <span>Negados</span>
+                <span>{t('Negados')}</span>
                 <span className="px-2 py-0.5 text-xs font-bold rounded-full bg-red-500 text-white">
                   {deniedOrdersList.length}
                 </span>
@@ -962,7 +963,7 @@ const EstoqueView = () => {
             </div>
 
             {deniedOrdersList.length === 0 ? (
-              <p className="text-xs text-muted-foreground py-8 text-center">Nenhum pedido negado</p>
+              <p className="text-xs text-muted-foreground py-8 text-center">{t('Nenhum pedido negado')}</p>
             ) : (
               deniedOrdersList.map((order) => (
                 <div
@@ -976,7 +977,7 @@ const EstoqueView = () => {
                   <div className="flex justify-between items-center text-xs">
                     <span className="font-bold text-red-500">#{order.readable_id || order.id.slice(0, 6)}</span>
                     <span className="text-muted-foreground">
-                      {new Date(order.created_at).toLocaleDateString('pt-BR')}
+                      {new Date(order.created_at).toLocaleDateString(locale)}
                     </span>
                   </div>
 
@@ -995,7 +996,7 @@ const EstoqueView = () => {
                   </div>
 
                   <div className="pt-2 border-t border-border/40 flex justify-between items-center text-xs">
-                    <span className="text-red-500 font-medium">Rejeitado</span>
+                    <span className="text-red-500 font-medium">{t('Rejeitado')}</span>
                     <span className="font-bold text-foreground">R$ {order.total}</span>
                   </div>
                 </div>
@@ -1010,7 +1011,7 @@ const EstoqueView = () => {
         <DialogContent className="max-w-2xl bg-card border border-border/60 rounded-3xl p-6">
           <DialogHeader className="mb-4">
             <DialogTitle className="text-lg font-bold text-foreground">
-              {metricsItem ? getItemName(metricsItem) : ''} · Métricas de Interesse
+              {metricsItem ? getItemName(metricsItem) : ''} {t('· Métricas de Interesse')}
             </DialogTitle>
           </DialogHeader>
 
@@ -1019,11 +1020,11 @@ const EstoqueView = () => {
               {/* No Carrinho */}
               <div className="glass-card p-4 rounded-2xl border border-border/50">
                 <h4 className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-3">
-                  No Carrinho ({metricsItem.cart_additions?.length || 0})
+                  {t('No Carrinho (')}{metricsItem.cart_additions?.length || 0})
                 </h4>
                 <div className="space-y-2.5 max-h-72 overflow-y-auto pr-1">
                   {(metricsItem.cart_additions?.length || 0) === 0 ? (
-                    <p className="text-xs text-muted-foreground py-6 text-center">Nenhum aluno com o item no carrinho</p>
+                    <p className="text-xs text-muted-foreground py-6 text-center">{t('Nenhum aluno com o item no carrinho')}</p>
                   ) : (
                     metricsItem.cart_additions?.map((student) => (
                       <div key={student.id} className="p-2.5 rounded-xl bg-muted/30 border border-border/40 text-xs">
@@ -1044,11 +1045,11 @@ const EstoqueView = () => {
               {/* Demonstrou Interesse */}
               <div className="glass-card p-4 rounded-2xl border border-border/50">
                 <h4 className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-3">
-                  Demonstrou Interesse ({metricsItem.interested_users?.length || 0})
+                  {t('Demonstrou Interesse (')}{metricsItem.interested_users?.length || 0})
                 </h4>
                 <div className="space-y-2.5 max-h-72 overflow-y-auto pr-1">
                   {(metricsItem.interested_users?.length || 0) === 0 ? (
-                    <p className="text-xs text-muted-foreground py-6 text-center">Nenhum aluno demonstrou interesse ainda</p>
+                    <p className="text-xs text-muted-foreground py-6 text-center">{t('Nenhum aluno demonstrou interesse ainda')}</p>
                   ) : (
                     metricsItem.interested_users?.map((student) => (
                       <div key={student.id} className="p-2.5 rounded-xl bg-muted/30 border border-border/40 text-xs">
@@ -1074,7 +1075,7 @@ const EstoqueView = () => {
         <DialogContent className="max-w-md bg-card border border-border/60 rounded-3xl p-6">
           <DialogHeader>
             <DialogTitle className="text-lg font-bold text-foreground">
-              Solicitação de Revenda
+              {t('Solicitação de Revenda')}
             </DialogTitle>
           </DialogHeader>
 
@@ -1091,7 +1092,7 @@ const EstoqueView = () => {
                     {selectedResale.store_maker_item?.name}
                   </h4>
                   <p className="text-xs text-muted-foreground mt-0.5">
-                    Grupo vendedor: {selectedResale.seller_group?.display_name}
+                    {t('Grupo vendedor:')} {selectedResale.seller_group?.display_name}
                   </p>
                   <span className={`inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded-full border ${
                     selectedResale.metadata?.target_buyer === 'teacher'
@@ -1099,18 +1100,18 @@ const EstoqueView = () => {
                       : 'bg-purple-500/15 text-purple-600 dark:text-purple-400 border-purple-500/30'
                   }`}>
                     {selectedResale.metadata?.target_buyer === 'teacher'
-                      ? 'Venda para o Professor (Retorna ao Estoque)'
-                      : 'Venda para Grupos (Marketplace)'}
+                      ? t('Venda para o Professor (Retorna ao Estoque)')
+                      : t('Venda para Grupos (Marketplace)')}
                   </span>
                   <p className="text-xs font-bold text-primary mt-1">
-                    R$ {selectedResale.price} ({selectedResale.quantity} un.)
+                    R$ {selectedResale.price} ({selectedResale.quantity} {t('un.)')}
                   </p>
                 </div>
               </div>
 
               {/* Students in seller group */}
               <div className="rounded-2xl bg-muted/30 p-3 border border-border/40 space-y-2">
-                <p className="text-xs font-semibold text-foreground">Membros do grupo:</p>
+                <p className="text-xs font-semibold text-foreground">{t('Membros do grupo:')}</p>
                 <div className="space-y-1.5 max-h-36 overflow-y-auto">
                   {selectedResale.seller_group?.students?.map((s) => (
                     <div key={s.id} className="flex justify-between text-xs text-muted-foreground">
@@ -1126,13 +1127,13 @@ const EstoqueView = () => {
                   onClick={() => setSelectedResale(null)}
                   className="px-4 py-2 rounded-xl text-xs font-medium text-muted-foreground hover:bg-accent"
                 >
-                  Fechar
+                  {t('Fechar')}
                 </button>
                 <button
                   onClick={() => handleAcceptResale(selectedResale.id)}
                   className="px-4 py-2 rounded-xl text-xs font-semibold bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm"
                 >
-                  Aprovar Revenda
+                  {t('Aprovar Revenda')}
                 </button>
               </div>
             </div>
@@ -1145,7 +1146,7 @@ const EstoqueView = () => {
         <DialogContent className="max-w-sm bg-card border border-border/60 rounded-3xl p-6">
           <DialogHeader>
             <DialogTitle className="text-base font-bold text-foreground">
-              Atualizar Consumo de Serviço
+              {t('Atualizar Consumo de Serviço')}
             </DialogTitle>
           </DialogHeader>
 
@@ -1155,27 +1156,27 @@ const EstoqueView = () => {
             return (
               <div className="space-y-4 pt-2">
                 <p className="text-xs text-muted-foreground">
-                  Serviço: <span className="font-semibold text-foreground">{serviceToUpdate.store_item?.name}</span>
+                  {t('Serviço:')} <span className="font-semibold text-foreground">{serviceToUpdate.store_item?.name}</span>
                 </p>
 
                 <div className="p-2.5 rounded-xl bg-accent/30 text-xs space-y-1 border border-border/40">
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Total contratado:</span>
+                    <span className="text-muted-foreground">{t('Total contratado:')}</span>
                     <span className="font-bold">{serviceToUpdate.quantity}h</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Horas já utilizadas:</span>
+                    <span className="text-muted-foreground">{t('Horas já utilizadas:')}</span>
                     <span className="font-semibold text-amber-600 dark:text-amber-400">{consumed}h</span>
                   </div>
                   <div className="flex justify-between border-t border-border/40 pt-1">
-                    <span className="text-muted-foreground">Saldo restante:</span>
+                    <span className="text-muted-foreground">{t('Saldo restante:')}</span>
                     <span className="font-bold text-emerald-600 dark:text-emerald-400">{remaining}h</span>
                   </div>
                 </div>
 
                 <div>
                   <label className="text-xs font-medium text-muted-foreground mb-1 block">
-                    Quantidade a descontar (Horas) — máx {remaining}h
+                    {t('Quantidade a descontar (Horas) — máx')} {remaining}h
                   </label>
                   <input
                     type="number"
@@ -1192,9 +1193,9 @@ const EstoqueView = () => {
 
                 <div>
                   <label className="text-xs font-medium text-muted-foreground mb-1 block">
-                    Data de consumo
+                    {t('Data de consumo')}
                   </label>
-                  <DatePicker label="Data de consumo" value={serviceConsumedDate} onChange={setServiceConsumedDate} clearable />
+                  <DatePicker label={t('Data de consumo')} value={serviceConsumedDate} onChange={setServiceConsumedDate} clearable />
                 </div>
 
                 <div className="flex justify-end gap-2 pt-2">
@@ -1202,7 +1203,7 @@ const EstoqueView = () => {
                     onClick={() => setServiceToUpdate(null)}
                     className="px-4 py-2 rounded-xl text-xs font-medium text-muted-foreground hover:bg-accent"
                   >
-                    Cancelar
+                    {t('Cancelar')}
                   </button>
                   <button
                     onClick={handleUpdateServiceConsumption}
@@ -1210,7 +1211,7 @@ const EstoqueView = () => {
                     className="px-4 py-2 rounded-xl text-xs font-semibold bg-primary text-primary-foreground hover:bg-primary/90 flex items-center gap-1.5 shadow-sm disabled:opacity-50"
                   >
                     {isUpdatingService && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-                    <span>Salvar Consumo</span>
+                    <span>{t('Salvar Consumo')}</span>
                   </button>
                 </div>
               </div>
@@ -1224,7 +1225,7 @@ const EstoqueView = () => {
         <DialogContent className="max-w-lg bg-card border border-border/60 rounded-3xl p-6">
           <DialogHeader>
             <DialogTitle className="text-base font-bold text-foreground">
-              Pedido #{selectedOrder?.readable_id || selectedOrder?.id.slice(0, 6)} · {selectedOrder?.group?.display_name}
+              {t('Pedido #')}{selectedOrder?.readable_id || selectedOrder?.id.slice(0, 6)} · {selectedOrder?.group?.display_name}
             </DialogTitle>
           </DialogHeader>
 
@@ -1232,20 +1233,20 @@ const EstoqueView = () => {
             <div className="space-y-4">
               <div className="p-3 rounded-xl bg-muted/30 border border-border/40 text-xs space-y-1">
                 <p>
-                  <span className="text-muted-foreground">Solicitado por:</span>{' '}
+                  <span className="text-muted-foreground">{t('Solicitado por:')}</span>{' '}
                   <span className="font-semibold text-foreground">{selectedOrder.student?.name}</span>
                 </p>
                 <p>
-                  <span className="text-muted-foreground">Data:</span>{' '}
+                  <span className="text-muted-foreground">{t('Data:')}</span>{' '}
                   <span className="font-medium text-foreground">
-                    {new Date(selectedOrder.created_at).toLocaleDateString('pt-BR')}
+                    {new Date(selectedOrder.created_at).toLocaleDateString(locale)}
                   </span>
                 </p>
               </div>
 
               {/* Items List */}
               <div className="space-y-2">
-                <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Itens do Pedido</p>
+                <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">{t('Itens do Pedido')}</p>
                 <div className="max-h-48 overflow-y-auto space-y-2 pr-1">
                   {selectedOrder.items?.map((item) => (
                     <div
@@ -1260,7 +1261,7 @@ const EstoqueView = () => {
                         />
                         <div>
                           <p className="font-semibold text-foreground">{item.store_item?.name}</p>
-                          <p className="text-muted-foreground">{item.quantity} unidade(s)</p>
+                          <p className="text-muted-foreground">{item.quantity} {t('unidade(s)')}</p>
                         </div>
                       </div>
                       <span className="font-bold text-foreground">
@@ -1279,7 +1280,7 @@ const EstoqueView = () => {
               {/* If Order is Approved, allow changing order status */}
               {selectedOrder.approved_at && !selectedOrder.metadata?.denied_at && (
                 <div className="pt-2 border-t border-border/40 space-y-2">
-                  <label className="text-xs font-medium text-muted-foreground block">Status de Entrega:</label>
+                  <label className="text-xs font-medium text-muted-foreground block">{t('Status de Entrega:')}</label>
                   <div className="flex gap-2">
                     <select
                       value={orderStatusSelection}
@@ -1288,7 +1289,7 @@ const EstoqueView = () => {
                     >
                       {hubOrderStatusTypes.map((st) => (
                         <option key={st} value={st}>
-                          {LABEL_STATUSES[st]}
+                          {t(LABEL_STATUSES[st])}
                         </option>
                       ))}
                     </select>
@@ -1296,7 +1297,7 @@ const EstoqueView = () => {
                       onClick={() => handleStatusChange(selectedOrder, orderStatusSelection)}
                       className="px-3.5 py-1.5 rounded-xl bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary/90"
                     >
-                      Salvar
+                      {t('Salvar')}
                     </button>
                   </div>
                 </div>
@@ -1309,13 +1310,13 @@ const EstoqueView = () => {
                     onClick={() => handleRejectOrder(selectedOrder)}
                     className="px-4 py-2 rounded-xl text-xs font-semibold text-red-500 hover:bg-red-500/10 transition-colors"
                   >
-                    Rejeitar Pedido
+                    {t('Rejeitar Pedido')}
                   </button>
                   <button
                     onClick={() => handleApproveOrder(selectedOrder)}
                     className="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500 text-white hover:bg-emerald-600 transition-colors shadow-sm"
                   >
-                    Aprovar Pedido
+                    {t('Aprovar Pedido')}
                   </button>
                 </div>
               )}

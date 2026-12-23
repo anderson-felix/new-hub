@@ -1,3 +1,4 @@
+import { t } from '@/i18n';
 type ResponseType = { success: boolean; data: any; status: number };
 type FuncType = (code: string) => Promise<ResponseType>;
 
@@ -9,7 +10,7 @@ export const compileCode: FuncType = async (code) => {
 
     // Validação: Verifica se o código foi realmente enviado
     if (!code) {
-      throw new Error(`Código não fornecido`);
+      throw new Error(t('Código não fornecido'));
     }
 
     // 2. Recupera as credenciais seguras das variáveis de ambiente do servidor
@@ -19,7 +20,7 @@ export const compileCode: FuncType = async (code) => {
 
     // Validação: Verifica se a API Key está configurada no servidor
     if (!apiKey) {
-      throw new Error(`Configuração de servidor inválida (API Key não definida)`);
+      throw new Error(t('Configuração de servidor inválida (API Key não definida)'));
     }
 
     // 3. Encaminha a requisição para o servidor de compilação externo
@@ -40,7 +41,7 @@ export const compileCode: FuncType = async (code) => {
     const contentType = response.headers.get('content-type');
     if (!contentType || !contentType.includes('application/json')) {
       const textBody = await response.text();
-      throw new Error(`Resposta inválida do servidor de compilação: ${textBody}`);
+      throw new Error(t('Resposta inválida do servidor de compilação: {0}', textBody));
     }
 
     const data = await response.json();
@@ -50,6 +51,6 @@ export const compileCode: FuncType = async (code) => {
     return { data, status: response.status, success: response.ok };
   } catch (error: any) {
     // Tratamento de erros inesperados (ex: falha de rede ao conectar com a API externa)
-    throw new Error(`Erro interno no servidor de compilação (Proxy): ${error.message || 'Erro desconhecido'}`);
+    throw new Error(t('Erro interno no servidor de compilação (Proxy): {0}', error.message || 'Erro desconhecido'));
   }
 };

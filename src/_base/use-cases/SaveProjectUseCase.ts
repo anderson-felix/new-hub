@@ -1,3 +1,4 @@
+import { t } from '@/i18n';
 /**
  * SaveProjectUseCase - Caso de uso para persistência de projetos com metadados.
  * 
@@ -12,7 +13,7 @@ export class SaveProjectUseCase {
 
     public async execute(project: ProjectData): Promise<void> {
         if (!project.name) {
-            throw new Error('O projeto deve ter um nome para ser salvo.');
+            throw new Error(t('O projeto deve ter um nome para ser salvo.'));
         }
         
         // Enriquece os metadados do projeto com timestamp e versão antes de salvar

@@ -13,6 +13,7 @@
 import {Transport, ESPLoader} from 'esptool-js';
 import {delay} from './byte-utils';
 import {translateEsptoolError} from './esptool-errors';
+import uiText from '../ui-text';
 
 // Binário de release do MicroPython pro ESP32 (micropython.org) começa em
 // 0x1000 — ele traz bootloader + partições + app a partir desse offset. É
@@ -51,9 +52,11 @@ const textEncoder = new TextEncoder();
 const FIRMWARE_URL = process.env.MICROPYTHON_FIRMWARE_URL ||
     `${process.env.ROOT || ''}firmware/esp32-micropython.bin`;
 
-const FIRMWARE_MISSING_MESSAGE = 'A placa não está com o MicroPython instalado e o firmware não foi ' +
+const FIRMWARE_MISSING_MESSAGE = uiText(
+    'A placa não está com o MicroPython instalado e o firmware não foi ' +
     'encontrado para gravá-lo automaticamente. Coloque o arquivo .bin do MicroPython em ' +
-    '"static/firmware/esp32-micropython.bin" (ou aponte MICROPYTHON_FIRMWARE_URL para ele).';
+    '"static/firmware/esp32-micropython.bin" (ou aponte MICROPYTHON_FIRMWARE_URL para ele).'
+);
 
 /**
  * Manda um Ctrl+C na porta e espera o prompt do REPL (`>>>`) aparecer.
@@ -132,7 +135,7 @@ export const waitForMicroPythonRepl = async function (link, timeoutMs = 12000) {
         if (await probeOnce(link)) return;
         await delay(400);
     }
-    throw new Error('O MicroPython foi gravado, mas a placa não respondeu após reiniciar.');
+    throw new Error(uiText('O MicroPython foi gravado, mas a placa não respondeu após reiniciar.'));
 };
 
 /**

@@ -5,6 +5,7 @@ import {isBoardConnected, writeToBoard} from '../board-connection';
 import {setMlVisionExtension} from './instance';
 import blockIconURI from '../libraries/extensions/mlVision/cerebro-bloco.svg';
 import menuIconURI from '../libraries/extensions/mlVision/cerebro.svg';
+import uiText from '../ui-text';
 
 const EXTENSION_ID = 'mlVision';
 
@@ -24,7 +25,7 @@ const MODAL_ACCENT_COLOR = '#0098DA';
 const DEFAULT_MODEL_DEFS = [
     {
         id: 'model_especies',
-        name: 'Classificador de Espécies',
+        name: uiText('Classificador de Espécies'),
         jsonUrl: `${process.env.ROOT}mock-models/model_especies/teachable-machine-model.json`,
         binUrl: `${process.env.ROOT}mock-models/model_especies/teachable-machine-model.weights.bin`,
         metadataUrl: `${process.env.ROOT}mock-models/model_especies/metadata.json`
@@ -127,13 +128,13 @@ class MLVisionExtension {
                     // nada carregado. Quem reexecuta este getInfo depois da
                     // troca é o requestToolboxExtensionsUpdate em
                     // _applyLoadedModel.
-                    text: this.customModel ? 'Trocar modelo' : 'Carregar modelo',
+                    text: this.customModel ? uiText('Trocar modelo') : uiText('Carregar modelo'),
                     func: 'loadModel'
                 },
                 {
                     opcode: 'whenClassIdentified',
                     blockType: BlockType.CONDITIONAL,
-                    text: 'quando receber classe [CLASS] executar',
+                    text: uiText('quando receber classe [CLASS] executar'),
                     arguments: {
                         CLASS: {
                             type: ArgumentType.STRING,
@@ -144,7 +145,7 @@ class MLVisionExtension {
                 {
                     opcode: 'isClassIdentified',
                     blockType: BlockType.BOOLEAN,
-                    text: 'classe [CLASS] detectada',
+                    text: uiText('classe [CLASS] detectada'),
                     arguments: {
                         CLASS: {
                             type: ArgumentType.STRING,
@@ -155,12 +156,12 @@ class MLVisionExtension {
                 {
                     opcode: 'getIdentifiedClass',
                     blockType: BlockType.REPORTER,
-                    text: 'classe identificada'
+                    text: uiText('classe identificada')
                 },
                 {
                     opcode: 'getConfidence',
                     blockType: BlockType.REPORTER,
-                    text: 'porcentagem de [CLASS]',
+                    text: uiText('porcentagem de [CLASS]'),
                     arguments: {
                         CLASS: {
                             type: ArgumentType.STRING,
@@ -242,7 +243,7 @@ class MLVisionExtension {
         title.textContent = 'Vision Lab';
         title.style.cssText = 'margin: 0; font-size: 1.5rem; font-weight: 800; color: #1e293b;';
         const subtitle = document.createElement('p');
-        subtitle.textContent = 'ESCOLHA SEU MODELO';
+        subtitle.textContent = uiText('ESCOLHA SEU MODELO');
         subtitle.style.cssText =
             `margin: 3px 0 0 0; font-size: 11px; font-weight: 800; color: ${MODAL_ACCENT_COLOR}; ` +
             'letter-spacing: 0.08em;';
@@ -304,15 +305,15 @@ class MLVisionExtension {
         DEFAULT_MODEL_DEFS.forEach(def => {
             grid.appendChild(this._buildModelCard({
                 title: def.name,
-                subtitle: 'Modelos Padrão',
+                subtitle: uiText('Modelos Padrão'),
                 selected: this.activeModelId === def.id,
                 onClick: () => this._selectDefaultModel(def)
             }));
         });
 
         grid.appendChild(this._buildModelCard({
-            title: 'Carregar do Computador',
-            subtitle: 'Arquivos .json / .bin',
+            title: uiText('Carregar do Computador'),
+            subtitle: uiText('Arquivos .json / .bin'),
             selected: this.activeModelId === 'custom',
             onClick: () => {
                 this.modelPanelView = 'upload';
@@ -360,7 +361,7 @@ class MLVisionExtension {
         card.appendChild(icon);
 
         const nameEl = document.createElement('span');
-        nameEl.textContent = loading ? 'Carregando...' : title;
+        nameEl.textContent = loading ? uiText('Carregando...') : title;
         nameEl.style.cssText = 'font-size: 15px; font-weight: 700; color: #475569; line-height: 1.25;';
         card.appendChild(nameEl);
 
@@ -370,7 +371,7 @@ class MLVisionExtension {
         card.appendChild(subEl);
 
         const badge = document.createElement('span');
-        badge.textContent = selected ? 'Em Uso' : 'Selecionar';
+        badge.textContent = selected ? uiText('Em Uso') : uiText('Selecionar');
         badge.style.cssText = `
             font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
             padding: 5px 14px; border-radius: 999px; margin-top: 4px;
@@ -386,7 +387,7 @@ class MLVisionExtension {
 
         const backBtn = document.createElement('button');
         backBtn.type = 'button';
-        backBtn.textContent = '← Voltar aos modelos';
+        backBtn.textContent = uiText('← Voltar aos modelos');
         backBtn.style.cssText = `
             background: transparent; border: none; color: #64748b; font-size: 11px;
             font-weight: 700; cursor: pointer; padding: 0 0 14px 0;
@@ -424,7 +425,7 @@ class MLVisionExtension {
 
         const loadBtn = document.createElement('button');
         loadBtn.type = 'button';
-        loadBtn.textContent = 'Carregar';
+        loadBtn.textContent = uiText('Carregar');
         loadBtn.style.cssText = `
             width: 100%; padding: 10px; border-radius: 8px; border: none; margin-top: 4px;
             background: ${MODAL_ACCENT_COLOR}; color: #fff; cursor: pointer; font-weight: 700;
@@ -493,7 +494,7 @@ class MLVisionExtension {
             }, 400);
         } catch (err) {
             console.error('[Vision Lab] Erro ao carregar modelo padrão', err);
-            this.galleryStatus = `Erro ao carregar "${def.name}".`;
+            this.galleryStatus = uiText('Erro ao carregar "{0}".', def.name);
             this._renderModelPanelBody();
         }
     }
@@ -505,15 +506,15 @@ class MLVisionExtension {
         DEFAULT_MODEL_DEFS.forEach(def => {
             grid.appendChild(this._buildModelCard({
                 title: def.name,
-                subtitle: 'Modelos Padrão',
+                subtitle: uiText('Modelos Padrão'),
                 selected: this.activeModelId === def.id,
                 loading: loading && def.id === modelId,
                 onClick: () => this._selectDefaultModel(def)
             }));
         });
         grid.appendChild(this._buildModelCard({
-            title: 'Carregar do Computador',
-            subtitle: 'Arquivos .json / .bin',
+            title: uiText('Carregar do Computador'),
+            subtitle: uiText('Arquivos .json / .bin'),
             selected: this.activeModelId === 'custom',
             onClick: () => {
                 this.modelPanelView = 'upload';
@@ -524,11 +525,11 @@ class MLVisionExtension {
 
     async _handleLoadModel (jsonFile, binFile, metaFile) {
         if (!jsonFile || !binFile) {
-            this.loaderStatusEl.textContent = 'Selecione o model.json e o weights.bin.';
+            this.loaderStatusEl.textContent = uiText('Selecione o model.json e o weights.bin.');
             return;
         }
 
-        this.loaderStatusEl.textContent = 'Carregando...';
+        this.loaderStatusEl.textContent = uiText('Carregando...');
 
         try {
             const tf = await loadTf();
@@ -554,13 +555,13 @@ class MLVisionExtension {
 
             this._applyLoadedModel(loaded, labels, 'custom');
 
-            this.loaderStatusEl.textContent = `Modelo carregado! ${labels.length} classes.`;
+            this.loaderStatusEl.textContent = uiText('Modelo carregado! {0} classes.', labels.length);
             setTimeout(() => {
                 if (this.loaderEl) this.loaderEl.style.display = 'none';
             }, 600);
         } catch (err) {
             console.error('[Vision Lab] Erro ao carregar modelo', err);
-            this.loaderStatusEl.textContent = 'Erro ao carregar. Verifique os arquivos selecionados.';
+            this.loaderStatusEl.textContent = uiText('Erro ao carregar. Verifique os arquivos selecionados.');
         }
     }
 
@@ -622,7 +623,7 @@ class MLVisionExtension {
         dot.style.cssText = 'font-size: 8px; color: #cbd5e1; flex-shrink: 0;';
         dot.textContent = '●';
         const title = document.createElement('h6');
-        title.textContent = 'Câmera IA';
+        title.textContent = uiText('Câmera IA');
         title.style.cssText = 'margin: 0; font-weight: 600; font-size: 0.85rem; white-space: nowrap;';
         titleWrap.appendChild(dot);
         titleWrap.appendChild(title);
@@ -649,7 +650,7 @@ class MLVisionExtension {
             return btn;
         };
         this.tabWebcamBtn = makeTabBtn('webcam', 'Webcam');
-        this.tabArquivoBtn = makeTabBtn('arquivo', 'Arquivo');
+        this.tabArquivoBtn = makeTabBtn('arquivo', uiText('Arquivo'));
         tabGroup.appendChild(this.tabWebcamBtn);
         tabGroup.appendChild(this.tabArquivoBtn);
         controls.appendChild(tabGroup);
@@ -669,9 +670,9 @@ class MLVisionExtension {
             };
             return btn;
         };
-        this.collapseBtn = makeIconBtn('Minimizar', () => this._setCollapsed(!this.collapsed));
+        this.collapseBtn = makeIconBtn(uiText('Minimizar'), () => this._setCollapsed(!this.collapsed));
         this.collapseBtn.textContent = '–';
-        const closeBtn = makeIconBtn('Fechar Vídeo', () => this.closeWindow());
+        const closeBtn = makeIconBtn(uiText('Fechar Vídeo'), () => this.closeWindow());
         closeBtn.textContent = '✕';
         controls.appendChild(this.collapseBtn);
         controls.appendChild(closeBtn);
@@ -731,7 +732,7 @@ class MLVisionExtension {
         dropzone.innerHTML =
             '<span style="font-size: 28px;">⭱</span>' +
             '<span style="font-size: 10px; font-weight: 900; letter-spacing: 0.08em; ' +
-            'text-transform: uppercase;">Escolher Imagem</span>';
+            `text-transform: uppercase;">${uiText('Escolher Imagem')}</span>`;
         dropzone.onmousedown = e => e.stopPropagation();
         dropzone.onclick = () => this.fileInputEl.click();
         viewport.appendChild(dropzone);
@@ -747,7 +748,7 @@ class MLVisionExtension {
 
         const swapBtn = document.createElement('button');
         swapBtn.type = 'button';
-        swapBtn.textContent = '↺ Trocar imagem';
+        swapBtn.textContent = uiText('↺ Trocar imagem');
         swapBtn.style.cssText = `
             display: none; width: 100%; margin-top: 8px; padding: 4px 0; background: transparent; border: none;
             color: #9ca3af; font-size: 9px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase;
@@ -828,7 +829,7 @@ class MLVisionExtension {
         this.collapsed = collapsed;
         this.bodyEl.style.display = collapsed ? 'none' : 'flex';
         this.collapseBtn.textContent = collapsed ? '▢' : '–';
-        this.collapseBtn.title = collapsed ? 'Expandir' : 'Minimizar';
+        this.collapseBtn.title = collapsed ? uiText('Expandir') : uiText('Minimizar');
         if (collapsed) {
             this._stopCamera();
         } else if (this.activeTab === 'webcam') {
@@ -852,7 +853,7 @@ class MLVisionExtension {
         } else if (showWebcam && !this.cameraReady) {
             this.statusOverlayEl.style.display = 'flex';
             this.statusOverlayEl.style.color = '#9ca3af';
-            this.statusOverlayEl.textContent = 'Ligando...';
+            this.statusOverlayEl.textContent = uiText('Ligando...');
         } else {
             this.statusOverlayEl.style.display = 'none';
         }
@@ -881,7 +882,7 @@ class MLVisionExtension {
             await this._runInference(this.fileImgEl);
         } catch (err) {
             console.error('[Vision Lab] Erro na inferência do arquivo', err);
-            this.cameraError = 'Erro na inferência';
+            this.cameraError = uiText('Erro na inferência');
             this._updateViewport();
         }
     }
@@ -1026,7 +1027,7 @@ class MLVisionExtension {
         const items = labels.map(label => ({label, value: hasPredictions ? (this.predictions[label] || 0) : 0}));
 
         if (items.length === 0) {
-            const waitingText = this.activeTab === 'webcam' ? 'Aguardando vídeo...' : 'Envie uma imagem...';
+            const waitingText = this.activeTab === 'webcam' ? uiText('Aguardando vídeo...') : uiText('Envie uma imagem...');
             this.barsEl.appendChild(this._buildPlaceholder(waitingText));
             return;
         }
@@ -1105,7 +1106,7 @@ class MLVisionExtension {
             this._updateViewport();
         } catch (err) {
             console.error('[Vision Lab] Erro ao acessar a câmera', err);
-            this.cameraError = err instanceof Error ? err.message : 'Erro ao acessar câmera';
+            this.cameraError = err instanceof Error ? err.message : uiText('Erro ao acessar câmera');
             this._updateViewport();
             return;
         }

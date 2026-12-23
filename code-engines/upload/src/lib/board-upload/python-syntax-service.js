@@ -1,3 +1,4 @@
+import uiText from '../ui-text';
 /**
  * Cliente do endpoint `/checkPythonSyntax` do compiler-api: roda o parser
  * real do CPython (`ast.parse`) no código MicroPython gerado. Diferente de
@@ -33,16 +34,16 @@ export const checkPythonSyntax = async function (code) {
             signal: controller.signal
         });
     } catch (error) {
-        throw new Error('Servidor Offline ou Erro de Conexão');
+        throw new Error(uiText('Servidor Offline ou Erro de Conexão'));
     } finally {
         clearTimeout(timeoutId);
     }
 
     if (!response.ok) {
         if (response.status === 500) {
-            throw new Error('Erro no Servidor de Compilação, tente novamente mais tarde.');
+            throw new Error(uiText('Erro no Servidor de Compilação, tente novamente mais tarde.'));
         }
-        throw new Error(`Erro HTTP: ${response.status}`);
+        throw new Error(uiText('Erro HTTP: {0}', response.status));
     }
 
     return response.json();
@@ -56,9 +57,9 @@ export const checkPythonSyntax = async function (code) {
  * @returns {string} mensagem formatada.
  */
 export const formatSyntaxError = function (result) {
-    const tipo = result.errorType || 'Erro de sintaxe';
+    const tipo = result.errorType || uiText('Erro de sintaxe');
     const local = result.line ? ` (linha ${result.line})` : '';
-    const detalhe = result.message || 'Código inválido.';
+    const detalhe = result.message || uiText('Código inválido.');
     const trecho = result.lineText ? ` — "${result.lineText}"` : '';
     return `${tipo}${local}: ${detalhe}${trecho}`;
 };

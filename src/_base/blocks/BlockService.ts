@@ -15,6 +15,7 @@ import { BlockStageDefinitions } from '../config/stage_blocks';
 import { IBlockDefinition, IToolboxDefinition } from '../domain/entities/IBlockly';
 import { ToolboxDefinition, ToolboxUploadDefinition } from '../config/toolbox';
 import { BlockBoardDefinitions } from '../config/custom_definitions';
+import { translateBlocks } from '@/i18n/blocks';
 
 export class BlockService {
   // Controla se os blocos já foram registrados para evitar duplicidade
@@ -32,7 +33,7 @@ export class BlockService {
     try {
       // 1. Registra os blocos do modo "Stage" (Palco/Visual)
       // Estes blocos são usados para a lógica de animação e interação visual.
-      (BlockStageDefinitions as IBlockDefinition[]).forEach((blockDef: IBlockDefinition) => {
+      translateBlocks(BlockStageDefinitions as IBlockDefinition[]).forEach((blockDef: IBlockDefinition) => {
         if (!Blockly.Blocks[blockDef.type]) {
           Blockly.Blocks[blockDef.type] = {
             init: function (this: Blockly.Block) {
@@ -44,7 +45,7 @@ export class BlockService {
 
       // 2. Registra os blocos do modo "Board" (Placa/Arduino)
       // Estes blocos são usados para gerar código C++ para o hardware.
-      (BlockBoardDefinitions as IBlockDefinition[]).forEach((blockDef: IBlockDefinition) => {
+      translateBlocks(BlockBoardDefinitions as IBlockDefinition[]).forEach((blockDef: IBlockDefinition) => {
         if (!Blockly.Blocks[blockDef.type]) {
           Blockly.Blocks[blockDef.type] = {
             init: function (this: Blockly.Block) {

@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { useUser } from '@/hooks/useUser';
 import { toast } from 'sonner';
 import AuthLogo from './AuthLogo';
+import { t } from '@/i18n';
 
 interface LoginFormProps {
   onSignUp: () => void;
@@ -29,7 +30,7 @@ const LoginForm = ({ onSignUp, onForgotPassword, onSupport }: LoginFormProps) =>
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email) {
-      toast.error('Informe seu e-mail ou nome de usuário');
+      toast.error(t('Informe seu e-mail ou nome de usuário'));
       return;
     }
 
@@ -37,11 +38,11 @@ const LoginForm = ({ onSignUp, onForgotPassword, onSupport }: LoginFormProps) =>
     try {
       const loggedUser = await login(email, password, rememberMe);
       if (loggedUser) {
-        toast.success(`Bem-vindo, ${loggedUser.name}!`);
+        toast.success(t('Bem-vindo, {0}!', loggedUser.name));
         navigate('/dashboard');
       }
     } catch (err: any) {
-      const msg = err?.response?.data?.message || err?.message || 'Erro ao realizar login. Verifique suas credenciais.';
+      const msg = err?.response?.data?.message || err?.message || t('Erro ao realizar login. Verifique suas credenciais.');
       toast.error(msg);
     } finally {
       setLoading(false);
@@ -58,12 +59,12 @@ const LoginForm = ({ onSignUp, onForgotPassword, onSupport }: LoginFormProps) =>
     >
       <AuthLogo />
       <h1 className="text-xl font-semibold text-center text-foreground mb-1">
-        Entrar na sua conta
+        {t('Entrar na sua conta')}
       </h1>
       <p className="text-sm text-center text-muted-foreground mb-6">
-        Ainda não tem conta?{' '}
+        {t('Ainda não tem conta?')}{' '}
         <button onClick={onSignUp} className="link-animated text-primary font-medium cursor-pointer">
-          Cadastre-se
+          {t('Cadastre-se')}
         </button>
       </p>
 
@@ -73,7 +74,7 @@ const LoginForm = ({ onSignUp, onForgotPassword, onSupport }: LoginFormProps) =>
           <input
             ref={emailRef}
             type="text"
-            placeholder="E-mail ou usuário"
+            placeholder={t('E-mail ou usuário')}
             className="apple-input pl-10"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -84,7 +85,7 @@ const LoginForm = ({ onSignUp, onForgotPassword, onSupport }: LoginFormProps) =>
           <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <input
             type={showPassword ? 'text' : 'password'}
-            placeholder="Senha"
+            placeholder={t('Senha')}
             className="apple-input pl-10 pr-10"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -113,15 +114,15 @@ const LoginForm = ({ onSignUp, onForgotPassword, onSupport }: LoginFormProps) =>
                 }`}
               />
             </button>
-            <span className="text-sm text-muted-foreground">Manter conectado</span>
+            <span className="text-sm text-muted-foreground">{t('Manter conectado')}</span>
           </label>
           <button type="button" className="link-animated text-xs" onClick={onForgotPassword}>
-            Esqueceu sua senha?
+            {t('Esqueceu sua senha?')}
           </button>
         </div>
 
         <button type="submit" className="apple-btn mt-4" disabled={loading}>
-          {loading ? <Loader2 className="w-5 h-5 animate-spin mx-auto" /> : 'Entrar'}
+          {loading ? <Loader2 className="w-5 h-5 animate-spin mx-auto" /> : t('Entrar')}
         </button>
       </form>
 
@@ -132,7 +133,7 @@ const LoginForm = ({ onSignUp, onForgotPassword, onSupport }: LoginFormProps) =>
             onClick={onSupport}
             className="text-xs text-muted-foreground hover:text-primary transition-colors cursor-pointer"
           >
-            Não está conseguindo acessar? <span className="font-semibold underline">Suporte PiCode</span>
+            {t('Não está conseguindo acessar?')} <span className="font-semibold underline">{t('Suporte PiCode')}</span>
           </button>
         </div>
       )}

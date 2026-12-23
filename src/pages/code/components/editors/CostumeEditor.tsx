@@ -11,6 +11,7 @@ import dynamic from 'next/dynamic';
 import { useExecutionRunner } from '@/_base/context/ExecutionRunnerContext';
 import { ScratchAddButton } from '../shared/ScratchAddButton';
 import { LoadingEditor } from '../shared/LoadingEditor';
+import { t } from '@/i18n';
 
 const PaintEditor = dynamic(() => import('./PaintEditor/index'), {
   ssr: false,
@@ -43,7 +44,7 @@ export default function CostumeEditor() {
   }, []);
 
   if (!activeSprite) {
-    return <div className="p-4 flex-1 h-full bg-white flex items-center justify-center text-gray-500">Nenhum ator selecionado</div>;
+    return <div className="p-4 flex-1 h-full bg-white flex items-center justify-center text-gray-500">{t('Nenhum ator selecionado')}</div>;
   }
 
   const handleUploadClick = () => fileInputRef.current?.click();
@@ -211,7 +212,7 @@ export default function CostumeEditor() {
                       e.currentTarget.style.backgroundColor = 'white';
                       e.currentTarget.style.color = '#575e75';
                     }}
-                    title="Excluir fantasia"
+                    title={t('Excluir fantasia')}
                   >
                     <i className="bi bi-x-lg" style={{ fontSize: '8px' }}></i>
                   </button>
@@ -220,7 +221,7 @@ export default function CostumeEditor() {
             })}
 
             {(!activeSprite.costumes || activeSprite.costumes.length === 0) && (
-              <div className="text-gray-400 text-center py-4 text-xs w-full">Nenhuma fantasia.</div>
+              <div className="text-gray-400 text-center py-4 text-xs w-full">{t('Nenhuma fantasia.')}</div>
             )}
           </div>
 
@@ -228,17 +229,17 @@ export default function CostumeEditor() {
           <div style={{ position: 'absolute', bottom: 0, width: '100%', height: '80px', pointerEvents: 'none' }}>
             <div style={{ pointerEvents: 'auto' }}>
               <ScratchAddButton
-                mainLabel="Escolha uma Fantasia"
-                mainTitle="Escolher uma Fantasia"
+                mainLabel={t('Escolha uma Fantasia')}
+                mainTitle={t('Escolher uma Fantasia')}
                 mainIcon="bi-person-plus-fill"
                 onMainClick={() => {}}
                 center={true}
                 alignLabel="right"
                 items={[
-                  { icon: 'bi-upload', title: 'Carregar Fantasia', onClick: handleUploadClick },
-                  { icon: 'bi-stars', title: 'Surpresa', onClick: () => {} },
-                  { icon: 'bi-brush', title: 'Pintar', onClick: async () => { await addCostumeToSprite(activeSprite.id); } },
-                  { icon: 'bi-search', title: 'Procurar', onClick: () => {} },
+                  { icon: 'bi-upload', title: t('Carregar Fantasia'), onClick: handleUploadClick },
+                  { icon: 'bi-stars', title: t('Surpresa'), onClick: () => {} },
+                  { icon: 'bi-brush', title: t('Pintar'), onClick: async () => { await addCostumeToSprite(activeSprite.id); } },
+                  { icon: 'bi-search', title: t('Procurar'), onClick: () => {} },
                 ]}
               />
               <input type="file" ref={fileInputRef} onChange={handleFileChange} accept="image/*" style={{ display: 'none' }} />
@@ -256,7 +257,7 @@ export default function CostumeEditor() {
                 key={activeSprite.id}
                 spriteId={activeSprite.id}
                 costumeId={activeCostumeId}
-                costumeName={currentCostume?.name || 'Fantasia'}
+                costumeName={currentCostume?.name || t('Fantasia')}
                 initialUrl={(() => {
                   // Para fantasias raster (PNG/JPG): o paint editor deve carregar do `url` (PNG puro)
                   // para sempre centralizar via handleRasterLoad. O `stageUrl` é o SVG wrapper usado
@@ -277,7 +278,7 @@ export default function CostumeEditor() {
             )}
           </div>
         ) : (
-          <div className="flex-1 flex items-center justify-center bg-[#e9eef2] text-gray-500">Nenhuma fantasia selecionada.</div>
+          <div className="flex-1 flex items-center justify-center bg-[#e9eef2] text-gray-500">{t('Nenhuma fantasia selecionada.')}</div>
         )}
       </div>
 
@@ -294,7 +295,7 @@ export default function CostumeEditor() {
             style={{ fontSize: '14px', fontWeight: '500' }}
           >
             <i className="bi bi-download"></i>
-            Exportar
+            {t('Exportar')}
           </button>
           <button
             className="w-full text-left px-4 py-2 hover:bg-blue-50 text-slate-700 flex items-center gap-2 border-0 bg-transparent transition-colors"
@@ -305,7 +306,7 @@ export default function CostumeEditor() {
             style={{ fontSize: '14px', fontWeight: '500' }}
           >
             <i className="bi bi-files"></i>
-            Duplicar
+            {t('Duplicar')}
           </button>
           <button
             className="w-full text-left px-4 py-2 hover:bg-blue-50 text-slate-700 flex items-center gap-2 border-0 bg-transparent transition-colors"
@@ -317,7 +318,7 @@ export default function CostumeEditor() {
             style={{ fontSize: '14px', fontWeight: '500' }}
           >
             <i className="bi bi-pencil"></i>
-            Renomear
+            {t('Renomear')}
           </button>
           <div className="h-[1px] bg-gray-100 my-1"></div>
           <button
@@ -329,7 +330,7 @@ export default function CostumeEditor() {
             style={{ fontSize: '14px', fontWeight: '500' }}
           >
             <i className="bi bi-trash"></i>
-            Excluir
+            {t('Excluir')}
           </button>
         </div>
       )}

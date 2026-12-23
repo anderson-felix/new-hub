@@ -1,5 +1,6 @@
 /* eslint-disable no-console */
 import { NextResponse } from 'next/server';
+import { t } from '@/i18n';
 
 type FuncType = () => Promise<any>;
 
@@ -13,7 +14,7 @@ export const restoreCode: FuncType = async () => {
     // Validação: Verifica se a API Key está configurada
     if (!apiKey) {
       console.error('Erro de configuração: COMPILER_API_KEY ausente');
-      throw new Error('Erro de configuração: COMPILER_API_KEY ausente');
+      throw new Error(t('Erro de configuração: COMPILER_API_KEY ausente'));
     }
 
     // 2. Chama a API externa para buscar o arquivo do firmware original
@@ -28,7 +29,7 @@ export const restoreCode: FuncType = async () => {
     if (!response.ok) {
       console.error('Falha ao buscar firmware externo. Status:', response.status);
 
-      throw new Error(`Erro ao buscar firmware na API externa: ${response.status}`);
+      throw new Error(t('Erro ao buscar firmware na API externa: {0}', response.status));
     }
 
     // 4. Recebe os dados do firmware (JSON contendo o hex ou binário)
@@ -39,6 +40,6 @@ export const restoreCode: FuncType = async () => {
   } catch (error: any) {
     // Tratamento de erros inesperados
     console.error('Erro no proxy de restauração:', error);
-    throw new Error(`Erro interno no proxy de restauração: ${error?.message || error || 'Erro desconhecido'}`);
+    throw new Error(t('Erro interno no proxy de restauração: {0}', error?.message || error || 'Erro desconhecido'));
   }
 };

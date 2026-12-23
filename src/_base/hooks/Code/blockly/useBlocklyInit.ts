@@ -61,6 +61,7 @@ import { setupFlyoutScale, setupFlyoutListeners, patchFlyoutScrollbar } from './
 import { registerBlocklyCategories, createCategoryIconObserver, applyCustomCategoryIcons } from '../../../lib/blockly/categories';
 import { MonitorData } from '@/_base/domain/entities';
 import { getStageToolbox, getUploadToolbox } from '@/_base/config/toolbox/index';
+import { tb, translateBlocks } from '@/i18n/blocks';
 
 function registerForceHat(this: Blockly.Block & { hat?: string }) {
   this.hat = 'cap';
@@ -142,9 +143,9 @@ export function useBlocklyInit(params: UseBlocklyInitParams): {
       }
       registerCustomExtensions();
 
-      Blockly.defineBlocksWithJsonArray(BlockStageDefinitions);
-      Blockly.defineBlocksWithJsonArray(BlockBoardDefinitions);
-      Blockly.defineBlocksWithJsonArray(CustomBlockDefinitions);
+      Blockly.defineBlocksWithJsonArray(translateBlocks(BlockStageDefinitions));
+      Blockly.defineBlocksWithJsonArray(translateBlocks(BlockBoardDefinitions));
+      Blockly.defineBlocksWithJsonArray(translateBlocks(CustomBlockDefinitions));
 
       Blockly.defineBlocksWithJsonArray([
         {
@@ -164,7 +165,7 @@ export function useBlocklyInit(params: UseBlocklyInitParams): {
         },
         {
           type: 'variables_set',
-          message0: 'definir %1 como %2',
+          message0: tb('definir %1 como %2'),
           args0: [
             {
               type: 'field_variable',
@@ -181,7 +182,7 @@ export function useBlocklyInit(params: UseBlocklyInitParams): {
         },
         {
           type: 'math_change',
-          message0: 'mudar %1 por %2',
+          message0: tb('mudar %1 por %2'),
           args0: [
             {
               type: 'field_variable',
@@ -199,7 +200,7 @@ export function useBlocklyInit(params: UseBlocklyInitParams): {
         },
         {
           type: 'data_showvariable',
-          message0: 'mostrar variável %1',
+          message0: tb('mostrar variável %1'),
           args0: [
             {
               type: 'field_variable',
@@ -215,7 +216,7 @@ export function useBlocklyInit(params: UseBlocklyInitParams): {
         },
         {
           type: 'data_hidevariable',
-          message0: 'esconder variável %1',
+          message0: tb('esconder variável %1'),
           args0: [
             {
               type: 'field_variable',

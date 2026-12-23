@@ -21,6 +21,7 @@ import { addProject } from '@/_base/services/project';
 import { generateProjectWithAI, generateProjectToolsWithAI } from '@/_base/classes/gpt';
 import { IHubProjectStep } from '@/_base/interfaces/project';
 import { toast } from 'sonner';
+import { t } from '@/i18n';
 
 type ModalStep =
   | 'creation_type'
@@ -110,12 +111,12 @@ const NewProjectDialog = ({ open, onOpenChange, turmaId, onProjectCreated }: Pro
         description: manualDescription.trim() || undefined,
         metadata: { steps: manualSteps },
       });
-      toast.success('Projeto criado com sucesso!');
+      toast.success(t('Projeto criado com sucesso!'));
       onProjectCreated(project);
       handleClose();
     } catch (err) {
       console.error('Erro ao criar projeto manual:', err);
-      toast.error('Erro ao criar projeto. Tente novamente.');
+      toast.error(t('Erro ao criar projeto. Tente novamente.'));
     } finally {
       setIsSubmitting(false);
     }
@@ -163,7 +164,7 @@ const NewProjectDialog = ({ open, onOpenChange, turmaId, onProjectCreated }: Pro
       setModalStep('edit_draft');
     } catch (err) {
       console.error('Erro ao gerar projeto com IA:', err);
-      toast.error('Não foi possível gerar o projeto com IA. Verifique sua conexão ou tente outro tópico.');
+      toast.error(t('Não foi possível gerar o projeto com IA. Verifique sua conexão ou tente outro tópico.'));
     } finally {
       setIsLoadingIa(false);
     }
@@ -183,12 +184,12 @@ const NewProjectDialog = ({ open, onOpenChange, turmaId, onProjectCreated }: Pro
           tools: aiDraft.tools,
         },
       });
-      toast.success('Projeto gerado e salvo com sucesso!');
+      toast.success(t('Projeto gerado e salvo com sucesso!'));
       onProjectCreated(project);
       handleClose();
     } catch (err) {
       console.error('Erro ao salvar projeto gerado pela IA:', err);
-      toast.error('Erro ao salvar projeto. Tente novamente.');
+      toast.error(t('Erro ao salvar projeto. Tente novamente.'));
     } finally {
       setIsSubmitting(false);
     }
@@ -220,9 +221,9 @@ const NewProjectDialog = ({ open, onOpenChange, turmaId, onProjectCreated }: Pro
                     <Sparkles className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-foreground text-lg">Método de criação do projeto</h3>
+                    <h3 className="font-bold text-foreground text-lg">{t('Método de criação do projeto')}</h3>
                     <p className="text-xs text-muted-foreground">
-                      Escolha como deseja iniciar a elaboração do projeto para a turma.
+                      {t('Escolha como deseja iniciar a elaboração do projeto para a turma.')}
                     </p>
                   </div>
                 </div>
@@ -240,9 +241,9 @@ const NewProjectDialog = ({ open, onOpenChange, turmaId, onProjectCreated }: Pro
                   <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-primary-foreground mb-3 shadow-md group-hover:scale-105 transition-transform">
                     <Wand2 className="w-5 h-5" />
                   </div>
-                  <h4 className="font-bold text-foreground text-base mb-1">Inteligência Artificial</h4>
+                  <h4 className="font-bold text-foreground text-base mb-1">{t('Inteligência Artificial')}</h4>
                   <p className="text-xs text-muted-foreground leading-relaxed">
-                    Gere o título, objetivo, etapas e alinhamento BNCC automaticamente a partir de um tópico.
+                    {t('Gere o título, objetivo, etapas e alinhamento BNCC automaticamente a partir de um tópico.')}
                   </p>
                 </button>
 
@@ -254,9 +255,9 @@ const NewProjectDialog = ({ open, onOpenChange, turmaId, onProjectCreated }: Pro
                   <div className="w-10 h-10 rounded-xl bg-muted flex items-center justify-center text-foreground mb-3 group-hover:scale-105 transition-transform">
                     <PenLine className="w-5 h-5" />
                   </div>
-                  <h4 className="font-bold text-foreground text-base mb-1">Criação Manual</h4>
+                  <h4 className="font-bold text-foreground text-base mb-1">{t('Criação Manual')}</h4>
                   <p className="text-xs text-muted-foreground leading-relaxed">
-                    Personalize o nome, objetivo pedagógico e as etapas do seu projeto passo a passo.
+                    {t('Personalize o nome, objetivo pedagógico e as etapas do seu projeto passo a passo.')}
                   </p>
                 </button>
               </div>
@@ -279,9 +280,9 @@ const NewProjectDialog = ({ open, onOpenChange, turmaId, onProjectCreated }: Pro
                     <Wand2 className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-foreground text-lg">Selecione o tópico do projeto</h3>
+                    <h3 className="font-bold text-foreground text-lg">{t('Selecione o tópico do projeto')}</h3>
                     <p className="text-xs text-muted-foreground">
-                      Escreva o assunto principal para a IA estruturar o projeto maker.
+                      {t('Escreva o assunto principal para a IA estruturar o projeto maker.')}
                     </p>
                   </div>
                 </div>
@@ -291,12 +292,12 @@ const NewProjectDialog = ({ open, onOpenChange, turmaId, onProjectCreated }: Pro
               </div>
 
               <div className="space-y-2 pt-2">
-                <label className="text-xs font-semibold text-foreground">Tópico do projeto</label>
+                <label className="text-xs font-semibold text-foreground">{t('Tópico do projeto')}</label>
                 <div className="relative">
                   <FileText className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                   <Input
                     autoFocus
-                    placeholder="Ex: Biologia, Ecossistema, Robótica Sustentável, Cidades Inteligentes..."
+                    placeholder={t('Ex: Biologia, Ecossistema, Robótica Sustentável, Cidades Inteligentes...')}
                     value={aiTopic}
                     onChange={(e) => setAiTopic(e.target.value)}
                     disabled={isLoadingIa}
@@ -313,7 +314,7 @@ const NewProjectDialog = ({ open, onOpenChange, turmaId, onProjectCreated }: Pro
                   onClick={() => setModalStep('creation_type')}
                   className="px-4 py-2 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-accent transition-colors"
                 >
-                  Voltar
+                  {t('Voltar')}
                 </button>
                 <button
                   type="button"
@@ -324,12 +325,12 @@ const NewProjectDialog = ({ open, onOpenChange, turmaId, onProjectCreated }: Pro
                   {isLoadingIa ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin" />
-                      Criando com IA...
+                      {t('Criando com IA...')}
                     </>
                   ) : (
                     <>
                       <Sparkles className="w-4 h-4" />
-                      Criar com IA
+                      {t('Criar com IA')}
                     </>
                   )}
                 </button>
@@ -353,9 +354,9 @@ const NewProjectDialog = ({ open, onOpenChange, turmaId, onProjectCreated }: Pro
                     <Sparkles className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-foreground text-lg">Revise os dados gerados pela IA</h3>
+                    <h3 className="font-bold text-foreground text-lg">{t('Revise os dados gerados pela IA')}</h3>
                     <p className="text-xs text-muted-foreground">
-                      Você pode ajustar os títulos, objetivo e etapas antes de salvar o projeto.
+                      {t('Você pode ajustar os títulos, objetivo e etapas antes de salvar o projeto.')}
                     </p>
                   </div>
                 </div>
@@ -372,12 +373,12 @@ const NewProjectDialog = ({ open, onOpenChange, turmaId, onProjectCreated }: Pro
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border/70 text-xs font-semibold text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
-                    Gerar novamente
+                    {t('Gerar novamente')}
                   </button>
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-foreground">Título do Projeto</label>
+                  <label className="text-xs font-bold text-foreground">{t('Título do Projeto')}</label>
                   <Input
                     value={aiDraft.title}
                     onChange={(e) => setAiDraft({ ...aiDraft, title: e.target.value })}
@@ -386,7 +387,7 @@ const NewProjectDialog = ({ open, onOpenChange, turmaId, onProjectCreated }: Pro
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-foreground">Descrição / Objetivo</label>
+                  <label className="text-xs font-bold text-foreground">{t('Descrição / Objetivo')}</label>
                   <Textarea
                     value={aiDraft.description}
                     onChange={(e) => setAiDraft({ ...aiDraft, description: e.target.value })}
@@ -396,17 +397,17 @@ const NewProjectDialog = ({ open, onOpenChange, turmaId, onProjectCreated }: Pro
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-foreground">Materiais Sugeridos</label>
+                  <label className="text-xs font-bold text-foreground">{t('Materiais Sugeridos')}</label>
                   <Input
                     readOnly
-                    value={aiDraft.tools?.join(', ') || 'Nenhum material listado'}
+                    value={aiDraft.tools?.join(', ') || t('Nenhum material listado')}
                     className="h-10 rounded-xl bg-muted/30 cursor-default text-muted-foreground text-xs"
                   />
                 </div>
 
                 <div className="space-y-3 pt-2">
                   <label className="text-xs font-bold text-foreground block">
-                    Etapas do Projeto ({aiDraft.steps.length})
+                    {t('Etapas do Projeto (')}{aiDraft.steps.length})
                   </label>
                   {aiDraft.steps.map((step, idx) => (
                     <div
@@ -424,7 +425,7 @@ const NewProjectDialog = ({ open, onOpenChange, turmaId, onProjectCreated }: Pro
                             newSteps[idx] = { ...newSteps[idx], title: e.target.value };
                             setAiDraft({ ...aiDraft, steps: newSteps });
                           }}
-                          placeholder={`Nome da etapa ${idx + 1}`}
+                          placeholder={t('Nome da etapa {0}', idx + 1)}
                           className="h-8 text-xs font-semibold"
                         />
                       </div>
@@ -435,7 +436,7 @@ const NewProjectDialog = ({ open, onOpenChange, turmaId, onProjectCreated }: Pro
                           newSteps[idx] = { ...newSteps[idx], description: e.target.value };
                           setAiDraft({ ...aiDraft, steps: newSteps });
                         }}
-                        placeholder="Descrição da atividade..."
+                        placeholder={t('Descrição da atividade...')}
                         rows={2}
                         className="text-xs rounded-lg resize-none min-h-[60px]"
                       />
@@ -451,7 +452,7 @@ const NewProjectDialog = ({ open, onOpenChange, turmaId, onProjectCreated }: Pro
                   onClick={() => setModalStep('creation_topic')}
                   className="px-4 py-2 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-accent transition-colors"
                 >
-                  Voltar
+                  {t('Voltar')}
                 </button>
                 <button
                   type="button"
@@ -462,12 +463,12 @@ const NewProjectDialog = ({ open, onOpenChange, turmaId, onProjectCreated }: Pro
                   {isSubmitting ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin" />
-                      Salvando...
+                      {t('Salvando...')}
                     </>
                   ) : (
                     <>
                       <Check className="w-4 h-4 stroke-[3]" />
-                      Salvar e criar projeto
+                      {t('Salvar e criar projeto')}
                     </>
                   )}
                 </button>
@@ -491,9 +492,9 @@ const NewProjectDialog = ({ open, onOpenChange, turmaId, onProjectCreated }: Pro
                     <PenLine className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-foreground text-lg">Criação manual do projeto</h3>
+                    <h3 className="font-bold text-foreground text-lg">{t('Criação manual do projeto')}</h3>
                     <p className="text-xs text-muted-foreground">
-                      Forneça um nome e uma descrição para o seu projeto.
+                      {t('Forneça um nome e uma descrição para o seu projeto.')}
                     </p>
                   </div>
                 </div>
@@ -504,10 +505,10 @@ const NewProjectDialog = ({ open, onOpenChange, turmaId, onProjectCreated }: Pro
 
               <div className="space-y-4 pt-1">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-foreground">Nome do Projeto *</label>
+                  <label className="text-xs font-semibold text-foreground">{t('Nome do Projeto *')}</label>
                   <Input
                     autoFocus
-                    placeholder="Ex: Pitch Deck Maker, Carro Solar..."
+                    placeholder={t('Ex: Pitch Deck Maker, Carro Solar...')}
                     value={manualTitle}
                     onChange={(e) => setManualTitle(e.target.value)}
                     className="h-11 rounded-xl"
@@ -515,9 +516,9 @@ const NewProjectDialog = ({ open, onOpenChange, turmaId, onProjectCreated }: Pro
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-foreground">Descrição / Ideia</label>
+                  <label className="text-xs font-semibold text-foreground">{t('Descrição / Ideia')}</label>
                   <Textarea
-                    placeholder="Descreva a ideia e os objetivos pedagógicos..."
+                    placeholder={t('Descreva a ideia e os objetivos pedagógicos...')}
                     value={manualDescription}
                     onChange={(e) => setManualDescription(e.target.value)}
                     rows={4}
@@ -532,7 +533,7 @@ const NewProjectDialog = ({ open, onOpenChange, turmaId, onProjectCreated }: Pro
                   onClick={() => setModalStep('creation_type')}
                   className="px-4 py-2 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-accent transition-colors"
                 >
-                  Voltar
+                  {t('Voltar')}
                 </button>
                 <button
                   type="button"
@@ -540,7 +541,7 @@ const NewProjectDialog = ({ open, onOpenChange, turmaId, onProjectCreated }: Pro
                   onClick={handleProceedToQuantity}
                   className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-bold shadow-md hover:brightness-105 transition-all disabled:opacity-50"
                 >
-                  Prosseguir
+                  {t('Prosseguir')}
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
@@ -563,9 +564,9 @@ const NewProjectDialog = ({ open, onOpenChange, turmaId, onProjectCreated }: Pro
                     <Layers className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-foreground text-lg">Configuração das etapas</h3>
+                    <h3 className="font-bold text-foreground text-lg">{t('Configuração das etapas')}</h3>
                     <p className="text-xs text-muted-foreground">
-                      Quantas etapas comporão o seu projeto? (de 1 a 6)
+                      {t('Quantas etapas comporão o seu projeto? (de 1 a 6)')}
                     </p>
                   </div>
                 </div>
@@ -599,7 +600,7 @@ const NewProjectDialog = ({ open, onOpenChange, turmaId, onProjectCreated }: Pro
                   </button>
                 </div>
                 <span className="text-xs text-muted-foreground">
-                  Mínimo de 1 etapa e máximo de 6 etapas
+                  {t('Mínimo de 1 etapa e máximo de 6 etapas')}
                 </span>
               </div>
 
@@ -609,14 +610,14 @@ const NewProjectDialog = ({ open, onOpenChange, turmaId, onProjectCreated }: Pro
                   onClick={() => setModalStep('man_project_name')}
                   className="px-4 py-2 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-accent transition-colors"
                 >
-                  Voltar
+                  {t('Voltar')}
                 </button>
                 <button
                   type="button"
                   onClick={handleProceedToNaming}
                   className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-bold shadow-md hover:brightness-105 transition-all"
                 >
-                  Prosseguir
+                  {t('Prosseguir')}
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
@@ -639,9 +640,9 @@ const NewProjectDialog = ({ open, onOpenChange, turmaId, onProjectCreated }: Pro
                     <Layers className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-foreground text-lg">Nomes das etapas</h3>
+                    <h3 className="font-bold text-foreground text-lg">{t('Nomes das etapas')}</h3>
                     <p className="text-xs text-muted-foreground">
-                      Informe os títulos das {stepCount} etapas do seu projeto.
+                      {t('Informe os títulos das {0} etapas do seu projeto.', stepCount)}
                     </p>
                   </div>
                 </div>
@@ -654,19 +655,17 @@ const NewProjectDialog = ({ open, onOpenChange, turmaId, onProjectCreated }: Pro
                 {manualSteps.map((step, idx) => (
                   <div key={step.position || idx} className="space-y-1.5">
                     <label className="text-xs font-bold text-foreground">
-                      Etapa {step.position || idx + 1} *
+                      {t('Etapa')} {step.position || idx + 1} *
                     </label>
                     <Input
                       autoFocus={idx === 0}
-                      placeholder={`Ex: ${
-                        idx === 0
-                          ? 'Contextualização'
+                      placeholder={t('Ex: {0}', idx === 0
+                          ? t('Contextualização')
                           : idx === 1
-                          ? 'Planejamento'
+                          ? t('Planejamento')
                           : idx === 2
-                          ? 'Construção'
-                          : 'Apresentação'
-                      }`}
+                          ? t('Construção')
+                          : t('Apresentação'))}
                       value={step.title}
                       onChange={(e) => {
                         const updated = [...manualSteps];
@@ -686,7 +685,7 @@ const NewProjectDialog = ({ open, onOpenChange, turmaId, onProjectCreated }: Pro
                   onClick={() => setModalStep('man_task_quantity')}
                   className="px-4 py-2 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-accent transition-colors"
                 >
-                  Voltar
+                  {t('Voltar')}
                 </button>
                 <button
                   type="button"
@@ -697,12 +696,12 @@ const NewProjectDialog = ({ open, onOpenChange, turmaId, onProjectCreated }: Pro
                   {isSubmitting ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin" />
-                      Criando projeto...
+                      {t('Criando projeto...')}
                     </>
                   ) : (
                     <>
                       <Check className="w-4 h-4 stroke-[3]" />
-                      Finalizar e Criar
+                      {t('Finalizar e Criar')}
                     </>
                   )}
                 </button>

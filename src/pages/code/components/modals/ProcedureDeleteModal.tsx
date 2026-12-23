@@ -13,6 +13,7 @@
  */
 import React, { useState, useMemo } from 'react';
 import * as Blockly from 'blockly/core';
+import { t } from '@/i18n';
 
 interface ProcedureDeleteModalProps {
     isOpen: boolean;
@@ -85,17 +86,17 @@ const ProcedureDeleteModal: React.FC<ProcedureDeleteModalProps> = ({ isOpen, onC
                     <div className="modal-header border-0 text-white" style={{ backgroundColor: '#FF6680', padding: '20px' }}>
                         <h4 className="modal-title fw-bold" style={{ textShadow: '2px 2px 0px rgba(0,0,0,0.1)' }}>
                             <i className="bi bi-trash me-2"></i>
-                            Apagar um Bloco
+                            {t('Apagar um Bloco')}
                         </h4>
                         <button type="button" className="btn-close btn-close-white" onClick={onClose}></button>
                     </div>
 
                     <div className="modal-body p-4 bg-light">
                         {availableProcs.length === 0 ? (
-                            <p className="text-muted text-center fw-bold">Nenhum bloco personalizado criado.</p>
+                            <p className="text-muted text-center fw-bold">{t('Nenhum bloco personalizado criado.')}</p>
                         ) : (
                             <>
-                                <p className="fw-bold text-secondary mb-3">Escolha o bloco para excluir:</p>
+                                <p className="fw-bold text-secondary mb-3">{t('Escolha o bloco para excluir:')}</p>
                                 <div className="list-group" style={{ maxHeight: '300px', overflowY: 'auto' }}>
                                     {availableProcs.map(proc => (
                                         <label key={proc.id} className={`list-group-item d-flex gap-3 align-items-center cursor-pointer ${selectedId === proc.id ? 'active' : ''}`} style={{ cursor: 'pointer' }}>
@@ -120,7 +121,7 @@ const ProcedureDeleteModal: React.FC<ProcedureDeleteModalProps> = ({ isOpen, onC
                             <div className="mt-3 alert alert-danger d-flex align-items-center" role="alert" style={{ borderRadius: '15px' }}>
                                 <i className="bi bi-exclamation-triangle-fill me-2 fs-5"></i>
                                 <div>
-                                    <strong>Atenção:</strong> A definição e **todas as chamadas** deste bloco serão apagadas!
+                                    <strong>{t('Atenção:')}</strong> {t('A definição e **todas as chamadas** deste bloco serão apagadas!')}
                                 </div>
                             </div>
                         )}
@@ -133,7 +134,7 @@ const ProcedureDeleteModal: React.FC<ProcedureDeleteModalProps> = ({ isOpen, onC
                             onClick={onClose}
                             style={{ borderRadius: '25px', minWidth: '120px' }}
                         >
-                            Cancelar
+                            {t('Cancelar')}
                         </button>
                         <button
                             type="button"
@@ -143,7 +144,7 @@ const ProcedureDeleteModal: React.FC<ProcedureDeleteModalProps> = ({ isOpen, onC
                             style={{ backgroundColor: '#FF6680', borderColor: '#FF6680', borderRadius: '25px', minWidth: '150px' }}
                         >
                             <i className="bi bi-trash-fill me-2"></i>
-                            Apagar Bloco
+                            {t('Apagar Bloco')}
                         </button>
                     </div>
                 </div>

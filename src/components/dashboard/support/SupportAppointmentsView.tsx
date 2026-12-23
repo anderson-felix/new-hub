@@ -14,6 +14,7 @@ import {
   Search,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { t } from '@/i18n';
 
 type StepType = 'FAQ' | 'SELECT_SUPPORT' | 'TECH_CALENDAR' | 'PEDAGO_CALENDAR';
 
@@ -24,39 +25,39 @@ interface GuideType {
 
 const FAQ_GUIDES: GuideType[] = [
   {
-    label: 'Como navegar pela plataforma?',
+    label: t('Como navegar pela plataforma?'),
     instructions:
-      'Você pode navegar pelo PiCode Hub utilizando o menu lateral à esquerda e selecionando a seção que deseja acessar, como Turmas, Cursos, Biblioteca, Estoque Maker ou Code Lab.',
+      t('Você pode navegar pelo PiCode Hub utilizando o menu lateral à esquerda e selecionando a seção que deseja acessar, como Turmas, Cursos, Biblioteca, Estoque Maker ou Code Lab.'),
   },
   {
-    label: 'Como abrir os livros e apostilas na plataforma?',
+    label: t('Como abrir os livros e apostilas na plataforma?'),
     instructions:
-      'Para abrir um livro, acesse a seção "Biblioteca" no menu lateral. Lá você encontrará as abas por categoria e série com opções para visualização direta em tela cheia ou download do PDF.',
+      t('Para abrir um livro, acesse a seção "Biblioteca" no menu lateral. Lá você encontrará as abas por categoria e série com opções para visualização direta em tela cheia ou download do PDF.'),
   },
   {
-    label: 'Como criar um novo projeto pedagógico com minha turma?',
+    label: t('Como criar um novo projeto pedagógico com minha turma?'),
     instructions:
-      'Acesse a seção "Turmas", clique na turma desejada, navegue até a aba "Projetos" e clique em "Adicionar Novo". Você pode cadastrar os objetivos, materiais do estoque e competências BNCC.',
+      t('Acesse a seção "Turmas", clique na turma desejada, navegue até a aba "Projetos" e clique em "Adicionar Novo". Você pode cadastrar os objetivos, materiais do estoque e competências BNCC.'),
   },
   {
-    label: 'Como acessar e gerenciar minhas turmas?',
+    label: t('Como acessar e gerenciar minhas turmas?'),
     instructions:
-      'Certifique-se de que a escola correta está selecionada na barra superior (caso você lecione em mais de uma). No menu "Turmas", você pode visualizar alunos, chamada/frequência e avaliações.',
+      t('Certifique-se de que a escola correta está selecionada na barra superior (caso você lecione em mais de uma). No menu "Turmas", você pode visualizar alunos, chamada/frequência e avaliações.'),
   },
   {
-    label: 'O que fazer se um aluno esquecer a senha?',
+    label: t('O que fazer se um aluno esquecer a senha?'),
     instructions:
-      'Acesse a turma do aluno, abra a aba "Alunos" e clique no aluno em questão. No perfil dele, utilize o botão "Resetar Senha" para definir uma nova senha provisória de acesso imediato.',
+      t('Acesse a turma do aluno, abra a aba "Alunos" e clique no aluno em questão. No perfil dele, utilize o botão "Resetar Senha" para definir uma nova senha provisória de acesso imediato.'),
   },
   {
-    label: 'Como iniciar um curso ou módulo?',
+    label: t('Como iniciar um curso ou módulo?'),
     instructions:
-      'No menu lateral, selecione "Cursos", escolha o curso de seu interesse e navegue pelos módulos e aulas práticas interativas (vídeos, quizzes, desafios de labirinto e algoritmos).',
+      t('No menu lateral, selecione "Cursos", escolha o curso de seu interesse e navegue pelos módulos e aulas práticas interativas (vídeos, quizzes, desafios de labirinto e algoritmos).'),
   },
   {
-    label: 'Como solicitar novos componentes ou suporte físico?',
+    label: t('Como solicitar novos componentes ou suporte físico?'),
     instructions:
-      'Você pode abrir um chamado na área de "Relatórios / Chamados" ou agendar uma reunião remota de suporte técnico ou pedagógico diretamente com nosso time pelo calendário integrado.',
+      t('Você pode abrir um chamado na área de "Relatórios / Chamados" ou agendar uma reunião remota de suporte técnico ou pedagógico diretamente com nosso time pelo calendário integrado.'),
   },
 ];
 
@@ -101,9 +102,9 @@ export const SupportAppointmentsView: React.FC = () => {
             <Headphones className="w-5 h-5 text-primary" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-foreground">Suporte e Agendamentos</h1>
+            <h1 className="text-2xl font-bold text-foreground">{t('Suporte e Agendamentos')}</h1>
             <p className="text-sm text-muted-foreground mt-0.5">
-              Tire dúvidas rápidas, abra chamados ou agende uma reunião com nossos especialistas
+              {t('Tire dúvidas rápidas, abra chamados ou agende uma reunião com nossos especialistas')}
             </p>
           </div>
         </div>
@@ -114,7 +115,7 @@ export const SupportAppointmentsView: React.FC = () => {
             className="flex items-center gap-2 px-3.5 py-2 rounded-xl border border-border text-xs font-semibold text-muted-foreground hover:bg-accent transition-colors w-fit"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Voltar</span>
+            <span>{t('Voltar')}</span>
           </button>
         )}
       </div>
@@ -139,14 +140,14 @@ export const SupportAppointmentsView: React.FC = () => {
                     <MessageSquare className="w-6 h-6" />
                   </div>
                   <span className="text-xs bg-primary/10 text-primary font-bold px-2.5 py-1 rounded-full">
-                    Chamados
+                    {t('Chamados')}
                   </span>
                 </div>
                 <h3 className="text-lg font-bold text-foreground group-hover:text-primary transition-colors">
-                  Abrir um Chamado
+                  {t('Abrir um Chamado')}
                 </h3>
                 <p className="text-sm text-muted-foreground mt-1">
-                  Reporte dúvidas sobre kits físicos, placas Arduino, bugs na plataforma ou solicitação de materiais.
+                  {t('Reporte dúvidas sobre kits físicos, placas Arduino, bugs na plataforma ou solicitação de materiais.')}
                 </p>
               </div>
 
@@ -159,14 +160,14 @@ export const SupportAppointmentsView: React.FC = () => {
                     <Calendar className="w-6 h-6" />
                   </div>
                   <span className="text-xs bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold px-2.5 py-1 rounded-full">
-                    Online 1:1
+                    {t('Online 1:1')}
                   </span>
                 </div>
                 <h3 className="text-lg font-bold text-foreground group-hover:text-emerald-500 transition-colors">
-                  Marcar uma Reunião
+                  {t('Marcar uma Reunião')}
                 </h3>
                 <p className="text-sm text-muted-foreground mt-1">
-                  Agende um horário exclusivo de 30 minutos com nossos consultores técnicos ou pedagógicos.
+                  {t('Agende um horário exclusivo de 30 minutos com nossos consultores técnicos ou pedagógicos.')}
                 </p>
               </div>
             </div>
@@ -176,7 +177,7 @@ export const SupportAppointmentsView: React.FC = () => {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                 <div className="flex items-center gap-2">
                   <HelpCircle className="w-5 h-5 text-primary" />
-                  <h2 className="text-lg font-bold text-foreground">Perguntas Frequentes (FAQ)</h2>
+                  <h2 className="text-lg font-bold text-foreground">{t('Perguntas Frequentes (FAQ)')}</h2>
                 </div>
 
                 <div className="relative w-full sm:w-72">
@@ -185,7 +186,7 @@ export const SupportAppointmentsView: React.FC = () => {
                     type="text"
                     value={faqSearch}
                     onChange={(e) => setFaqSearch(e.target.value)}
-                    placeholder="Buscar pergunta ou palavra-chave..."
+                    placeholder={t('Buscar pergunta ou palavra-chave...')}
                     className="w-full pl-9 pr-3 py-1.5 rounded-xl border border-border/50 bg-accent/30 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary/40"
                   />
                 </div>
@@ -193,7 +194,7 @@ export const SupportAppointmentsView: React.FC = () => {
 
               {filteredFaqs.length === 0 ? (
                 <p className="text-xs text-muted-foreground italic py-6 text-center">
-                  Nenhuma pergunta encontrada para "{faqSearch}".
+                  {t('Nenhuma pergunta encontrada para "{0}".', faqSearch)}
                 </p>
               ) : (
                 <div className="divide-y divide-border/40">
@@ -240,7 +241,7 @@ export const SupportAppointmentsView: React.FC = () => {
             <div className="glass-card !rounded-2xl p-5 flex items-center gap-3 text-muted-foreground text-xs">
               <Clock className="w-4 h-4 text-primary shrink-0" />
               <span>
-                Horário de atendimento humano: Segunda a sexta-feira, das 07h às 18h (horário de Brasília), exceto feriados nacionais.
+                {t('Horário de atendimento humano: Segunda a sexta-feira, das 07h às 18h (horário de Brasília), exceto feriados nacionais.')}
               </span>
             </div>
           </motion.div>
@@ -255,9 +256,9 @@ export const SupportAppointmentsView: React.FC = () => {
             className="space-y-6 max-w-2xl mx-auto py-8"
           >
             <div className="text-center space-y-2">
-              <h2 className="text-2xl font-bold text-foreground">Como podemos te ajudar hoje?</h2>
+              <h2 className="text-2xl font-bold text-foreground">{t('Como podemos te ajudar hoje?')}</h2>
               <p className="text-sm text-muted-foreground">
-                Selecione a área com a qual deseja falar para ver os horários disponíveis
+                {t('Selecione a área com a qual deseja falar para ver os horários disponíveis')}
               </p>
             </div>
 
@@ -271,14 +272,14 @@ export const SupportAppointmentsView: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="text-lg font-bold text-foreground group-hover:text-primary transition-colors">
-                    Suporte Técnico
+                    {t('Suporte Técnico')}
                   </h3>
                   <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">
-                    Fale com nosso time de engenharia sobre placas Arduino, componentes eletrônicos, firmwares e montagem dos robôs físicos.
+                    {t('Fale com nosso time de engenharia sobre placas Arduino, componentes eletrônicos, firmwares e montagem dos robôs físicos.')}
                   </p>
                 </div>
                 <span className="text-xs font-semibold text-primary mt-auto flex items-center gap-1">
-                  Agendar horário com Giovanni <Sparkles className="w-3.5 h-3.5" />
+                  {t('Agendar horário com Giovanni')} <Sparkles className="w-3.5 h-3.5" />
                 </span>
               </div>
 
@@ -291,14 +292,14 @@ export const SupportAppointmentsView: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="text-lg font-bold text-foreground group-hover:text-emerald-500 transition-colors">
-                    Suporte Pedagógico
+                    {t('Suporte Pedagógico')}
                   </h3>
                   <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">
-                    Tire dúvidas com coordenadores de ensino sobre planejamento de aulas, BNCC, aplicação de metodologias ativas e materiais didáticos.
+                    {t('Tire dúvidas com coordenadores de ensino sobre planejamento de aulas, BNCC, aplicação de metodologias ativas e materiais didáticos.')}
                   </p>
                 </div>
                 <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mt-auto flex items-center gap-1">
-                  Agendar horário com Moisés <Sparkles className="w-3.5 h-3.5" />
+                  {t('Agendar horário com Moisés')} <Sparkles className="w-3.5 h-3.5" />
                 </span>
               </div>
             </div>
@@ -315,7 +316,7 @@ export const SupportAppointmentsView: React.FC = () => {
           >
             <div className="flex items-center gap-2 mb-4 px-2">
               <Wrench className="w-5 h-5 text-primary" />
-              <h3 className="text-base font-bold text-foreground">Agenda de Suporte Técnico (Engenharia PiCode)</h3>
+              <h3 className="text-base font-bold text-foreground">{t('Agenda de Suporte Técnico (Engenharia PiCode)')}</h3>
             </div>
             <div
               className="calendly-inline-widget rounded-xl overflow-hidden"
@@ -335,7 +336,7 @@ export const SupportAppointmentsView: React.FC = () => {
           >
             <div className="flex items-center gap-2 mb-4 px-2">
               <GraduationCap className="w-5 h-5 text-emerald-500" />
-              <h3 className="text-base font-bold text-foreground">Agenda de Suporte Pedagógico (Coordenação PiCode)</h3>
+              <h3 className="text-base font-bold text-foreground">{t('Agenda de Suporte Pedagógico (Coordenação PiCode)')}</h3>
             </div>
             <div
               className="calendly-inline-widget rounded-xl overflow-hidden"

@@ -8,6 +8,7 @@
 import React, { useState, useMemo } from 'react';
 import * as Blockly from 'blockly/core';
 import { useProject } from '@/_base/context/ProjectContext';
+import { t } from '@/i18n';
 
 interface ListDeleteModalProps {
   isOpen: boolean;
@@ -91,17 +92,17 @@ export default function ListDeleteModal({ isOpen, onClose, workspace, isUploadMo
           >
             <h4 className="modal-title fw-bold" style={{ textShadow: '2px 2px 0px rgba(0,0,0,0.1)' }}>
               <i className="bi bi-trash me-2"></i>
-              Apagar Listas ({isUploadMode ? 'Upload' : 'Palco'})
+              {t('Apagar Listas (')}{isUploadMode ? 'Upload' : t('Palco')})
             </h4>
             <button type="button" className="btn-close btn-close-white" onClick={onClose}></button>
           </div>
 
           <div className="modal-body p-4 bg-light">
             {availableLists.length === 0 ? (
-              <p className="text-muted text-center fw-bold">Nenhuma lista disponível para apagar.</p>
+              <p className="text-muted text-center fw-bold">{t('Nenhuma lista disponível para apagar.')}</p>
             ) : (
               <>
-                <p className="fw-bold text-secondary mb-3">Selecione as listas para excluir:</p>
+                <p className="fw-bold text-secondary mb-3">{t('Selecione as listas para excluir:')}</p>
                 <div className="list-group" style={{ maxHeight: '300px', overflowY: 'auto' }}>
                   {availableLists.map((l: any) => (
                     <label key={l.name} className="list-group-item d-flex gap-3 align-items-center cursor-pointer" style={{ cursor: 'pointer' }}>
@@ -115,7 +116,7 @@ export default function ListDeleteModal({ isOpen, onClose, workspace, isUploadMo
                       <div className="d-flex flex-column">
                         <span className="fw-bold">{l.name}</span>
                         <small className="text-muted" style={{ fontSize: '0.75rem' }}>
-                          {l.isGlobal ? '(Global)' : '(Para este ator)'}
+                          {l.isGlobal ? '(Global)' : t('(Para este ator)')}
                         </small>
                       </div>
                     </label>
@@ -128,7 +129,7 @@ export default function ListDeleteModal({ isOpen, onClose, workspace, isUploadMo
               <div className="mt-3 alert alert-danger d-flex align-items-center" role="alert">
                 <i className="bi bi-exclamation-triangle-fill me-2 fs-5"></i>
                 <div>
-                  <strong>Atenção:</strong> Blocos usando estas listas serão apagados do workspace!
+                  <strong>{t('Atenção:')}</strong> {t('Blocos usando estas listas serão apagados do workspace!')}
                 </div>
               </div>
             )}
@@ -139,7 +140,7 @@ export default function ListDeleteModal({ isOpen, onClose, workspace, isUploadMo
             style={{ borderBottomLeftRadius: '25px', borderBottomRightRadius: '25px' }}
           >
             <button type="button" className="btn btn-secondary px-4 fw-bold" onClick={onClose} style={{ borderRadius: '25px', minWidth: '120px' }}>
-              Cancelar
+              {t('Cancelar')}
             </button>
             <button
               type="button"
@@ -149,7 +150,7 @@ export default function ListDeleteModal({ isOpen, onClose, workspace, isUploadMo
               style={{ borderRadius: '25px', minWidth: '150px' }}
             >
               <i className="bi bi-trash-fill me-2"></i>
-              Apagar ({selectedLists.length})
+              {t('Apagar (')}{selectedLists.length})
             </button>
           </div>
         </div>

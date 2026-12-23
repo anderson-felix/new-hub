@@ -4,6 +4,7 @@ import { useVisionLabStore } from '@/_base/hooks';
 import { predictImage, getModelArtifacts } from '@/_base/lib/ml';
 import { getGlobalWebcam, getGlobalWebcamStream } from '@/_base/lib/webcam';
 import { toast } from 'sonner';
+import { t } from '@/i18n';
 
 export function PreviewPanel() {
   const { classes, isTrained } = useVisionLabStore();
@@ -81,10 +82,10 @@ export function PreviewPanel() {
       a.download = 'vision_lab_model.json';
       a.click();
       URL.revokeObjectURL(url);
-      toast.success('Modelo exportado com sucesso!');
+      toast.success(t('Modelo exportado com sucesso!'));
     } catch (err) {
       console.warn('Erro ao exportar modelo:', err);
-      toast.error('Erro ao exportar modelo.');
+      toast.error(t('Erro ao exportar modelo.'));
     }
   };
 
@@ -94,9 +95,9 @@ export function PreviewPanel() {
         <div className="w-16 h-16 rounded-2xl bg-muted/40 flex items-center justify-center mb-3">
           <ImageIcon className="w-8 h-8 opacity-40" />
         </div>
-        <h3 className="text-base font-bold text-foreground">Prévia do Modelo</h3>
+        <h3 className="text-base font-bold text-foreground">{t('Prévia do Modelo')}</h3>
         <p className="text-xs max-w-xs mt-1">
-          Treine o modelo com as amostras para habilitar o teste em tempo real com webcam ou fotos.
+          {t('Treine o modelo com as amostras para habilitar o teste em tempo real com webcam ou fotos.')}
         </p>
       </div>
     );
@@ -107,8 +108,8 @@ export function PreviewPanel() {
       {/* Header */}
       <div className="flex items-center justify-between pb-3 border-b border-border/40">
         <div>
-          <h3 className="text-base font-bold text-foreground">Teste do Modelo</h3>
-          <p className="text-xs text-muted-foreground">Classificação em tempo real</p>
+          <h3 className="text-base font-bold text-foreground">{t('Teste do Modelo')}</h3>
+          <p className="text-xs text-muted-foreground">{t('Classificação em tempo real')}</p>
         </div>
 
         <div className="flex items-center gap-2">
@@ -120,7 +121,7 @@ export function PreviewPanel() {
               className={`p-1.5 rounded-lg text-xs font-semibold flex items-center gap-1 transition-all ${
                 mode === 'webcam' ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
               }`}
-              title="Testar com Webcam"
+              title={t('Testar com Webcam')}
             >
               <Video className="w-3.5 h-3.5" />
             </button>
@@ -130,7 +131,7 @@ export function PreviewPanel() {
               className={`p-1.5 rounded-lg text-xs font-semibold flex items-center gap-1 transition-all ${
                 mode === 'file' ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
               }`}
-              title="Testar com Imagem"
+              title={t('Testar com Imagem')}
             >
               <UploadCloud className="w-3.5 h-3.5" />
             </button>
@@ -140,7 +141,7 @@ export function PreviewPanel() {
             type="button"
             onClick={handleExportModel}
             className="p-2 rounded-xl bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
-            title="Exportar Modelo"
+            title={t('Exportar Modelo')}
           >
             <Download className="w-4 h-4" />
           </button>
@@ -159,7 +160,7 @@ export function PreviewPanel() {
             className="cursor-pointer flex flex-col items-center justify-center text-muted-foreground hover:text-foreground p-4 text-center"
           >
             <UploadCloud className="w-8 h-8 mb-2" />
-            <span className="text-xs font-semibold">Clique para carregar uma imagem de teste</span>
+            <span className="text-xs font-semibold">{t('Clique para carregar uma imagem de teste')}</span>
           </div>
         )}
 
@@ -175,7 +176,7 @@ export function PreviewPanel() {
       {/* Predictions Output Bars */}
       <div className="space-y-2.5 pt-2 flex-1">
         <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-          Probabilidade das Classes
+          {t('Probabilidade das Classes')}
         </span>
 
         {classes.map((cls, idx) => {

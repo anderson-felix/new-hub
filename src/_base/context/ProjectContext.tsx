@@ -11,6 +11,7 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode, useMemo, useCallback, useRef } from 'react';
 import { SpriteData, CostumeData, BackdropData, IBlocklyWorkspaceJson, SpriteVariable, SpriteList, IMLModel, MonitorData } from '../domain/entities';
 import { getProjectService, ProjectService } from '../services/code';
+import { t as tr } from '@/i18n';
 
 interface ProjectContextType {
   // Sprites
@@ -258,7 +259,7 @@ export function ProjectProvider({ children }: { children: ReactNode }) {
       const stageBlocks = projectService.getStageBlocks();
       return {
         id: 'stage',
-        name: 'Palco',
+        name: tr('Palco'),
         costumes: backdrops as CostumeData[],
         currentCostumeId: activeBackdropId,
         sounds: activeBackdrop?.sounds ?? [],

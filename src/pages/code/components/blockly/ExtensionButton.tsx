@@ -5,6 +5,7 @@
  * seguindo a identidade visual do Scratch para expansão de capacidades (IA, Hardware, etc).
  */
 import React from 'react';
+import { t } from '@/i18n';
 
 interface ExtensionButtonProps {
   onClick: () => void;
@@ -13,7 +14,7 @@ interface ExtensionButtonProps {
 export const ExtensionButton: React.FC<ExtensionButtonProps> = ({ onClick }) => {
   return (
     <div className="extension-button-container">
-      <button className="btn btn-add-extension d-flex align-items-center justify-content-center" onClick={onClick} title="Adicionar Extensão">
+      <button className="btn btn-add-extension d-flex align-items-center justify-content-center" onClick={onClick} title={t('Adicionar Extensão')}>
         <div className="extension-button-icon-wrapper">
           <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
             {/* Blocos de Extensão Estilo Scratch */}

@@ -6,6 +6,7 @@
  */
 import {STK, uploadConfig} from './stk500-constants';
 import {delay} from './byte-utils';
+import uiText from '../ui-text';
 
 const formatPageAddress = address => {
     const msb = Math.floor(address / 256);
@@ -36,7 +37,7 @@ const waitForDeviceSync = function (link, timeoutMs = 1000) {
         const handle = {};
         handle.timer = setTimeout(() => {
             handle.unsubscribe();
-            reject(new Error(`Timeout aguardando resposta do dispositivo (${timeoutMs}ms)`));
+            reject(new Error(uiText('Timeout aguardando resposta do dispositivo ({0}ms)', timeoutMs)));
         }, timeoutMs);
 
         handle.unsubscribe = link.onData(data => {
@@ -115,7 +116,7 @@ export const uploadFirmware = async function (link, firmwareBytes, onProgress) {
             await delay(100);
         }
     }
-    if (!synced) throw new Error('FALHA DE SINCRONIZAÇÃO: A placa não respondeu.');
+    if (!synced) throw new Error(uiText('FALHA DE SINCRONIZAÇÃO: A placa não respondeu.'));
 
     // --- Gravação ---
     await writeSTKCommands(link, STK.ENTER_PROGMODE);

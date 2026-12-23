@@ -3,6 +3,7 @@ import { format, isValid, parseISO } from "date-fns";
 import { CalendarDays } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { t } from "@/i18n";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
@@ -23,7 +24,7 @@ const DatePicker = ({ value, onChange, label, className, clearable, birthdate }:
   const [open, setOpen] = useState(false);
   const parsed = value ? parseISO(value) : undefined;
   const selected = parsed && isValid(parsed) ? parsed : undefined;
-  const text = selected ? format(selected, "dd/MM/yyyy") : birthdate ? label : "Selecione uma data";
+  const text = selected ? format(selected, t("dd/MM/yyyy")) : birthdate ? label : t("Selecione uma data");
 
   const choose = (date?: Date) => {
     onChange(date ? format(date, "yyyy-MM-dd") : "");
@@ -67,7 +68,7 @@ const DatePicker = ({ value, onChange, label, className, clearable, birthdate }:
               onClick={() => choose(new Date())}
               className="h-9 rounded-lg px-3 text-sm font-semibold text-primary transition-colors hover:bg-primary/10"
             >
-              Hoje
+              {t("Hoje")}
             </button>
             {clearable && selected && (
               <button
@@ -75,7 +76,7 @@ const DatePicker = ({ value, onChange, label, className, clearable, birthdate }:
                 onClick={() => choose()}
                 className="h-9 rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
               >
-                Limpar
+                {t("Limpar")}
               </button>
             )}
           </div>

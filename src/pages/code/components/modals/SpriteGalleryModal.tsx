@@ -11,6 +11,7 @@ import Image from 'next/image';
 import { useProject } from '@/_base/context/ProjectContext';
 import { LibrarySprite } from '@/_base/config/sprite_library';
 import { getLibraryService } from '@/_base/services/code';
+import { t } from '@/i18n';
 
 interface SpriteGalleryModalProps {
   isOpen: boolean;
@@ -36,7 +37,7 @@ export const SpriteGalleryModal: React.FC<SpriteGalleryModalProps> = ({ isOpen, 
           const data = await getLibraryService().getCharacters();
           setSprites(data);
         } catch {
-          setError('Não foi possível carregar a galeria de atores.');
+          setError(t('Não foi possível carregar a galeria de atores.'));
         } finally {
           setLoading(false);
         }
@@ -68,8 +69,8 @@ export const SpriteGalleryModal: React.FC<SpriteGalleryModalProps> = ({ isOpen, 
         {/* Header */}
         <div className="p-4 border-bottom d-flex justify-content-between align-items-center bg-light">
           <div>
-            <h4 className="m-0 fw-bold text-primary">Escolher um Ator</h4>
-            <p className="m-0 text-secondary small">Selecione um personagem para adicionar ao seu projeto (Simulando Banco de Dados)</p>
+            <h4 className="m-0 fw-bold text-primary">{t('Escolher um Ator')}</h4>
+            <p className="m-0 text-secondary small">{t('Selecione um personagem para adicionar ao seu projeto (Simulando Banco de Dados)')}</p>
           </div>
           <button className="btn-close shadow-none" onClick={onClose} aria-label="Close"></button>
         </div>
@@ -81,7 +82,7 @@ export const SpriteGalleryModal: React.FC<SpriteGalleryModalProps> = ({ isOpen, 
             <input
               type="text"
               className="form-control form-control-lg ps-5 shadow-sm border-2"
-              placeholder="Procurar atores..."
+              placeholder={t('Procurar atores...')}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               style={{ borderRadius: '12px' }}
@@ -97,14 +98,14 @@ export const SpriteGalleryModal: React.FC<SpriteGalleryModalProps> = ({ isOpen, 
               <div className="spinner-border text-primary" role="status" style={{ width: '3rem', height: '3rem' }}>
                 <span className="visually-hidden">Loading...</span>
               </div>
-              <p className="mt-3 text-secondary fw-bold">Puxando personagens do &quot;Banco de Dados&quot;...</p>
+              <p className="mt-3 text-secondary fw-bold">{t('Puxando personagens do "Banco de Dados"...')}</p>
             </div>
           ) : error ? (
             <div className="flex-grow-1 d-flex flex-column align-items-center justify-content-center text-danger py-5">
               <i className="bi bi-exclamation-triangle-fill h1"></i>
               <p className="fw-bold">{error}</p>
               <button className="btn btn-outline-danger mt-2" onClick={() => window.location.reload()}>
-                Tentar Novamente
+                {t('Tentar Novamente')}
               </button>
             </div>
           ) : (
@@ -148,7 +149,7 @@ export const SpriteGalleryModal: React.FC<SpriteGalleryModalProps> = ({ isOpen, 
               {filteredSprites.length === 0 && !loading && (
                 <div className="text-center py-5 w-100">
                   <i className="bi bi-search text-secondary opacity-25" style={{ fontSize: '4rem' }}></i>
-                  <h5 className="mt-3 text-secondary">Nenhum ator encontrado para &quot;{searchTerm}&quot;</h5>
+                  <h5 className="mt-3 text-secondary">{t('Nenhum ator encontrado para "{0}"', searchTerm)}</h5>
                 </div>
               )}
             </div>
@@ -158,7 +159,7 @@ export const SpriteGalleryModal: React.FC<SpriteGalleryModalProps> = ({ isOpen, 
         {/* Footer */}
         <div className="p-3 border-top bg-light text-end">
           <button className="btn btn-secondary px-4 fw-bold" onClick={onClose} style={{ borderRadius: '10px' }}>
-            Cancelar
+            {t('Cancelar')}
           </button>
         </div>
       </div>

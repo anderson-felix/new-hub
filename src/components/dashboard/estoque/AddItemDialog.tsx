@@ -6,6 +6,7 @@ import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { Switch } from '@/components/ui/switch';
 import { useToast } from '@/hooks/use-toast';
 import ImageCropDialog from './ImageCropDialog';
+import { t } from '@/i18n';
 
 export interface NewItemPayload {
   name: string;
@@ -35,8 +36,8 @@ function dataURLtoFile(dataurl: string, filename: string): File {
 }
 
 const schema = z.object({
-  name: z.string().trim().min(1, 'Informe o nome do item').max(120, 'Máximo 120 caracteres'),
-  quantity: z.number().int().min(0, 'Quantidade inválida').max(99999, 'Quantidade muito alta'),
+  name: z.string().trim().min(1, t('Informe o nome do item')).max(120, t('Máximo 120 caracteres')),
+  quantity: z.number().int().min(0, t('Quantidade inválida')).max(99999, t('Quantidade muito alta')),
 });
 
 const AddItemDialog = ({ open, onClose, onAdd }: Props) => {
@@ -70,11 +71,11 @@ const AddItemDialog = ({ open, onClose, onAdd }: Props) => {
   const handleFile = (file?: File) => {
     if (!file) return;
     if (!file.type.startsWith('image/')) {
-      toast({ title: 'Arquivo inválido', description: 'Selecione uma imagem.', variant: 'destructive' });
+      toast({ title: t('Arquivo inválido'), description: t('Selecione uma imagem.'), variant: 'destructive' });
       return;
     }
     if (file.size > 5 * 1024 * 1024) {
-      toast({ title: 'Imagem muito grande', description: 'Tamanho máximo: 5 MB.', variant: 'destructive' });
+      toast({ title: t('Imagem muito grande'), description: t('Tamanho máximo: 5 MB.'), variant: 'destructive' });
       return;
     }
     setFileToUpload(file);
@@ -90,7 +91,7 @@ const AddItemDialog = ({ open, onClose, onAdd }: Props) => {
     const result = schema.safeParse({ name, quantity });
     if (!result.success) {
       toast({
-        title: 'Verifique os campos',
+        title: t('Verifique os campos'),
         description: result.error.issues[0].message,
         variant: 'destructive',
       });
@@ -119,13 +120,13 @@ const AddItemDialog = ({ open, onClose, onAdd }: Props) => {
         >
           {/* Header */}
           <div className="mb-6">
-            <h2 className="text-xl font-bold text-foreground tracking-tight">Adicionar item ao estoque</h2>
-            <p className="text-sm text-muted-foreground mt-1">Preencha os detalhes do componente</p>
+            <h2 className="text-xl font-bold text-foreground tracking-tight">{t('Adicionar item ao estoque')}</h2>
+            <p className="text-sm text-muted-foreground mt-1">{t('Preencha os detalhes do componente')}</p>
           </div>
 
           {/* Image upload */}
           <div className="mb-5">
-            <label className="text-xs font-medium text-muted-foreground mb-2 block">Imagem do item</label>
+            <label className="text-xs font-medium text-muted-foreground mb-2 block">{t('Imagem do item')}</label>
             <input
               ref={fileRef}
               type="file"
@@ -149,14 +150,14 @@ const AddItemDialog = ({ open, onClose, onAdd }: Props) => {
                       className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-background/80 backdrop-blur-md text-xs font-medium text-foreground hover:bg-background transition-colors"
                     >
                       <Crop className="w-3 h-3" />
-                      Ajustar
+                      {t('Ajustar')}
                     </button>
                   )}
                   <button
                     onClick={() => fileRef.current?.click()}
                     className="px-3 py-1.5 rounded-full bg-background/80 backdrop-blur-md text-xs font-medium text-foreground hover:bg-background transition-colors"
                   >
-                    Trocar
+                    {t('Trocar')}
                   </button>
                 </div>
               </div>
@@ -168,21 +169,21 @@ const AddItemDialog = ({ open, onClose, onAdd }: Props) => {
                 <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center group-hover:scale-110 transition-transform">
                   <ImagePlus className="w-5 h-5 text-primary" />
                 </div>
-                <span className="text-sm font-medium text-foreground">Selecione a imagem</span>
-                <span className="text-[11px] text-muted-foreground">PNG ou JPG até 5 MB · você poderá recortar em seguida</span>
+                <span className="text-sm font-medium text-foreground">{t('Selecione a imagem')}</span>
+                <span className="text-[11px] text-muted-foreground">{t('PNG ou JPG até 5 MB · você poderá recortar em seguida')}</span>
               </button>
             )}
           </div>
 
           {/* Name */}
           <div className="mb-4">
-            <label className="text-xs font-medium text-muted-foreground mb-1.5 block">Nome do componente</label>
+            <label className="text-xs font-medium text-muted-foreground mb-1.5 block">{t('Nome do componente')}</label>
             <input
               type="text"
               value={name}
               onChange={e => setName(e.target.value)}
               maxLength={120}
-              placeholder="Ex: Abraçadeira de nylon 40 cm"
+              placeholder={t('Ex: Abraçadeira de nylon 40 cm')}
               className="w-full px-4 py-2.5 rounded-xl bg-card border border-border/50 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/40 transition-all"
             />
           </div>
@@ -190,7 +191,7 @@ const AddItemDialog = ({ open, onClose, onAdd }: Props) => {
           {/* Quantity + toggles */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
             <div className="min-w-0">
-              <label className="text-xs font-medium text-muted-foreground mb-1.5 block">Quantidade</label>
+              <label className="text-xs font-medium text-muted-foreground mb-1.5 block">{t('Quantidade')}</label>
               <div className="flex items-center gap-1 bg-card border border-border/50 rounded-xl p-1 h-11">
                 <button
                   type="button"
@@ -220,17 +221,17 @@ const AddItemDialog = ({ open, onClose, onAdd }: Props) => {
             </div>
 
             <div className="flex flex-col min-w-0">
-              <label className="text-xs font-medium text-muted-foreground mb-1.5 block">É reutilizável?</label>
+              <label className="text-xs font-medium text-muted-foreground mb-1.5 block">{t('É reutilizável?')}</label>
               <div className="h-11 flex items-center justify-between px-3 rounded-xl bg-card border border-border/50">
-                <span className="text-xs text-muted-foreground">{reusable ? 'Sim' : 'Não'}</span>
+                <span className="text-xs text-muted-foreground">{reusable ? t('Sim') : t('Não')}</span>
                 <Switch checked={reusable} onCheckedChange={setReusable} />
               </div>
             </div>
 
             <div className="flex flex-col min-w-0">
-              <label className="text-xs font-medium text-muted-foreground mb-1.5 block">É um serviço?</label>
+              <label className="text-xs font-medium text-muted-foreground mb-1.5 block">{t('É um serviço?')}</label>
               <div className="h-11 flex items-center justify-between px-3 rounded-xl bg-card border border-border/50">
-                <span className="text-xs text-muted-foreground">{isService ? 'Sim' : 'Não'}</span>
+                <span className="text-xs text-muted-foreground">{isService ? t('Sim') : t('Não')}</span>
                 <Switch checked={isService} onCheckedChange={setIsService} />
               </div>
             </div>
@@ -242,14 +243,14 @@ const AddItemDialog = ({ open, onClose, onAdd }: Props) => {
               onClick={handleClose}
               className="px-4 py-2.5 rounded-xl text-sm font-medium text-foreground hover:bg-accent transition-colors"
             >
-              Cancelar
+              {t('Cancelar')}
             </button>
             <button
               onClick={handleSubmit}
               className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-medium text-sm hover:brightness-110 transition-all shadow-sm"
             >
               <Upload className="w-4 h-4" />
-              Adicionar
+              {t('Adicionar')}
             </button>
           </div>
         </motion.div>

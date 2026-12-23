@@ -14,6 +14,7 @@ import { IHubModuleLesson } from '@/_base/interfaces/module';
 import { Loader2, ChevronLeft, ChevronRight, CheckCircle2, Clock, Trophy, Target } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { toast } from 'sonner';
+import { t } from '@/i18n';
 
 const sortByPosition = <T extends { position?: number }>(items: T[]): T[] =>
   [...items].sort((a, b) => (a.position || 1) - (b.position || 1));
@@ -71,9 +72,9 @@ const CoursesView = () => {
 
             return {
               id: c.id,
-              title: c.name || c.title || 'Curso PiCode',
-              description: c.description || 'Aprenda robótica e programação na prática.',
-              category: c.category || 'Robótica',
+              title: c.name || c.title || t('Curso PiCode'),
+              description: c.description || t('Aprenda robótica e programação na prática.'),
+              category: c.category || t('Robótica'),
               duration: `${c.hours || 10}h`,
               lessonsCount: total || c.lessons_count || 12,
               progress,
@@ -279,7 +280,7 @@ const CoursesView = () => {
     const challenges = fullLesson?.challenges || [];
     if (challenges.length > 1 && challengeIndex + 1 < challenges.length) {
       setChallengeIndex((prev) => prev + 1);
-      toast.info(`Desafio ${challengeIndex + 1} de ${challenges.length} registrado!`);
+      toast.info(t('Desafio {0} de {1} registrado!', challengeIndex + 1, challenges.length));
     } else {
       // Completed all challenges for this lesson
       try {
@@ -327,7 +328,7 @@ const CoursesView = () => {
       return (
         <div className="flex flex-col items-center justify-center py-24 gap-3">
           <Loader2 className="w-8 h-8 text-primary animate-spin" />
-          <p className="text-sm text-muted-foreground font-medium">Carregando aula do curso...</p>
+          <p className="text-sm text-muted-foreground font-medium">{t('Carregando aula do curso...')}</p>
         </div>
       );
     }
@@ -345,14 +346,14 @@ const CoursesView = () => {
       video: fullLesson.video,
       challenges: fullLesson.challenges,
       quiz_data: activeChallenge ? {
-        question: activeChallenge.title || activeChallenge.description || 'Pergunta',
+        question: activeChallenge.title || activeChallenge.description || t('Pergunta'),
         options: quizAnswers.map((o: any) => o.text || o),
         correctIndex: quizAnswers.findIndex((o: any) => o.is_correct) >= 0 ? quizAnswers.findIndex((o: any) => o.is_correct) : 0,
         explanation: activeChallenge.description || '',
       } : undefined,
     } : activeLesson || {
       id: lessonId,
-      title: 'Aula',
+      title: t('Aula'),
       type: 'video',
       duration: '5:00',
       watched: lessonIsFinished,
@@ -382,7 +383,7 @@ const CoursesView = () => {
           <div className="flex items-center justify-between gap-4 p-4 rounded-2xl glass-card border border-border/40">
             <div className="flex items-center gap-2">
               <span className="text-xs font-bold uppercase tracking-wider text-primary">
-                Desafio {challengeIndex + 1} de {challenges.length}
+                {t('Desafio {0} de {1}', challengeIndex + 1, challenges.length)}
               </span>
             </div>
             <div className="flex items-center gap-2">
@@ -392,7 +393,7 @@ const CoursesView = () => {
                 onClick={() => setChallengeIndex((i) => Math.max(0, i - 1))}
                 className="flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold border border-border/40 hover:bg-accent disabled:opacity-40"
               >
-                <ChevronLeft className="w-3.5 h-3.5" /> Anterior
+                <ChevronLeft className="w-3.5 h-3.5" /> {t('Anterior')}
               </button>
               <button
                 type="button"
@@ -400,7 +401,7 @@ const CoursesView = () => {
                 onClick={() => setChallengeIndex((i) => Math.min(challenges.length - 1, i + 1))}
                 className="flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-40"
               >
-                Próximo <ChevronRight className="w-3.5 h-3.5" />
+                {t('Próximo')} <ChevronRight className="w-3.5 h-3.5" />
               </button>
             </div>
           </div>
@@ -474,17 +475,17 @@ const CoursesView = () => {
               <Trophy className="h-8 w-8" />
             </div>
             <DialogTitle className="text-xl font-bold text-foreground">
-              Aula Concluída com Sucesso!
+              {t('Aula Concluída com Sucesso!')}
             </DialogTitle>
             <DialogDescription className="text-xs text-muted-foreground">
-              Você finalizou todos os desafios propostos para esta etapa.
+              {t('Você finalizou todos os desafios propostos para esta etapa.')}
             </DialogDescription>
           </DialogHeader>
 
           <div className="grid grid-cols-2 gap-3 my-4">
             <div className="p-3 rounded-2xl border border-border/40 bg-card/60">
               <div className="flex items-center justify-center gap-1.5 text-primary text-xs font-bold mb-1">
-                <Target className="w-3.5 h-3.5" /> Acertos
+                <Target className="w-3.5 h-3.5" /> {t('Acertos')}
               </div>
               <p className="text-lg font-extrabold text-foreground">
                 {resultModal?.correctCount || 0}/{resultModal?.totalCount || 1}
@@ -493,7 +494,7 @@ const CoursesView = () => {
 
             <div className="p-3 rounded-2xl border border-border/40 bg-card/60">
               <div className="flex items-center justify-center gap-1.5 text-amber-500 text-xs font-bold mb-1">
-                <Clock className="w-3.5 h-3.5" /> Tempo
+                <Clock className="w-3.5 h-3.5" /> {t('Tempo')}
               </div>
               <p className="text-lg font-extrabold text-foreground">
                 {resultModal?.time || '1m'}
@@ -508,7 +509,7 @@ const CoursesView = () => {
             }}
             className="w-full py-3 rounded-2xl bg-primary text-primary-foreground font-semibold text-sm shadow-lg shadow-primary/25 hover:shadow-primary/40 transition-all"
           >
-            Continuar Jornada
+            {t('Continuar Jornada')}
           </button>
         </DialogContent>
       </Dialog>

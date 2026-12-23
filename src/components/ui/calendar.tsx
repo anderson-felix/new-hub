@@ -1,16 +1,16 @@
 import * as React from "react";
 import { format } from "date-fns";
-import { ptBR } from "date-fns/locale";
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { DayPicker } from "react-day-picker";
 
 import { cn } from "@/lib/utils";
+import { dateFnsLocale, t } from "@/i18n";
 import { buttonVariants } from "@/components/ui/button";
 
 export type CalendarProps = React.ComponentProps<typeof DayPicker>;
 
 const formatMonth = (date: Date, pattern: string) => {
-  const label = format(date, pattern, { locale: ptBR });
+  const label = format(date, pattern, { locale: dateFnsLocale });
   return label.charAt(0).toUpperCase() + label.slice(1);
 };
 
@@ -27,7 +27,7 @@ function Calendar({
       showOutsideDays={showOutsideDays}
       // Sempre seis semanas, para o calendário não mudar de altura ao trocar de mês.
       fixedWeeks
-      locale={ptBR}
+      locale={dateFnsLocale}
       className={cn("p-3 select-none", className)}
       classNames={{
         months: "flex flex-col sm:flex-row gap-4",
@@ -70,16 +70,16 @@ function Calendar({
         ...classNames,
       }}
       formatters={{
-        formatWeekdayName: (day) => format(day, "EEEEE", { locale: ptBR }).toUpperCase(),
+        formatWeekdayName: (day) => format(day, "EEEEE", { locale: dateFnsLocale }).toUpperCase(),
         formatCaption: (month) => formatMonth(month, "LLLL yyyy"),
         formatMonthCaption: (month) => formatMonth(month, "LLLL"),
         ...formatters,
       }}
       labels={{
-        labelPrevious: () => "Mês anterior",
-        labelNext: () => "Próximo mês",
-        labelMonthDropdown: () => "Mês",
-        labelYearDropdown: () => "Ano",
+        labelPrevious: () => t("Mês anterior"),
+        labelNext: () => t("Próximo mês"),
+        labelMonthDropdown: () => t("Mês"),
+        labelYearDropdown: () => t("Ano"),
         ...labels,
       }}
       components={{

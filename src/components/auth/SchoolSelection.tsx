@@ -4,6 +4,7 @@ import { ArrowLeft, Search, ChevronDown, Check, X, Loader2, Building2 } from 'lu
 import { listSchoolsByGroupCode } from '@/_base/services/school';
 import { IHubUserSchool } from '@/_base/interfaces/school';
 import AuthLogo from './AuthLogo';
+import { t } from '@/i18n';
 
 interface SchoolSelectionProps {
   primaryCode?: string;
@@ -79,7 +80,7 @@ const SchoolSelection = ({ primaryCode, onBack, onNext }: SchoolSelectionProps) 
 
   const handleNext = () => {
     if (selectedCodes.length === 0) {
-      setError('Selecione pelo menos uma escola para continuar');
+      setError(t('Selecione pelo menos uma escola para continuar'));
       setShake(true);
       setTimeout(() => setShake(false), 500);
       return;
@@ -103,16 +104,16 @@ const SchoolSelection = ({ primaryCode, onBack, onNext }: SchoolSelectionProps) 
         onClick={onBack}
         className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors mb-4"
       >
-        <ArrowLeft className="w-4 h-4" /> Voltar
+        <ArrowLeft className="w-4 h-4" /> {t('Voltar')}
       </button>
 
       <AuthLogo />
 
       <h1 className="text-[22px] font-semibold text-center text-foreground mb-1">
-        Selecione suas escolas
+        {t('Selecione suas escolas')}
       </h1>
       <p className="text-sm text-center text-muted-foreground mb-6">
-        Escolha uma ou mais instituições em que você leciona
+        {t('Escolha uma ou mais instituições em que você leciona')}
       </p>
 
       {/* Selected tags */}
@@ -151,10 +152,10 @@ const SchoolSelection = ({ primaryCode, onBack, onNext }: SchoolSelectionProps) 
           <span className="text-muted-foreground text-sm flex items-center gap-2">
             <Building2 className="w-4 h-4" />
             {loadingSchools
-              ? 'Carregando escolas da instituição...'
+              ? t('Carregando escolas da instituição...')
               : selectedCodes.length > 0
               ? `${selectedCodes.length} selecionada(s)`
-              : 'Buscar escolas...'}
+              : t('Buscar escolas...')}
           </span>
           <ChevronDown
             className={`w-4 h-4 text-muted-foreground transition-transform duration-200 ${
@@ -176,7 +177,7 @@ const SchoolSelection = ({ primaryCode, onBack, onNext }: SchoolSelectionProps) 
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
                 <input
                   type="text"
-                  placeholder="Filtrar por nome..."
+                  placeholder={t('Filtrar por nome...')}
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-card border border-border/50 text-foreground outline-none focus:border-primary"
@@ -205,7 +206,7 @@ const SchoolSelection = ({ primaryCode, onBack, onNext }: SchoolSelectionProps) 
                 })}
                 {filtered.length === 0 && (
                   <p className="text-xs text-muted-foreground text-center py-4">
-                    Nenhuma escola encontrada
+                    {t('Nenhuma escola encontrada')}
                   </p>
                 )}
               </div>
@@ -226,7 +227,7 @@ const SchoolSelection = ({ primaryCode, onBack, onNext }: SchoolSelectionProps) 
         disabled={loading}
         className="apple-btn mt-6"
       >
-        {loading ? <Loader2 className="w-5 h-5 animate-spin mx-auto" /> : 'Continuar'}
+        {loading ? <Loader2 className="w-5 h-5 animate-spin mx-auto" /> : t('Continuar')}
       </button>
     </motion.div>
   );

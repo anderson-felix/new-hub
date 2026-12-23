@@ -1,4 +1,5 @@
 import * as Blockly from 'blockly/core';
+import { tb } from '@/i18n/blocks';
 
 /**
  * Creates and returns the XML list for the custom procedures (My Blocks) category in the toolbox.
@@ -8,7 +9,7 @@ export const createProcedureCategoryXml = (ws: Blockly.WorkspaceSvg) => {
 
   // Botão Criar Bloco
   const btnCreate = document.createElement('button');
-  btnCreate.setAttribute('text', 'Criar um Bloco');
+  btnCreate.setAttribute('text', tb('Criar um Bloco'));
   btnCreate.setAttribute('callbackKey', 'CREATE_MY_BLOCK_BTN');
   xmlList.push(btnCreate);
 

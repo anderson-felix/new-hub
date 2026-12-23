@@ -36,6 +36,7 @@ import { toast } from 'sonner';
 import { useSearchParams } from 'react-router-dom';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { DatePicker } from '@/components/ui/date-picker';
+import { t } from '@/i18n';
 
 export type KanbanColumnType = 'todo' | 'doing' | 'finished';
 
@@ -56,18 +57,18 @@ export interface KanbanColumnData {
 }
 
 const DEFAULT_COLUMNS: KanbanColumnData[] = [
-  { type: 'todo', title: 'A Fazer', items: [] },
-  { type: 'doing', title: 'Em Andamento', items: [] },
-  { type: 'finished', title: 'Feito', items: [] },
+  { type: 'todo', title: t('A Fazer'), items: [] },
+  { type: 'doing', title: t('Em Andamento'), items: [] },
+  { type: 'finished', title: t('Feito'), items: [] },
 ];
 
 const COLOR_OPTIONS = [
-  { label: 'Padrão', value: '' },
-  { label: 'Azul', value: 'border-l-4 border-blue-500' },
-  { label: 'Verde', value: 'border-l-4 border-emerald-500' },
-  { label: 'Amarelo', value: 'border-l-4 border-amber-500' },
-  { label: 'Roxo', value: 'border-l-4 border-purple-500' },
-  { label: 'Vermelho', value: 'border-l-4 border-rose-500' },
+  { label: t('Padrão'), value: '' },
+  { label: t('Azul'), value: 'border-l-4 border-blue-500' },
+  { label: t('Verde'), value: 'border-l-4 border-emerald-500' },
+  { label: t('Amarelo'), value: 'border-l-4 border-amber-500' },
+  { label: t('Roxo'), value: 'border-l-4 border-purple-500' },
+  { label: t('Vermelho'), value: 'border-l-4 border-rose-500' },
 ];
 
 const SortableKanbanCard = ({
@@ -111,7 +112,7 @@ const SortableKanbanCard = ({
               onEdit(item);
             }}
             className="p-1 rounded text-muted-foreground hover:text-foreground hover:bg-accent/60"
-            title="Editar card"
+            title={t('Editar card')}
           >
             <Edit2 className="w-3.5 h-3.5" />
           </button>
@@ -121,7 +122,7 @@ const SortableKanbanCard = ({
               onDelete(item.id);
             }}
             className="p-1 rounded text-muted-foreground hover:text-destructive hover:bg-destructive/10"
-            title="Excluir card"
+            title={t('Excluir card')}
           >
             <Trash2 className="w-3.5 h-3.5" />
           </button>
@@ -137,7 +138,7 @@ const SortableKanbanCard = ({
       {item.end_date && (
         <div className="flex items-center gap-1.5 mt-3 text-[11px] text-muted-foreground bg-accent/40 rounded-lg px-2 py-1 w-fit">
           <CalendarDays className="w-3 h-3 text-primary" />
-          <span>Entrega: {item.end_date}</span>
+          <span>{t('Entrega:')} {item.end_date}</span>
         </div>
       )}
     </div>
@@ -286,9 +287,9 @@ export const PlannerView: React.FC = () => {
         setUser({ ...user, metadata: { ...user.metadata, kanban: jsonStr } });
       }
       setInitialJson(jsonStr);
-      toast.success('Planejamento salvo com sucesso!');
+      toast.success(t('Planejamento salvo com sucesso!'));
     } catch (err) {
-      toast.error('Erro ao salvar planejamento');
+      toast.error(t('Erro ao salvar planejamento'));
       console.error(err);
     } finally {
       setIsSaving(false);
@@ -317,7 +318,7 @@ export const PlannerView: React.FC = () => {
 
   const handleSaveCard = () => {
     if (!formTitle.trim()) {
-      toast.error('Informe o título do cartão');
+      toast.error(t('Informe o título do cartão'));
       return;
     }
 
@@ -339,7 +340,7 @@ export const PlannerView: React.FC = () => {
           ),
         }))
       );
-      toast.success('Cartão atualizado!');
+      toast.success(t('Cartão atualizado!'));
     } else {
       // Create new item
       const newItem: KanbanItemType = {
@@ -358,7 +359,7 @@ export const PlannerView: React.FC = () => {
             : col
         )
       );
-      toast.success('Novo cartão adicionado!');
+      toast.success(t('Novo cartão adicionado!'));
     }
 
     setIsModalOpen(false);
@@ -371,7 +372,7 @@ export const PlannerView: React.FC = () => {
         items: col.items.filter((i) => i.id !== cardId),
       }))
     );
-    toast.success('Cartão removido!');
+    toast.success(t('Cartão removido!'));
   };
 
   const columnHeaders: Record<
@@ -409,9 +410,9 @@ export const PlannerView: React.FC = () => {
             <Calendar className="w-5 h-5 text-primary" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-foreground">Meus Planejamentos</h1>
+            <h1 className="text-2xl font-bold text-foreground">{t('Meus Planejamentos')}</h1>
             <p className="text-sm text-muted-foreground mt-0.5">
-              Organize suas metas, cronogramas de aula e tarefas pedagógicas
+              {t('Organize suas metas, cronogramas de aula e tarefas pedagógicas')}
             </p>
           </div>
         </div>
@@ -420,7 +421,7 @@ export const PlannerView: React.FC = () => {
           {hasUnsavedChanges && (
             <div className="flex items-center gap-1.5 text-xs text-amber-600 dark:text-amber-400 bg-amber-500/10 border border-amber-500/30 px-3 py-1.5 rounded-xl font-medium">
               <AlertCircle className="w-3.5 h-3.5" />
-              <span>Alterações não salvas</span>
+              <span>{t('Alterações não salvas')}</span>
             </div>
           )}
           <button
@@ -429,7 +430,7 @@ export const PlannerView: React.FC = () => {
             className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-all shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-            <span>Salvar Quadro</span>
+            <span>{t('Salvar Quadro')}</span>
           </button>
         </div>
       </div>
@@ -463,7 +464,7 @@ export const PlannerView: React.FC = () => {
                   <button
                     onClick={() => openAddModal(column.type)}
                     className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-accent/80 transition-colors"
-                    title="Adicionar cartão"
+                    title={t('Adicionar cartão')}
                   >
                     <Plus className="w-4 h-4" />
                   </button>
@@ -491,7 +492,7 @@ export const PlannerView: React.FC = () => {
                       className="h-32 border-2 border-dashed border-border/40 rounded-xl flex flex-col items-center justify-center text-muted-foreground hover:text-foreground hover:border-primary/40 cursor-pointer transition-all"
                     >
                       <Plus className="w-5 h-5 mb-1 opacity-60" />
-                      <span className="text-xs">Novo cartão</span>
+                      <span className="text-xs">{t('Novo cartão')}</span>
                     </div>
                   )}
                 </div>
@@ -506,32 +507,32 @@ export const PlannerView: React.FC = () => {
         <DialogContent className="max-w-md glass-card !rounded-2xl">
           <DialogHeader>
             <DialogTitle className="text-base font-semibold">
-              {editingItem ? 'Editar Cartão' : 'Adicionar Novo Cartão'}
+              {editingItem ? t('Editar Cartão') : t('Adicionar Novo Cartão')}
             </DialogTitle>
           </DialogHeader>
 
           <div className="space-y-4 py-2">
             <div>
               <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block mb-1.5">
-                Título *
+                {t('Título *')}
               </label>
               <input
                 type="text"
                 value={formTitle}
                 onChange={(e) => setFormTitle(e.target.value)}
-                placeholder="Ex: Planejar aula de Robótica com LED"
+                placeholder={t('Ex: Planejar aula de Robótica com LED')}
                 className="w-full px-3.5 py-2.5 rounded-xl bg-card border border-border/50 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
               />
             </div>
 
             <div>
               <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block mb-1.5">
-                Descrição
+                {t('Descrição')}
               </label>
               <textarea
                 value={formContent}
                 onChange={(e) => setFormContent(e.target.value)}
-                placeholder="Detalhes, objetivos e materiais necessários..."
+                placeholder={t('Detalhes, objetivos e materiais necessários...')}
                 rows={3}
                 className="w-full px-3.5 py-2.5 rounded-xl bg-card border border-border/50 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none"
               />
@@ -539,14 +540,14 @@ export const PlannerView: React.FC = () => {
 
             <div>
               <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block mb-1.5">
-                Data de Entrega / Prazo
+                {t('Data de Entrega / Prazo')}
               </label>
-              <DatePicker label="Data de Entrega / Prazo" value={formDate} onChange={setFormDate} clearable />
+              <DatePicker label={t('Data de Entrega / Prazo')} value={formDate} onChange={setFormDate} clearable />
             </div>
 
             <div>
               <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block mb-1.5">
-                Etiqueta de Cor
+                {t('Etiqueta de Cor')}
               </label>
               <div className="flex gap-2">
                 {COLOR_OPTIONS.map((c) => (
@@ -572,13 +573,13 @@ export const PlannerView: React.FC = () => {
               onClick={() => setIsModalOpen(false)}
               className="px-4 py-2 rounded-xl border border-border text-xs font-semibold text-muted-foreground hover:bg-accent transition-colors"
             >
-              Cancelar
+              {t('Cancelar')}
             </button>
             <button
               onClick={handleSaveCard}
               className="px-4 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary/90 transition-colors"
             >
-              {editingItem ? 'Salvar Alterações' : 'Criar Cartão'}
+              {editingItem ? t('Salvar Alterações') : t('Criar Cartão')}
             </button>
           </DialogFooter>
         </DialogContent>

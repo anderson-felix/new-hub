@@ -50,6 +50,7 @@
  */
 
 import {SerialStatus} from '../board-serial/web-serial';
+import uiText from '../ui-text';
 
 // ── Protocolo Firmata ───────────────────────────────────────────────────────
 const DIGITAL_MESSAGE = 0x90; // | porta
@@ -513,7 +514,7 @@ class FirmataBoard {
                 // Escrita falhou: o estado da placa não é mais o que pensamos.
                 this._lastSent.clear();
                 sent.forEach(entry => entry.resolve());
-                this._warn(`Falha ao escrever na porta serial: ${error.message}`);
+                this._warn(uiText('Falha ao escrever na porta serial: {0}', error.message));
             }
         }
     }

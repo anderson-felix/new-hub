@@ -48,6 +48,7 @@ import { formatCoin } from '@/_base/utils';
 import { IHubGroup, IHubGroupOrder, IHubGroupActivity, IHubGroupActivityCategory } from '@/_base/interfaces/group';
 import { IStockMaker, IStoreMakerResale } from '@/_base/interfaces/storeMaker';
 import { IHubUser } from '@/_base/interfaces/user';
+import { locale, t } from '@/i18n';
 
 export interface GroupMemberInfo {
   id: string;
@@ -115,7 +116,7 @@ const roleColors: Record<string, string> = {
 };
 
 const formatCurrency = (v: number) =>
-  v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  v.toLocaleString(locale, { style: 'currency', currency: 'BRL' });
 
 const DEFAULT_KANBAN_COLUMNS: KanbanColumn[] = [
   { id: 'todo', title: 'A Fazer', accent: 'hsl(221 83% 53%)', cards: [] },
@@ -186,7 +187,7 @@ const GroupDetailView = ({ group: initialGroup, onBack, variant: propVariant }: 
       setResaleList(resalesData || []);
     } catch (err) {
       console.error('Erro ao carregar dados do grupo:', err);
-      toast.error('Erro ao carregar dados do grupo');
+      toast.error(t('Erro ao carregar dados do grupo'));
     } finally {
       setLoading(false);
     }
@@ -204,7 +205,7 @@ const GroupDetailView = ({ group: initialGroup, onBack, variant: propVariant }: 
       const role = s.group_role || (link as any)?.role || (link as any)?.metadata?.role || (i === 0 ? 'Líder de Grupo' : 'Membro');
       return {
         id: s.id,
-        name: s.display_name || s.name || 'Aluno',
+        name: s.display_name || s.name || t('Aluno'),
         username: `@${(s.username || s.name || 'aluno').toLowerCase().replace(/\s+/g, '-')}`,
         initials: (s.display_name || s.name || 'AL').slice(0, 2).toUpperCase(),
         color: roleColors[role] || roleColors['Membro'],
@@ -260,7 +261,7 @@ const GroupDetailView = ({ group: initialGroup, onBack, variant: propVariant }: 
             hub_group_order_item_id: item.id,
             orderItemId: item.id,
             orderId: item.orderId,
-            name: product.name || 'Item Maker',
+            name: product.name || t('Item Maker'),
             image: product.picture || product.image || product.metadata?.image || 'https://images.unsplash.com/photo-1553406830-ef2513450d76?w=400&h=400&fit=crop',
             quantity: qty,
             unitPrice: price,
@@ -303,10 +304,10 @@ const GroupDetailView = ({ group: initialGroup, onBack, variant: propVariant }: 
       });
       setRemoteGroup((g) => (g ? { ...g, ...updated } : updated));
       setSavedGroup((g) => (g ? { ...g, ...updated } : updated));
-      toast.success('Grupo salvo com sucesso!');
+      toast.success(t('Grupo salvo com sucesso!'));
     } catch (err) {
       console.error('Erro ao salvar grupo:', err);
-      toast.error('Erro ao salvar grupo');
+      toast.error(t('Erro ao salvar grupo'));
     } finally {
       setSaving(false);
     }
@@ -334,10 +335,10 @@ const GroupDetailView = ({ group: initialGroup, onBack, variant: propVariant }: 
       const updated = await addOrder({ group_id: remoteGroup.id, items });
       setRemoteGroup((g) => (g ? { ...g, ...updated } : updated));
       setSavedGroup((g) => (g ? { ...g, ...updated } : updated));
-      toast.success('Pedido enviado para aprovação do professor!');
+      toast.success(t('Pedido enviado para aprovação do professor!'));
     } catch (err) {
       console.error('Erro ao finalizar pedido:', err);
-      toast.error('Erro ao enviar pedido');
+      toast.error(t('Erro ao enviar pedido'));
       throw err;
     }
   };
@@ -352,10 +353,10 @@ const GroupDetailView = ({ group: initialGroup, onBack, variant: propVariant }: 
       });
       setRemoteGroup((g) => (g ? { ...g, ...updated } : updated));
       setSavedGroup((g) => (g ? { ...g, ...updated } : updated));
-      toast.success('Compra no Marketplace finalizada!');
+      toast.success(t('Compra no Marketplace finalizada!'));
     } catch (err) {
       console.error('Erro ao comprar no marketplace:', err);
-      toast.error('Erro ao processar compra no marketplace');
+      toast.error(t('Erro ao processar compra no marketplace'));
     }
   };
 
@@ -370,9 +371,9 @@ const GroupDetailView = ({ group: initialGroup, onBack, variant: propVariant }: 
           orders: g.orders.map((o) => (o.id === order.id ? { ...o, approved_at: new Date().toISOString() } : o)),
         };
       });
-      toast.success('Pedido aprovado com sucesso!');
+      toast.success(t('Pedido aprovado com sucesso!'));
     } catch (err) {
-      toast.error('Erro ao aprovar pedido');
+      toast.error(t('Erro ao aprovar pedido'));
     }
   };
 
@@ -398,9 +399,9 @@ const GroupDetailView = ({ group: initialGroup, onBack, variant: propVariant }: 
           ),
         };
       });
-      toast.success('Pedido recusado');
+      toast.success(t('Pedido recusado'));
     } catch (err) {
-      toast.error('Erro ao recusar pedido');
+      toast.error(t('Erro ao recusar pedido'));
     }
   };
 
@@ -414,9 +415,9 @@ const GroupDetailView = ({ group: initialGroup, onBack, variant: propVariant }: 
           orders: g.orders.map((o) => (o.id === order.id ? { ...o, metadata: { ...(o.metadata || {}), status } } : o)),
         };
       });
-      toast.success('Status do pedido atualizado');
+      toast.success(t('Status do pedido atualizado'));
     } catch (err) {
-      toast.error('Erro ao atualizar status');
+      toast.error(t('Erro ao atualizar status'));
     }
   };
 
@@ -430,7 +431,7 @@ const GroupDetailView = ({ group: initialGroup, onBack, variant: propVariant }: 
     return (
       <div className="flex flex-col items-center justify-center py-24 gap-3">
         <Loader2 className="w-8 h-8 text-primary animate-spin" />
-        <p className="text-sm text-muted-foreground font-medium">Carregando dados do grupo...</p>
+        <p className="text-sm text-muted-foreground font-medium">{t('Carregando dados do grupo...')}</p>
       </div>
     );
   }
@@ -438,9 +439,9 @@ const GroupDetailView = ({ group: initialGroup, onBack, variant: propVariant }: 
   if (!remoteGroup) {
     return (
       <div className="py-16 text-center">
-        <p className="text-sm text-muted-foreground">Grupo não encontrado</p>
+        <p className="text-sm text-muted-foreground">{t('Grupo não encontrado')}</p>
         <button onClick={handleBack} className="mt-4 px-4 py-2 rounded-xl bg-primary text-primary-foreground text-sm font-semibold">
-          Voltar
+          {t('Voltar')}
         </button>
       </div>
     );
@@ -470,14 +471,14 @@ const GroupDetailView = ({ group: initialGroup, onBack, variant: propVariant }: 
                   <button
                     onClick={() => setShowEditGroupModal(true)}
                     className="p-1.5 rounded-lg hover:bg-accent text-muted-foreground hover:text-foreground transition-colors"
-                    title="Editar grupo e membros"
+                    title={t('Editar grupo e membros')}
                   >
                     <Edit3 className="w-4 h-4" />
                   </button>
                 )}
               </div>
               <p className="text-sm text-muted-foreground truncate">
-                {members.length} {members.length === 1 ? 'membro' : 'membros'} • {remoteGroup.project?.title || 'Projeto'}
+                {members.length} {members.length === 1 ? t('membro') : t('membros')} • {remoteGroup.project?.title || t('Projeto')}
               </p>
             </div>
           </div>
@@ -490,7 +491,7 @@ const GroupDetailView = ({ group: initialGroup, onBack, variant: propVariant }: 
               <Wallet className="w-4 h-4 text-amber-500" />
             </div>
             <div>
-              <p className="text-[11px] uppercase tracking-wide text-muted-foreground font-medium">Saldo do grupo</p>
+              <p className="text-[11px] uppercase tracking-wide text-muted-foreground font-medium">{t('Saldo do grupo')}</p>
               <p className="text-base font-bold text-foreground leading-tight">{formatCurrency(groupBalance)}</p>
             </div>
           </div>
@@ -499,7 +500,7 @@ const GroupDetailView = ({ group: initialGroup, onBack, variant: propVariant }: 
               <Boxes className="w-4 h-4 text-emerald-500" />
             </div>
             <div>
-              <p className="text-[11px] uppercase tracking-wide text-muted-foreground font-medium">Patrimônio</p>
+              <p className="text-[11px] uppercase tracking-wide text-muted-foreground font-medium">{t('Patrimônio')}</p>
               <p className="text-base font-bold text-foreground leading-tight">{formatCurrency(groupPatrimony)}</p>
             </div>
           </div>
@@ -513,7 +514,7 @@ const GroupDetailView = ({ group: initialGroup, onBack, variant: propVariant }: 
               className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold text-sm hover:brightness-110 shadow-md transition-all disabled:opacity-50"
             >
               {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
-              Salvar
+              {t('Salvar')}
             </motion.button>
           )}
         </div>
@@ -534,7 +535,7 @@ const GroupDetailView = ({ group: initialGroup, onBack, variant: propVariant }: 
               }`}
             >
               <Icon className="w-4 h-4" />
-              {tab}
+              {t(tab)}
             </button>
           );
         })}
@@ -663,9 +664,9 @@ const ActivitiesTab = ({
         metadata: { ...(group.metadata || {}), annotation },
       });
       setRemoteGroup((g) => (g ? { ...g, metadata: { ...(g.metadata || {}), annotation } } : g));
-      toast.success('Anotações salvas com sucesso!');
+      toast.success(t('Anotações salvas com sucesso!'));
     } catch (err) {
-      toast.error('Erro ao salvar anotações');
+      toast.error(t('Erro ao salvar anotações'));
     } finally {
       setSavingAnnotation(false);
     }
@@ -690,9 +691,9 @@ const ActivitiesTab = ({
       setNewCatTitle('');
       setNewCatDesc('');
       setNewCatOpen(false);
-      toast.success('Categoria adicionada com sucesso!');
+      toast.success(t('Categoria adicionada com sucesso!'));
     } catch (err) {
-      toast.error('Erro ao adicionar categoria');
+      toast.error(t('Erro ao adicionar categoria'));
     }
   };
 
@@ -707,9 +708,9 @@ const ActivitiesTab = ({
           activity_categories: (g.activity_categories || []).filter((c) => c.id !== catId),
         };
       });
-      toast.success('Categoria removida');
+      toast.success(t('Categoria removida'));
     } catch (err) {
-      toast.error('Erro ao remover categoria');
+      toast.error(t('Erro ao remover categoria'));
     }
   };
 
@@ -718,7 +719,7 @@ const ActivitiesTab = ({
     const file = e.target.files?.[0];
     if (!file) return;
     try {
-      toast.info('Enviando entrega...');
+      toast.info(t('Enviando entrega...'));
       const presigned = await getPresignedUrl(file.type || 'application/octet-stream', 'groups', 'public-read');
       await uploadFile(presigned.link, file);
       const file_url = `https://hub-files-hml.s3.amazonaws.com/${presigned.path}`;
@@ -737,10 +738,10 @@ const ActivitiesTab = ({
           activities: [...(g.activities || []), created],
         };
       });
-      toast.success('Atividade entregue com sucesso!');
+      toast.success(t('Atividade entregue com sucesso!'));
     } catch (err) {
       console.error('Erro ao enviar atividade:', err);
-      toast.error('Erro ao enviar anexo da atividade');
+      toast.error(t('Erro ao enviar anexo da atividade'));
     } finally {
       e.target.value = '';
       setUploadingForCat(null);
@@ -758,9 +759,9 @@ const ActivitiesTab = ({
           activities: (g.activities || []).filter((a) => a.id !== activityId),
         };
       });
-      toast.success('Entrega removida');
+      toast.success(t('Entrega removida'));
     } catch (err) {
-      toast.error('Erro ao remover entrega');
+      toast.error(t('Erro ao remover entrega'));
     }
   };
 
@@ -773,8 +774,8 @@ const ActivitiesTab = ({
             <div className="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center">
               <CheckSquare className="w-4 h-4 text-primary" />
             </div>
-            <h2 className="text-base font-semibold text-foreground">Etapas do Projeto</h2>
-            <span className="text-xs text-muted-foreground">({projectSteps.length} etapas)</span>
+            <h2 className="text-base font-semibold text-foreground">{t('Etapas do Projeto')}</h2>
+            <span className="text-xs text-muted-foreground">({projectSteps.length} {projectSteps.length === 1 ? t('etapa)') : t('etapas)')}</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -814,8 +815,8 @@ const ActivitiesTab = ({
             <div className="w-7 h-7 rounded-lg bg-purple-500/10 flex items-center justify-center">
               <Sparkles className="w-4 h-4 text-purple-500" />
             </div>
-            <h2 className="text-base font-semibold text-foreground">Entregas e Atividades do Grupo</h2>
-            <span className="text-xs text-muted-foreground">({deliveries.length} anexos)</span>
+            <h2 className="text-base font-semibold text-foreground">{t('Entregas e Atividades do Grupo')}</h2>
+            <span className="text-xs text-muted-foreground">({deliveries.length} {deliveries.length === 1 ? t('anexo)') : t('anexos)')}</span>
           </div>
           {!isStudent && (
             <button
@@ -823,7 +824,7 @@ const ActivitiesTab = ({
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary text-primary-foreground text-xs font-semibold hover:brightness-110 shadow-sm transition-all"
             >
               <Plus className="w-3.5 h-3.5" />
-              Nova Categoria
+              {t('Nova Categoria')}
             </button>
           )}
         </div>
@@ -831,27 +832,27 @@ const ActivitiesTab = ({
         {/* Modal criar categoria */}
         <Dialog open={newCatOpen} onOpenChange={setNewCatOpen}>
           <DialogContent className="max-w-md p-6 bg-card border-border/60">
-            <DialogTitle className="text-base font-bold text-foreground">Adicionar Categoria de Atividade</DialogTitle>
+            <DialogTitle className="text-base font-bold text-foreground">{t('Adicionar Categoria de Atividade')}</DialogTitle>
             <DialogDescription className="text-xs text-muted-foreground mt-1">
-              Crie uma categoria para organizar as entregas e anexos do grupo.
+              {t('Crie uma categoria para organizar as entregas e anexos do grupo.')}
             </DialogDescription>
             <div className="space-y-3 mt-4">
               <div>
-                <label className="text-xs font-semibold text-foreground mb-1 block">Título</label>
+                <label className="text-xs font-semibold text-foreground mb-1 block">{t('Título')}</label>
                 <input
                   value={newCatTitle}
                   onChange={(e) => setNewCatTitle(e.target.value)}
-                  placeholder="Ex: Roteiro do Pitch / Fotos Protótipo"
+                  placeholder={t('Ex: Roteiro do Pitch / Fotos Protótipo')}
                   className="w-full px-3 py-2 text-sm rounded-xl border border-border/60 bg-accent/30 focus:outline-none focus:ring-2 focus:ring-primary/40"
                 />
               </div>
               <div>
-                <label className="text-xs font-semibold text-foreground mb-1 block">Descrição (opcional)</label>
+                <label className="text-xs font-semibold text-foreground mb-1 block">{t('Descrição (opcional)')}</label>
                 <textarea
                   value={newCatDesc}
                   onChange={(e) => setNewCatDesc(e.target.value)}
                   rows={3}
-                  placeholder="Instruções para os alunos..."
+                  placeholder={t('Instruções para os alunos...')}
                   className="w-full px-3 py-2 text-sm rounded-xl border border-border/60 bg-accent/30 focus:outline-none focus:ring-2 focus:ring-primary/40 resize-none"
                 />
               </div>
@@ -860,14 +861,14 @@ const ActivitiesTab = ({
                   onClick={() => setNewCatOpen(false)}
                   className="px-4 py-2 text-sm rounded-xl text-muted-foreground hover:bg-accent"
                 >
-                  Cancelar
+                  {t('Cancelar')}
                 </button>
                 <button
                   onClick={handleCreateCategory}
                   disabled={!newCatTitle.trim()}
                   className="px-4 py-2 text-sm font-semibold rounded-xl bg-primary text-primary-foreground hover:brightness-110 disabled:opacity-50"
                 >
-                  Criar Categoria
+                  {t('Criar Categoria')}
                 </button>
               </div>
             </div>
@@ -878,14 +879,14 @@ const ActivitiesTab = ({
         {customCategories.length === 0 && deliveries.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-border/60 p-8 text-center bg-card/30">
             <Paperclip className="w-8 h-8 text-muted-foreground/50 mx-auto mb-2" />
-            <p className="text-sm font-medium text-foreground">Nenhuma entrega registrada ainda</p>
+            <p className="text-sm font-medium text-foreground">{t('Nenhuma entrega registrada ainda')}</p>
             <p className="text-xs text-muted-foreground mt-1">
-              {isStudent ? 'Envie anexos e documentos do seu projeto.' : 'Crie categorias para solicitar entregas.'}
+              {isStudent ? t('Envie anexos e documentos do seu projeto.') : t('Crie categorias para solicitar entregas.')}
             </p>
             {isStudent && (
               <label className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-semibold cursor-pointer hover:brightness-110 shadow-sm transition-all">
                 <Paperclip className="w-3.5 h-3.5" />
-                Anexar Arquivo
+                {t('Anexar Arquivo')}
                 <input type="file" className="hidden" onChange={(e) => handleUploadDelivery(e)} />
               </label>
             )}
@@ -904,7 +905,7 @@ const ActivitiesTab = ({
                     <div className="flex items-center gap-2">
                       <label className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground text-xs font-semibold cursor-pointer transition-colors">
                         <Paperclip className="w-3 h-3" />
-                        Entregar
+                        {t('Entregar')}
                         <input
                           type="file"
                           className="hidden"
@@ -915,7 +916,7 @@ const ActivitiesTab = ({
                         <button
                           onClick={() => handleRemoveCategory(cat.id)}
                           className="p-1 rounded-md text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
-                          title="Remover categoria"
+                          title={t('Remover categoria')}
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -924,7 +925,7 @@ const ActivitiesTab = ({
                   </div>
 
                   {catDeliveries.length === 0 ? (
-                    <p className="text-xs text-muted-foreground italic py-2">Nenhuma entrega nesta categoria ainda.</p>
+                    <p className="text-xs text-muted-foreground italic py-2">{t('Nenhuma entrega nesta categoria ainda.')}</p>
                   ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
                       {catDeliveries.map((d) => (
@@ -944,7 +945,7 @@ const ActivitiesTab = ({
                           <button
                             onClick={() => handleRemoveDelivery(d.id)}
                             className="p-1 rounded text-muted-foreground hover:text-destructive shrink-0"
-                            title="Remover entrega"
+                            title={t('Remover entrega')}
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -960,10 +961,10 @@ const ActivitiesTab = ({
             {deliveries.filter((d) => !d.hub_group_activity_category_id).length > 0 && (
               <div className="rounded-2xl border border-border/50 bg-card/60 p-4 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-bold text-foreground">Outros Anexos</h3>
+                  <h3 className="text-sm font-bold text-foreground">{t('Outros Anexos')}</h3>
                   <label className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-primary/10 text-primary hover:bg-primary hover:text-primary-foreground text-xs font-semibold cursor-pointer transition-colors">
                     <Paperclip className="w-3 h-3" />
-                    Novo Anexo
+                    {t('Novo Anexo')}
                     <input type="file" className="hidden" onChange={(e) => handleUploadDelivery(e)} />
                   </label>
                 </div>
@@ -987,7 +988,7 @@ const ActivitiesTab = ({
                         <button
                           onClick={() => handleRemoveDelivery(d.id)}
                           className="p-1 rounded text-muted-foreground hover:text-destructive shrink-0"
-                          title="Remover entrega"
+                          title={t('Remover entrega')}
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -1007,7 +1008,7 @@ const ActivitiesTab = ({
             <div className="w-7 h-7 rounded-lg bg-blue-500/10 flex items-center justify-center">
               <FileText className="w-4 h-4 text-blue-500" />
             </div>
-            <h2 className="text-base font-semibold text-foreground">Anotações Gerais do Grupo</h2>
+            <h2 className="text-base font-semibold text-foreground">{t('Anotações Gerais do Grupo')}</h2>
           </div>
           <button
             onClick={handleSaveAnnotation}
@@ -1015,13 +1016,13 @@ const ActivitiesTab = ({
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary text-primary-foreground text-xs font-semibold hover:brightness-110 shadow-sm transition-all disabled:opacity-50"
           >
             {savingAnnotation ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />}
-            Salvar Anotações
+            {t('Salvar Anotações')}
           </button>
         </div>
         <textarea
           value={annotation}
           onChange={(e) => setAnnotation(e.target.value)}
-          placeholder="Registre aqui anotações, lembretes, ata de reuniões e ideias gerais do grupo..."
+          placeholder={t('Registre aqui anotações, lembretes, ata de reuniões e ideias gerais do grupo...')}
           rows={4}
           className="w-full p-3 text-xs sm:text-sm rounded-xl border border-border/60 bg-accent/20 focus:outline-none focus:ring-2 focus:ring-primary/40 resize-y"
         />
@@ -1219,7 +1220,7 @@ const KanbanColumnView = ({
       <div className="flex items-center justify-between px-2 py-1.5 mb-3">
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: col.accent }} />
-          <h3 className="text-sm font-bold text-foreground">{col.title}</h3>
+          <h3 className="text-sm font-bold text-foreground">{t(col.title)}</h3>
           <span className="text-xs text-muted-foreground bg-accent/50 px-1.5 py-0.5 rounded-md tabular-nums font-semibold">
             {col.cards.length}
           </span>
@@ -1227,7 +1228,7 @@ const KanbanColumnView = ({
         <button
           onClick={onOpenNew}
           className="p-1 rounded-lg hover:bg-accent text-muted-foreground hover:text-foreground transition-colors"
-          title="Nova tarefa"
+          title={t('Nova tarefa')}
         >
           <Plus className="w-4 h-4" />
         </button>
@@ -1247,7 +1248,7 @@ const KanbanColumnView = ({
           ))}
           {col.cards.length === 0 && (
             <div className="flex flex-col items-center justify-center py-12 text-center text-xs text-muted-foreground border border-dashed border-border/40 rounded-xl">
-              Nenhuma tarefa
+              {t('Nenhuma tarefa')}
             </div>
           )}
         </div>
@@ -1321,7 +1322,7 @@ const SortableKanbanCard = ({
         {card.dueDate && (
           <span className="text-[10px] text-muted-foreground inline-flex items-center gap-1 tabular-nums">
             <CalendarDays className="w-3 h-3 text-primary" />
-            {new Date(card.dueDate).toLocaleDateString('pt-BR')}
+            {new Date(card.dueDate).toLocaleDateString(locale)}
           </span>
         )}
       </div>
@@ -1374,33 +1375,33 @@ const TaskDialog = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md p-6 bg-card border-border/60">
         <DialogTitle className="text-base font-bold text-foreground">
-          {mode === 'create' ? 'Nova Tarefa' : 'Editar Tarefa'}
+          {mode === 'create' ? t('Nova Tarefa') : t('Editar Tarefa')}
         </DialogTitle>
         <DialogDescription className="text-xs text-muted-foreground mt-1">
-          Planejamento de atividades e metas do grupo.
+          {t('Planejamento de atividades e metas do grupo.')}
         </DialogDescription>
         <div className="space-y-3.5 mt-4">
           <div>
-            <label className="text-xs font-semibold text-foreground mb-1 block">Título</label>
+            <label className="text-xs font-semibold text-foreground mb-1 block">{t('Título')}</label>
             <input
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Ex: Montar circuito com Arduino"
+              placeholder={t('Ex: Montar circuito com Arduino')}
               className="w-full px-3 py-2 text-sm rounded-xl border border-border/60 bg-accent/30 focus:outline-none focus:ring-2 focus:ring-primary/40"
             />
           </div>
           <div>
-            <label className="text-xs font-semibold text-foreground mb-1 block">Descrição</label>
+            <label className="text-xs font-semibold text-foreground mb-1 block">{t('Descrição')}</label>
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               rows={3}
-              placeholder="Detalhes sobre a entrega..."
+              placeholder={t('Detalhes sobre a entrega...')}
               className="w-full px-3 py-2 text-sm rounded-xl border border-border/60 bg-accent/30 focus:outline-none focus:ring-2 focus:ring-primary/40 resize-none"
             />
           </div>
           <div>
-            <label className="text-xs font-semibold text-foreground mb-1.5 block">Responsáveis</label>
+            <label className="text-xs font-semibold text-foreground mb-1.5 block">{t('Responsáveis')}</label>
             <div className="flex flex-wrap gap-1.5">
               {members.map((m: any) => {
                 const selected = assigneeIds.includes(m.id);
@@ -1425,14 +1426,14 @@ const TaskDialog = ({
           </div>
           <div className="flex justify-end gap-2 pt-2">
             <button onClick={() => onOpenChange(false)} className="px-4 py-2 text-sm rounded-xl text-muted-foreground hover:bg-accent">
-              Cancelar
+              {t('Cancelar')}
             </button>
             <button
               onClick={submit}
               disabled={!title.trim()}
               className="px-4 py-2 text-sm font-semibold rounded-xl bg-primary text-primary-foreground hover:brightness-110 disabled:opacity-50"
             >
-              {mode === 'create' ? 'Criar Tarefa' : 'Salvar Alterações'}
+              {mode === 'create' ? t('Criar Tarefa') : t('Salvar Alterações')}
             </button>
           </div>
         </div>
@@ -1479,7 +1480,7 @@ const ItemsGrid = ({
                 : 'text-muted-foreground hover:bg-accent/50'
             }`}
           >
-            Consumíveis ({consumableItems.length})
+            {t('Consumíveis (')}{consumableItems.length})
           </button>
           <button
             onClick={() => setSubType('services')}
@@ -1489,7 +1490,7 @@ const ItemsGrid = ({
                 : 'text-muted-foreground hover:bg-accent/50'
             }`}
           >
-            Serviços ({serviceItems.length})
+            {t('Serviços (')}{serviceItems.length})
           </button>
         </div>
       </div>
@@ -1498,12 +1499,12 @@ const ItemsGrid = ({
         <div className="rounded-2xl border border-dashed border-border/60 p-12 text-center bg-card/30">
           <Package className="w-10 h-10 text-muted-foreground/40 mx-auto mb-2" />
           <h3 className="text-sm font-semibold text-foreground">
-            {subType === 'consumables' ? 'Nenhum item consumível adquirido' : 'Nenhum serviço contratado'}
+            {subType === 'consumables' ? t('Nenhum item consumível adquirido') : t('Nenhum serviço contratado')}
           </h3>
           <p className="text-xs text-muted-foreground mt-1">
             {subType === 'consumables'
-              ? 'Os itens solicitados na Loja PiCode e aprovados pelo professor aparecerão aqui.'
-              : 'As reservas de serviços do grupo aparecerão aqui.'}
+              ? t('Os itens solicitados na Loja PiCode e aprovados pelo professor aparecerão aqui.')
+              : t('As reservas de serviços do grupo aparecerão aqui.')}
           </p>
         </div>
       ) : (
@@ -1521,7 +1522,7 @@ const ItemsGrid = ({
                 <div className="h-36 bg-accent/20 overflow-hidden relative">
                   <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
                   <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-background/80 backdrop-blur-md border border-border/40">
-                    {item.type}
+                    {t(item.type)}
                   </span>
                   <span className="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary text-primary-foreground shadow-sm">
                     {item.quantity}×
@@ -1529,7 +1530,7 @@ const ItemsGrid = ({
                   {isCompleted && (
                     <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500 text-white shadow-sm flex items-center gap-1">
                       <CheckCircle2 className="w-3 h-3" />
-                      Finalizado
+                      {t('Finalizado')}
                     </span>
                   )}
                 </div>
@@ -1538,7 +1539,7 @@ const ItemsGrid = ({
                   <div>
                     <h4 className="font-bold text-foreground text-sm truncate">{item.name}</h4>
                     <p className="text-xs text-muted-foreground mt-0.5">
-                      Unitário: <span className="font-semibold text-foreground">{formatCurrency(item.unitPrice)}</span>
+                      {t('Unitário:')} <span className="font-semibold text-foreground">{formatCurrency(item.unitPrice)}</span>
                     </p>
                     <p className="text-xs text-muted-foreground">
                       Total: <span className="font-bold text-primary">{formatCurrency(item.quantity * item.unitPrice)}</span>
@@ -1547,15 +1548,15 @@ const ItemsGrid = ({
                     {item.is_service && (
                       <div className="mt-2 p-2 rounded-xl bg-accent/30 text-xs space-y-1">
                         <div className="flex justify-between text-muted-foreground">
-                          <span>Consumido:</span>
+                          <span>{t('Consumido:')}</span>
                           <span className="font-semibold text-foreground">
-                            {consumed} {item.store_item?.metadata?.unit || 'un'}
+                            {consumed} {item.store_item?.metadata?.unit || t('un')}
                           </span>
                         </div>
                         <div className="flex justify-between text-muted-foreground">
-                          <span>Restante:</span>
+                          <span>{t('Restante:')}</span>
                           <span className="font-bold text-primary">
-                            {remaining} {item.store_item?.metadata?.unit || 'un'}
+                            {remaining} {item.store_item?.metadata?.unit || t('un')}
                           </span>
                         </div>
                       </div>
@@ -1569,7 +1570,7 @@ const ItemsGrid = ({
                       className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-primary/10 text-primary border border-primary/20 hover:bg-primary hover:text-primary-foreground transition-all"
                     >
                       <Tag className="w-3.5 h-3.5" />
-                      Vender item
+                      {t('Vender item')}
                     </button>
                   )}
 
@@ -1581,7 +1582,7 @@ const ItemsGrid = ({
                       className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-primary text-primary-foreground hover:brightness-110 shadow-sm transition-all disabled:opacity-50"
                     >
                       <Check className="w-3.5 h-3.5" />
-                      {remaining === 0 ? 'Serviço Concluído' : 'Atualizar Consumo'}
+                      {remaining === 0 ? t('Serviço Concluído') : t('Atualizar Consumo')}
                     </button>
                   )}
                 </div>
@@ -1630,7 +1631,7 @@ const UpdateServiceModal = ({
 }) => {
   const alreadyConsumed = item.order_item_metadata?.service_consumed_quantity || 0;
   const remaining = Math.max(0, item.quantity - alreadyConsumed);
-  const unitLabel = item.store_item?.metadata?.unit || 'hora(s)';
+  const unitLabel = item.store_item?.metadata?.unit || t('hora(s)');
 
   const [consumedQuantity, setConsumedQuantity] = useState(1);
   const [consumedAt, setConsumedAt] = useState(new Date().toISOString().slice(0, 10));
@@ -1646,11 +1647,11 @@ const UpdateServiceModal = ({
         service_consumed_at: new Date(consumedAt),
         service_consumed_quantity: consumedQuantity,
       });
-      toast.success('Consumo de serviço atualizado com sucesso!');
+      toast.success(t('Consumo de serviço atualizado com sucesso!'));
       await onSuccess();
       onOpenChange(false);
     } catch (err) {
-      toast.error('Erro ao atualizar consumo');
+      toast.error(t('Erro ao atualizar consumo'));
     } finally {
       setLoading(false);
     }
@@ -1660,28 +1661,28 @@ const UpdateServiceModal = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md p-6 bg-card border-border/60">
         <DialogTitle className="text-base font-bold text-foreground">
-          Atualizar Consumo: {item.name}
+          {t('Atualizar Consumo:')} {item.name}
         </DialogTitle>
         <DialogDescription className="text-xs text-muted-foreground mt-1">
-          Registre o uso de horas/unidades do serviço reservado pelo grupo.
+          {t('Registre o uso de horas/unidades do serviço reservado pelo grupo.')}
         </DialogDescription>
 
         <div className="mt-4 space-y-4">
           <div className="p-3 rounded-xl bg-accent/30 text-xs space-y-1.5">
             <div className="flex justify-between">
-              <span className="text-muted-foreground">Total contratado:</span>
+              <span className="text-muted-foreground">{t('Total contratado:')}</span>
               <span className="font-semibold text-foreground">
                 {item.quantity} {unitLabel}
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-muted-foreground">Já consumido:</span>
+              <span className="text-muted-foreground">{t('Já consumido:')}</span>
               <span className="font-semibold text-foreground">
                 {alreadyConsumed} {unitLabel}
               </span>
             </div>
             <div className="flex justify-between text-primary font-bold pt-1 border-t border-border/40">
-              <span>Saldo restante disponível:</span>
+              <span>{t('Saldo restante disponível:')}</span>
               <span>
                 {remaining} {unitLabel}
               </span>
@@ -1689,13 +1690,13 @@ const UpdateServiceModal = ({
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-foreground mb-1 block">Data do consumo</label>
-            <DatePicker label="Data do consumo" value={consumedAt} onChange={setConsumedAt} />
+            <label className="text-xs font-semibold text-foreground mb-1 block">{t('Data do consumo')}</label>
+            <DatePicker label={t('Data do consumo')} value={consumedAt} onChange={setConsumedAt} />
           </div>
 
           <div>
             <label className="text-xs font-semibold text-foreground mb-1 block">
-              Quantidade a descontar agora ({unitLabel})
+              {t('Quantidade a descontar agora (')}{unitLabel})
             </label>
             <div className="flex items-center gap-2">
               <button
@@ -1734,14 +1735,14 @@ const UpdateServiceModal = ({
               onClick={() => onOpenChange(false)}
               className="px-4 py-2 text-xs rounded-xl text-muted-foreground hover:bg-accent"
             >
-              Cancelar
+              {t('Cancelar')}
             </button>
             <button
               onClick={handleUpdate}
               disabled={loading || consumedQuantity <= 0 || consumedQuantity > remaining}
               className="px-4 py-2 text-xs font-semibold rounded-xl bg-primary text-primary-foreground hover:brightness-110 disabled:opacity-50"
             >
-              {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Confirmar Atualização'}
+              {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : t('Confirmar Atualização')}
             </button>
           </div>
         </div>
@@ -1796,11 +1797,11 @@ const SellItemModal = ({
         price: (qty * Number(teacherCustomPrice)).toFixed(2),
         metadata: { target_buyer: 'teacher' } as any,
       });
-      toast.success('Solicitação de revenda enviada para aprovação do professor!');
+      toast.success(t('Solicitação de revenda enviada para aprovação do professor!'));
       await onSuccess();
       onOpenChange(false);
     } catch (err) {
-      toast.error('Erro ao enviar pedido de revenda');
+      toast.error(t('Erro ao enviar pedido de revenda'));
     } finally {
       setLoading(false);
     }
@@ -1820,11 +1821,11 @@ const SellItemModal = ({
         price: (qty * parsed).toFixed(2),
         metadata: { target_buyer: 'groups' } as any,
       });
-      toast.success('Item publicado no Marketplace com sucesso!');
+      toast.success(t('Item publicado no Marketplace com sucesso!'));
       await onSuccess();
       onOpenChange(false);
     } catch (err) {
-      toast.error('Erro ao publicar item no Marketplace');
+      toast.error(t('Erro ao publicar item no Marketplace'));
     } finally {
       setLoading(false);
     }
@@ -1833,14 +1834,14 @@ const SellItemModal = ({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md p-6 bg-card border-border/60">
-        <DialogTitle className="text-base font-bold text-foreground">Vender Item: {item.name}</DialogTitle>
+        <DialogTitle className="text-base font-bold text-foreground">{t('Vender Item:')} {item.name}</DialogTitle>
         <DialogDescription className="text-xs text-muted-foreground mt-1">
-          Escolha como deseja revender este item do grupo.
+          {t('Escolha como deseja revender este item do grupo.')}
         </DialogDescription>
 
         <div className="mt-4 space-y-4">
           <div className="flex items-center justify-between text-xs bg-accent/30 p-2.5 rounded-xl border border-border/40">
-            <span>Quantidade a vender:</span>
+            <span>{t('Quantidade a vender:')}</span>
             <div className="flex items-center gap-2">
               <button
                 type="button"
@@ -1872,9 +1873,9 @@ const SellItemModal = ({
                   <GraduationCap className="w-5 h-5" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold text-foreground">Vender ao professor</p>
+                  <p className="text-sm font-semibold text-foreground">{t('Vender ao professor')}</p>
                   <p className="text-xs text-muted-foreground">
-                    Valor fixo de até 80% do preço original (-20% depreciação)
+                    {t('Valor fixo de até 80% do preço original (-20% depreciação)')}
                   </p>
                 </div>
                 <ArrowRight className="w-4 h-4 text-muted-foreground" />
@@ -1888,9 +1889,9 @@ const SellItemModal = ({
                   <Store className="w-5 h-5" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold text-foreground">Publicar no Marketplace</p>
+                  <p className="text-sm font-semibold text-foreground">{t('Publicar no Marketplace')}</p>
                   <p className="text-xs text-muted-foreground">
-                    Defina o valor livremente para vender a outros grupos (sugerido -10%)
+                    {t('Defina o valor livremente para vender a outros grupos (sugerido -10%)')}
                   </p>
                 </div>
                 <ArrowRight className="w-4 h-4 text-muted-foreground" />
@@ -1902,26 +1903,26 @@ const SellItemModal = ({
             <div className="space-y-3">
               <div className="p-3 rounded-xl bg-accent/30 text-xs space-y-1.5">
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Preço unitário original:</span>
+                  <span className="text-muted-foreground">{t('Preço unitário original:')}</span>
                   <span className="font-semibold">{formatCurrency(item.unitPrice)}</span>
                 </div>
                 <div className="flex justify-between text-destructive">
-                  <span>Depreciação:</span>
+                  <span>{t('Depreciação:')}</span>
                   <span>-20%</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Preço recomendado:</span>
+                  <span className="text-muted-foreground">{t('Preço recomendado:')}</span>
                   <span className="font-semibold text-foreground">{formatCurrency(teacherUnitPrice)}</span>
                 </div>
                 <div className="flex justify-between font-bold text-primary pt-1 border-t border-border/40">
-                  <span>Total da revenda ({qty}×):</span>
+                  <span>{t('Total da revenda (')}{qty}×):</span>
                   <span>{formatCurrency(qty * teacherCustomPrice)}</span>
                 </div>
               </div>
 
               <div>
                 <label className="text-xs font-semibold text-foreground mb-1 block">
-                  Valor unitário desejado (máx. {formatCurrency(teacherUnitPrice)})
+                  {t('Valor unitário desejado (máx.')} {formatCurrency(teacherUnitPrice)})
                 </label>
                 <input
                   type="number"
@@ -1935,14 +1936,14 @@ const SellItemModal = ({
 
               <div className="flex justify-end gap-2 pt-2">
                 <button onClick={() => setStep('choose')} className="px-3 py-1.5 text-xs text-muted-foreground hover:bg-accent rounded-xl">
-                  Voltar
+                  {t('Voltar')}
                 </button>
                 <button
                   onClick={handleSellToTeacher}
                   disabled={loading}
                   className="px-4 py-2 text-xs font-semibold rounded-xl bg-primary text-primary-foreground hover:brightness-110 disabled:opacity-50"
                 >
-                  Confirmar Venda ao Professor
+                  {t('Confirmar Venda ao Professor')}
                 </button>
               </div>
             </div>
@@ -1952,21 +1953,21 @@ const SellItemModal = ({
             <div className="space-y-3">
               <div className="p-3 rounded-xl bg-accent/30 text-xs space-y-1.5">
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Preço original:</span>
+                  <span className="text-muted-foreground">{t('Preço original:')}</span>
                   <span>{formatCurrency(item.unitPrice)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Sugerido (-10%):</span>
+                  <span className="text-muted-foreground">{t('Sugerido (-10%):')}</span>
                   <span className="font-semibold">{formatCurrency(groupRecommendedUnitPrice)}</span>
                 </div>
                 <div className="flex justify-between font-bold text-purple-600 dark:text-purple-400 pt-1 border-t border-border/40">
-                  <span>Total no Marketplace ({qty}×):</span>
+                  <span>{t('Total no Marketplace (')}{qty}×):</span>
                   <span>{formatCurrency(qty * (parseFloat(marketplaceCustomPrice.replace(',', '.')) || 0))}</span>
                 </div>
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-foreground mb-1 block">Preço unitário de venda (R$)</label>
+                <label className="text-xs font-semibold text-foreground mb-1 block">{t('Preço unitário de venda (R$)')}</label>
                 <input
                   type="number"
                   step="0.5"
@@ -1978,14 +1979,14 @@ const SellItemModal = ({
 
               <div className="flex justify-end gap-2 pt-2">
                 <button onClick={() => setStep('choose')} className="px-3 py-1.5 text-xs text-muted-foreground hover:bg-accent rounded-xl">
-                  Voltar
+                  {t('Voltar')}
                 </button>
                 <button
                   onClick={handleSellToMarketplace}
                   disabled={loading || !parseFloat(marketplaceCustomPrice) || parseFloat(marketplaceCustomPrice) <= 0}
                   className="px-4 py-2 text-xs font-semibold rounded-xl bg-primary text-primary-foreground hover:brightness-110 disabled:opacity-50"
                 >
-                  Publicar no Marketplace
+                  {t('Publicar no Marketplace')}
                 </button>
               </div>
             </div>
@@ -2027,7 +2028,7 @@ const CheckoutSplitModal = ({
       <DialogContent className="max-w-md p-6 bg-card border-border/60">
         <DialogTitle className="text-base font-bold text-foreground">{title}</DialogTitle>
         <DialogDescription className="text-xs text-muted-foreground mt-1">
-          O valor total será dividido igualmente entre todos os participantes do grupo.
+          {t('O valor total será dividido igualmente entre todos os participantes do grupo.')}
         </DialogDescription>
 
         <div className="mt-4 space-y-4">
@@ -2035,23 +2036,23 @@ const CheckoutSplitModal = ({
             <div className="p-3 rounded-xl bg-destructive/10 border border-destructive/30 text-xs text-destructive space-y-1">
               <p className="font-semibold flex items-center gap-1.5">
                 <AlertTriangle className="w-4 h-4 shrink-0" />
-                Saldo insuficiente no grupo
+                {t('Saldo insuficiente no grupo')}
               </p>
               <p>
-                Um ou mais integrantes possuem saldo negativo ou zerado. Todos os membros devem possuir saldo suficiente para finalizar o pedido.
+                {t('Um ou mais integrantes possuem saldo negativo ou zerado. Todos os membros devem possuir saldo suficiente para finalizar o pedido.')}
               </p>
               <p className="text-[11px] text-muted-foreground pt-1">
-                Lembrando: colegas podem doar moedas na aba <b>Membros</b>.
+                {t('Lembrando: colegas podem doar moedas na aba')} <b>{t('Membros')}</b>.
               </p>
             </div>
           ) : (
             <div className="p-3 rounded-xl bg-accent/30 text-xs space-y-1">
               <div className="flex justify-between">
-                <span className="text-muted-foreground">Valor total da compra:</span>
+                <span className="text-muted-foreground">{t('Valor total da compra:')}</span>
                 <span className="font-bold text-foreground">{formatCurrency(totalPrice)}</span>
               </div>
               <div className="flex justify-between text-primary font-bold pt-1 border-t border-border/40">
-                <span>Desconto por integrante ({count} membros):</span>
+                <span>{t('Desconto por integrante (')}{count} {t('membros):')}</span>
                 <span>{formatCurrency(splitAmount)}</span>
               </div>
             </div>
@@ -2094,14 +2095,14 @@ const CheckoutSplitModal = ({
               onClick={() => onOpenChange(false)}
               className="px-4 py-2 text-xs rounded-xl text-muted-foreground hover:bg-accent"
             >
-              Cancelar
+              {t('Cancelar')}
             </button>
             <button
               onClick={onConfirm}
               disabled={isBlocked || loading}
               className="px-4 py-2 text-xs font-semibold rounded-xl bg-primary text-primary-foreground hover:brightness-110 disabled:opacity-50"
             >
-              {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Confirmar Pedido'}
+              {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : t('Confirmar Pedido')}
             </button>
           </div>
         </div>
@@ -2151,36 +2152,36 @@ const OrderDetailsModal = ({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md p-6 bg-card border-border/60 max-h-[85vh] overflow-y-auto">
-        <div className="flex items-start justify-between gap-2">
+        <div className="flex items-start justify-between gap-2 pr-6">
           <div>
             <DialogTitle className="text-base font-bold text-foreground">
-              Pedido #{order.readable_id || order.id.slice(0, 6)}
+              {t('Pedido #')}{order.readable_id || order.id.slice(0, 6)}
             </DialogTitle>
             <DialogDescription className="text-xs text-muted-foreground mt-0.5">
-              Solicitado em {format(new Date(order.created_at), 'dd/MM/yyyy HH:mm')} por{' '}
-              <span className="font-semibold text-foreground">{order.student?.name || 'Aluno'}</span>
+              {t('Solicitado em')} {format(new Date(order.created_at), t('dd/MM/yyyy HH:mm'))} {t('por')}{' '}
+              <span className="font-semibold text-foreground">{order.student?.name || t('Aluno')}</span>
             </DialogDescription>
           </div>
           {isPending && (
             <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300">
-              Pendente
+              {t('Pendente')}
             </span>
           )}
           {isApproved && (
             <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">
-              Aprovado
+              {t('Aprovado')}
             </span>
           )}
           {isDenied && (
             <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-destructive/20 text-destructive">
-              Recusado
+              {t('Recusado')}
             </span>
           )}
         </div>
 
         <div className="mt-4 space-y-4">
           <div className="space-y-2 border border-border/40 rounded-xl p-3 bg-accent/20">
-            <h5 className="text-xs font-bold text-foreground uppercase tracking-wider mb-2">Itens Solicitados</h5>
+            <h5 className="text-xs font-bold text-foreground uppercase tracking-wider mb-2">{t('Itens Solicitados')}</h5>
             {(order.items || []).map((it: any, idx: number) => {
               const product = it.store_item || it;
               const img = product.picture || product.image;
@@ -2204,23 +2205,23 @@ const OrderDetailsModal = ({
           </div>
 
           <div className="flex justify-between items-center px-1 text-sm font-bold">
-            <span>Total do Pedido:</span>
+            <span>{t('Total do Pedido:')}</span>
             <span className="text-primary text-base">{formatCurrency(Number(order.total || 0))}</span>
           </div>
 
           {/* Seletor de Status pelo Professor para Pedido Aprovado */}
           {isApproved && isTeacher && (
             <div className="p-3 rounded-xl border border-border/50 bg-accent/30 space-y-2">
-              <label className="text-xs font-semibold text-foreground block">Status de Entrega do Pedido:</label>
+              <label className="text-xs font-semibold text-foreground block">{t('Status de Entrega do Pedido:')}</label>
               <select
                 value={status}
                 onChange={(e) => handleStatusChange(e.target.value)}
                 className="w-full text-xs px-3 py-2 rounded-xl border border-border/60 bg-background text-foreground font-medium"
               >
-                <option value="in_separation">Em separação</option>
-                <option value="waiting_group">Aguardando retirada</option>
-                <option value="delivered">Entregue</option>
-                <option value="forgotten">Esquecido</option>
+                <option value="in_separation">{t('Em separação')}</option>
+                <option value="waiting_group">{t('Aguardando retirada')}</option>
+                <option value="delivered">{t('Entregue')}</option>
+                <option value="forgotten">{t('Esquecido')}</option>
               </select>
             </div>
           )}
@@ -2241,7 +2242,7 @@ const OrderDetailsModal = ({
                 disabled={loading}
                 className="flex-1 py-2 rounded-xl bg-emerald-500 text-white font-semibold text-xs hover:brightness-110 shadow-sm disabled:opacity-50"
               >
-                Aprovar Pedido
+                {t('Aprovar Pedido')}
               </button>
               <button
                 onClick={async () => {
@@ -2256,7 +2257,7 @@ const OrderDetailsModal = ({
                 disabled={loading}
                 className="flex-1 py-2 rounded-xl bg-destructive text-destructive-foreground font-semibold text-xs hover:brightness-110 shadow-sm disabled:opacity-50"
               >
-                Recusar Pedido
+                {t('Recusar Pedido')}
               </button>
             </div>
           )}
@@ -2267,10 +2268,10 @@ const OrderDetailsModal = ({
 };
 
 const DELIVERY_STATUS_MAP: Record<string, { label: string; color: string }> = {
-  in_separation: { label: 'Em separação', color: 'bg-amber-500/20 text-amber-700 dark:text-amber-300' },
-  waiting_group: { label: 'Aguardando retirada', color: 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300' },
-  delivered: { label: 'Entregue', color: 'bg-primary/20 text-primary' },
-  forgotten: { label: 'Esquecido', color: 'bg-muted text-muted-foreground' },
+  in_separation: { label: t('Em separação'), color: 'bg-amber-500/20 text-amber-700 dark:text-amber-300' },
+  waiting_group: { label: t('Aguardando retirada'), color: 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300' },
+  delivered: { label: t('Entregue'), color: 'bg-primary/20 text-primary' },
+  forgotten: { label: t('Esquecido'), color: 'bg-muted text-muted-foreground' },
 };
 
 /* Quadro de pedidos real */
@@ -2320,7 +2321,7 @@ const OrdersBoardView = ({
             >
               <div className="flex justify-between items-center text-muted-foreground">
                 <span className="font-bold text-foreground">#{o.readable_id || o.id.slice(0, 6)}</span>
-                <span className="text-[11px]">{format(new Date(o.created_at), 'dd/MM/yy HH:mm')}</span>
+                <span className="text-[11px]">{format(new Date(o.created_at), t('dd/MM/yy HH:mm'))}</span>
               </div>
 
               <div className="space-y-1">
@@ -2331,13 +2332,13 @@ const OrdersBoardView = ({
                   </div>
                 ))}
                 {(o.items || []).length > 2 && (
-                  <p className="text-[10px] text-muted-foreground italic">+{o.items.length - 2} outro(s) item(ns)</p>
+                  <p className="text-[10px] text-muted-foreground italic">+{o.items.length - 2} {t('outro(s) item(ns)')}</p>
                 )}
               </div>
 
               <div className="flex items-center justify-between pt-1 border-t border-border/40 text-[11px]">
                 <span className="text-muted-foreground truncate">
-                  por <span className="font-semibold text-foreground">{o.student?.name?.split(' ')[0] || 'Aluno'}</span>
+                  {t('por')} <span className="font-semibold text-foreground">{o.student?.name?.split(' ')[0] || t('Aluno')}</span>
                 </span>
                 <span className="font-bold text-primary tabular-nums">{formatCurrency(Number(o.total || 0))}</span>
               </div>
@@ -2352,7 +2353,7 @@ const OrdersBoardView = ({
             </div>
           );
         })}
-        {list.length === 0 && <p className="text-xs text-muted-foreground py-6 text-center">Nenhum pedido</p>}
+        {list.length === 0 && <p className="text-xs text-muted-foreground py-6 text-center">{t('Nenhum pedido')}</p>}
       </div>
     </div>
   );
@@ -2360,9 +2361,9 @@ const OrdersBoardView = ({
   return (
     <>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {renderColumn('Pendentes', pending, 'hsl(38 92% 50%)')}
-        {renderColumn('Aprovados', approved, 'hsl(142 71% 45%)')}
-        {renderColumn('Recusados', denied, 'hsl(0 72% 51%)')}
+        {renderColumn(t('Pendentes'), pending, 'hsl(38 92% 50%)')}
+        {renderColumn(t('Aprovados'), approved, 'hsl(142 71% 45%)')}
+        {renderColumn(t('Recusados'), denied, 'hsl(0 72% 51%)')}
       </div>
 
       {selectedOrder && (
@@ -2473,9 +2474,9 @@ const StudentShop = ({
     try {
       const updatedUser = await updateProfile({ store_interests: updated });
       if (setUser && updatedUser) setUser(updatedUser);
-      toast.success(isAlready ? 'Item removido da lista de desejos' : 'Item adicionado à lista de desejos');
+      toast.success(isAlready ? t('Item removido da lista de desejos') : t('Item adicionado à lista de desejos'));
     } catch {
-      toast.error('Erro ao atualizar lista de desejos');
+      toast.error(t('Erro ao atualizar lista de desejos'));
     }
   };
 
@@ -2515,14 +2516,14 @@ const StudentShop = ({
     const current = cart[id] || 0;
 
     if (current + 1 > available) {
-      toast.error('Limite do estoque atingido');
+      toast.error(t('Limite do estoque atingido'));
       return;
     }
 
     const next = { ...cart, [id]: current + 1 };
     setCart(next);
     syncCartWithProfile(next);
-    toast.success('Item adicionado ao carrinho');
+    toast.success(t('Item adicionado ao carrinho'));
   };
 
   // Remover / Decrementar do carrinho
@@ -2578,15 +2579,15 @@ const StudentShop = ({
   return (
     <div className="space-y-5">
       <div className="glass-card rounded-2xl p-1.5 inline-flex gap-1 flex-wrap">
-        {SUB_TABS.map((t) => (
+        {SUB_TABS.map((option) => (
           <button
-            key={t}
-            onClick={() => setSubTab(t)}
+            key={option}
+            onClick={() => setSubTab(option)}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
-              subTab === t ? 'bg-primary text-primary-foreground shadow-sm' : 'text-muted-foreground hover:bg-accent/50'
+              subTab === option ? 'bg-primary text-primary-foreground shadow-sm' : 'text-muted-foreground hover:bg-accent/50'
             }`}
           >
-            {t}
+            {t(option)}
           </button>
         ))}
       </div>
@@ -2624,12 +2625,12 @@ const StudentShop = ({
                     />
                     <div className="absolute top-2 left-2 flex items-center gap-1 flex-wrap">
                       <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-background/80 backdrop-blur-md">
-                        {isService ? 'Serviço' : 'Consumível'}
+                        {isService ? t('Serviço') : t('Consumível')}
                       </span>
                       <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                         isOutOfStock ? 'bg-destructive/80 text-destructive-foreground' : 'bg-primary/80 text-primary-foreground'
                       }`}>
-                        {isOutOfStock ? 'Item em falta' : `${s.quantity} em estoque`}
+                        {isOutOfStock ? t('Item em falta') : t('{0} em estoque', s.quantity)}
                       </span>
                     </div>
 
@@ -2638,7 +2639,7 @@ const StudentShop = ({
                       <button
                         onClick={() => handleToggleWishlist(item.id)}
                         className="absolute top-2 right-2 w-8 h-8 rounded-full bg-background/80 backdrop-blur-md flex items-center justify-center hover:scale-110 transition-transform shadow-md"
-                        title={isInterest ? 'Remover da lista de desejos' : 'Adicionar à lista de desejos'}
+                        title={isInterest ? t('Remover da lista de desejos') : t('Adicionar à lista de desejos')}
                       >
                         <Heart className={`w-4 h-4 ${isInterest ? 'fill-red-500 text-red-500' : 'text-muted-foreground'}`} />
                       </button>
@@ -2660,7 +2661,7 @@ const StudentShop = ({
                     <div className="flex items-center justify-between pt-1">
                       {isOutOfStock ? (
                         <div className="w-full text-center py-1.5 px-3 rounded-xl bg-accent/40 text-xs text-muted-foreground italic font-medium">
-                          Indisponível no momento
+                          {t('Indisponível no momento')}
                         </div>
                       ) : inCart === 0 ? (
                         <button
@@ -2668,7 +2669,7 @@ const StudentShop = ({
                           className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary text-primary-foreground text-xs font-semibold hover:brightness-110 shadow-sm transition-all"
                         >
                           <Plus className="w-3.5 h-3.5" />
-                          Adicionar ao Carrinho
+                          {t('Adicionar ao Carrinho')}
                         </button>
                       ) : (
                         <div className="w-full flex items-center justify-between bg-accent/50 p-1 rounded-xl">
@@ -2702,20 +2703,20 @@ const StudentShop = ({
                   <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
                     <ShoppingCart className="w-4 h-4" />
                   </div>
-                  <h3 className="text-base font-bold text-foreground">Carrinho</h3>
+                  <h3 className="text-base font-bold text-foreground">{t('Carrinho')}</h3>
                 </div>
                 {cartItems.length > 0 && (
                   <button
                     onClick={clearCart}
                     className="text-xs font-semibold text-muted-foreground hover:text-destructive transition-colors"
                   >
-                    Limpar
+                    {t('Limpar')}
                   </button>
                 )}
               </div>
 
               {cartItems.length === 0 ? (
-                <p className="text-xs text-muted-foreground py-6 text-center">Nenhum item selecionado</p>
+                <p className="text-xs text-muted-foreground py-6 text-center">{t('Nenhum item selecionado')}</p>
               ) : (
                 <div className="space-y-2.5 max-h-[320px] overflow-y-auto pr-1">
                   {cartItems.map((item: any) => (
@@ -2726,7 +2727,7 @@ const StudentShop = ({
                       <div className="min-w-0">
                         <p className="text-sm font-bold text-foreground leading-snug truncate">{item.name}</p>
                         <p className="text-xs text-muted-foreground tabular-nums mt-0.5">
-                          {formatCurrency(item.price)} un.
+                          {formatCurrency(item.price)} {t('un.')}
                         </p>
                       </div>
                       <div className="flex items-center justify-between pt-1">
@@ -2758,7 +2759,7 @@ const StudentShop = ({
 
               <div className="border-t border-border/50 pt-3.5 space-y-2.5">
                 <div className="flex justify-between items-center text-xs sm:text-sm">
-                  <span className="text-muted-foreground">Saldo do grupo:</span>
+                  <span className="text-muted-foreground">{t('Saldo do grupo:')}</span>
                   <span className="font-bold text-foreground tabular-nums">{formatCurrency(groupBalance)}</span>
                 </div>
                 <div className="flex justify-between items-center text-base font-extrabold">
@@ -2772,7 +2773,7 @@ const StudentShop = ({
                   disabled={cartItems.length === 0 || cartTotal > groupBalance}
                   className="w-full mt-2 px-4 py-3 rounded-xl bg-primary text-primary-foreground text-sm font-bold hover:brightness-110 disabled:opacity-50 shadow-md transition-all"
                 >
-                  Finalizar Compra / Solicitar Pedido
+                  {t('Finalizar Compra / Solicitar Pedido')}
                 </button>
               </div>
             </div>
@@ -2805,7 +2806,7 @@ const StudentShop = ({
                   )}
                 </div>
                 <div className="text-left min-w-0">
-                  <p className="text-sm font-bold leading-tight truncate">Ver Carrinho</p>
+                  <p className="text-sm font-bold leading-tight truncate">{t('Ver Carrinho')}</p>
                   <p
                     className={cn(
                       'text-xs truncate',
@@ -2813,8 +2814,8 @@ const StudentShop = ({
                     )}
                   >
                     {totalCartQty === 0
-                      ? 'Nenhum item selecionado'
-                      : `${totalCartQty} ${totalCartQty === 1 ? 'item selecionado' : 'itens selecionados'}`}
+                      ? t('Nenhum item selecionado')
+                      : `${totalCartQty} ${totalCartQty === 1 ? t('item selecionado') : t('itens selecionados')}`}
                   </p>
                 </div>
               </div>
@@ -2835,7 +2836,7 @@ const StudentShop = ({
                   <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
                     <ShoppingCart className="w-4 h-4" />
                   </div>
-                  <DialogTitle className="text-base font-bold text-foreground">Carrinho</DialogTitle>
+                  <DialogTitle className="text-base font-bold text-foreground">{t('Carrinho')}</DialogTitle>
                 </div>
                 {cartItems.length > 0 && (
                   <button
@@ -2843,16 +2844,16 @@ const StudentShop = ({
                     onClick={clearCart}
                     className="text-xs font-semibold text-muted-foreground hover:text-destructive transition-colors"
                   >
-                    Limpar
+                    {t('Limpar')}
                   </button>
                 )}
               </div>
               <DialogDescription className="sr-only">
-                Revise os itens selecionados no carrinho do grupo
+                {t('Revise os itens selecionados no carrinho do grupo')}
               </DialogDescription>
 
               {cartItems.length === 0 ? (
-                <p className="text-xs text-muted-foreground py-8 text-center">Nenhum item selecionado</p>
+                <p className="text-xs text-muted-foreground py-8 text-center">{t('Nenhum item selecionado')}</p>
               ) : (
                 <div
                   onWheelCapture={(e) => e.stopPropagation()}
@@ -2867,7 +2868,7 @@ const StudentShop = ({
                       <div className="min-w-0">
                         <p className="text-sm font-bold text-foreground leading-snug truncate">{item.name}</p>
                         <p className="text-xs text-muted-foreground tabular-nums mt-0.5">
-                          {formatCurrency(item.price)} un.
+                          {formatCurrency(item.price)} {t('un.')}
                         </p>
                       </div>
                       <div className="flex items-center justify-between pt-1">
@@ -2899,7 +2900,7 @@ const StudentShop = ({
 
               <div className="border-t border-border/50 pt-3.5 space-y-2.5">
                 <div className="flex justify-between items-center text-xs sm:text-sm">
-                  <span className="text-muted-foreground">Saldo do grupo:</span>
+                  <span className="text-muted-foreground">{t('Saldo do grupo:')}</span>
                   <span className="font-bold text-foreground tabular-nums">{formatCurrency(groupBalance)}</span>
                 </div>
                 <div className="flex justify-between items-center text-base font-extrabold">
@@ -2917,7 +2918,7 @@ const StudentShop = ({
                   disabled={cartItems.length === 0 || cartTotal > groupBalance}
                   className="w-full mt-2 px-4 py-3 rounded-xl bg-primary text-primary-foreground text-sm font-bold hover:brightness-110 disabled:opacity-50 shadow-md transition-all"
                 >
-                  Finalizar Compra / Solicitar Pedido
+                  {t('Finalizar Compra / Solicitar Pedido')}
                 </button>
               </div>
             </DialogContent>
@@ -2939,18 +2940,18 @@ const StudentShop = ({
       {subTab === 'Marketplace' && (
         <div className="space-y-4">
           <p className="text-xs text-muted-foreground">
-            Itens publicados por outros grupos para compra e revenda (aprovados pelo professor).
+            {t('Itens publicados por outros grupos para compra e revenda (aprovados pelo professor).')}
           </p>
           {marketplaceItems.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-border/60 p-12 text-center text-xs text-muted-foreground bg-card/30">
               <Store className="w-8 h-8 text-muted-foreground/40 mx-auto mb-2" />
-              Nenhum item disponível no Marketplace atualmente.
+              {t('Nenhum item disponível no Marketplace atualmente.')}
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               {marketplaceItems.map((resale: any) => {
                 const storeItem = resale.store_maker_item || {};
-                const sellerName = resale.seller_group?.display_name || resale.group?.display_name || 'Outro Grupo';
+                const sellerName = resale.seller_group?.display_name || resale.group?.display_name || t('Outro Grupo');
 
                 return (
                   <div key={resale.id} className="glass-card rounded-2xl overflow-hidden border border-border/50 flex flex-col justify-between hover:border-primary/40 transition-all">
@@ -2961,15 +2962,15 @@ const StudentShop = ({
                         className="w-full h-full object-cover"
                       />
                       <span className="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary text-primary-foreground shadow-sm">
-                        {resale.quantity}× disponível
+                        {resale.quantity}{t('× disponível')}
                       </span>
                     </div>
 
                     <div className="p-4 space-y-3 flex-1 flex flex-col justify-between">
                       <div>
-                        <h4 className="text-sm font-bold truncate text-foreground">{storeItem.name || 'Item Marketplace'}</h4>
+                        <h4 className="text-sm font-bold truncate text-foreground">{storeItem.name || t('Item Marketplace')}</h4>
                         <p className="text-xs text-muted-foreground mt-0.5">
-                          Grupo Vendedor: <span className="font-semibold text-foreground">{sellerName}</span>
+                          {t('Grupo Vendedor:')} <span className="font-semibold text-foreground">{sellerName}</span>
                         </p>
                         <p className="text-base font-bold text-primary mt-1">
                           {formatCurrency(Number(resale.price || 0))}
@@ -2981,7 +2982,7 @@ const StudentShop = ({
                           onClick={() => setPurchasingResale(resale)}
                           className="w-full px-3 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-semibold hover:brightness-110 shadow-sm transition-all"
                         >
-                          Comprar Oferta
+                          {t('Comprar Oferta')}
                         </button>
                       )}
                     </div>
@@ -2998,7 +2999,7 @@ const StudentShop = ({
         <CheckoutSplitModal
           open={showCheckoutModal}
           onOpenChange={setShowCheckoutModal}
-          title="Finalizar Pedido - Loja PiCode"
+          title={t('Finalizar Pedido - Loja PiCode')}
           totalPrice={cartTotal}
           students={group.students || []}
           onConfirm={handleConfirmStoreOrder}
@@ -3011,7 +3012,7 @@ const StudentShop = ({
         <CheckoutSplitModal
           open={!!purchasingResale}
           onOpenChange={(open) => !open && setPurchasingResale(null)}
-          title={`Comprar no Marketplace: ${purchasingResale.store_maker_item?.name || 'Item'}`}
+          title={t('Comprar no Marketplace: {0}', purchasingResale.store_maker_item?.name || 'Item')}
           totalPrice={Number(purchasingResale.price || 0)}
           students={group.students || []}
           onConfirm={handleConfirmResaleOrder}
@@ -3043,7 +3044,7 @@ const MembersList = ({
           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-semibold hover:brightness-110 shadow-sm"
         >
           <Edit3 className="w-3.5 h-3.5" />
-          Editar Grupo e Cargos
+          {t('Editar Grupo e Cargos')}
         </button>
       </div>
     )}
@@ -3071,7 +3072,7 @@ const MembersList = ({
                   className="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full border"
                   style={{ backgroundColor: `${roleColor}15`, color: roleColor, borderColor: `${roleColor}35` }}
                 >
-                  {m.role}
+                  {t(m.role)}
                 </span>
                 <span className="text-xs text-muted-foreground">{m.username}</span>
               </div>
@@ -3112,11 +3113,11 @@ const PeerMemberDialog = ({
     try {
       setLoading(true);
       await makeDonation(member.id, parsed);
-      toast.success(`Doação de ${formatCurrency(parsed)} enviada com sucesso para ${member.name}!`);
+      toast.success(t('Doação de {0} enviada com sucesso para {1}!', formatCurrency(parsed), member.name));
       await onSuccessDonation();
       onOpenChange(false);
     } catch (err) {
-      toast.error('Erro ao realizar doação');
+      toast.error(t('Erro ao realizar doação'));
     } finally {
       setLoading(false);
     }
@@ -3132,17 +3133,17 @@ const PeerMemberDialog = ({
           {member.initials}
         </div>
         <DialogTitle className="text-base font-bold text-foreground">{member.name}</DialogTitle>
-        <DialogDescription className="text-xs text-muted-foreground mt-0.5">{member.role}</DialogDescription>
+        <DialogDescription className="text-xs text-muted-foreground mt-0.5">{t(member.role)}</DialogDescription>
 
         <div className="my-4 p-3 rounded-2xl bg-accent/30 text-xs flex justify-between items-center">
-          <span className="text-muted-foreground">Saldo do colega:</span>
+          <span className="text-muted-foreground">{t('Saldo do colega:')}</span>
           <span className="font-bold text-foreground">{formatCurrency(member.balance)}</span>
         </div>
 
         {!isSelf && (
           <div className="space-y-3">
             <div>
-              <label className="text-xs font-semibold text-foreground mb-1 block text-left">Valor a doar (R$)</label>
+              <label className="text-xs font-semibold text-foreground mb-1 block text-left">{t('Valor a doar (R$)')}</label>
               <input
                 type="number"
                 step="1"
@@ -3150,11 +3151,11 @@ const PeerMemberDialog = ({
                 max={donorBalance}
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                placeholder="Ex: 10"
+                placeholder={t('Ex: 10')}
                 className="w-full px-3 py-2 text-sm rounded-xl border border-border/60 bg-accent/30 font-semibold focus:outline-none focus:ring-2 focus:ring-primary/40"
               />
               <p className="text-[11px] text-muted-foreground mt-1 text-left">
-                Seu saldo disponível: <span className="font-semibold text-foreground">{formatCurrency(donorBalance)}</span>
+                {t('Seu saldo disponível:')} <span className="font-semibold text-foreground">{formatCurrency(donorBalance)}</span>
               </p>
             </div>
             <button
@@ -3162,7 +3163,7 @@ const PeerMemberDialog = ({
               disabled={!canDonate || loading}
               className="w-full py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold text-xs hover:brightness-110 disabled:opacity-50"
             >
-              Confirmar Doação
+              {t('Confirmar Doação')}
             </button>
           </div>
         )}
@@ -3228,11 +3229,11 @@ const TeacherEditGroupModal = ({ group, open, onOpenChange, onUpdated }: any) =>
         users: selectedUserIds,
         user_roles: userRoles,
       });
-      toast.success('Grupo e cargos atualizados!');
+      toast.success(t('Grupo e cargos atualizados!'));
       onUpdated(updated);
       onOpenChange(false);
     } catch (err) {
-      toast.error('Erro ao atualizar grupo');
+      toast.error(t('Erro ao atualizar grupo'));
     } finally {
       setLoading(false);
     }
@@ -3241,14 +3242,14 @@ const TeacherEditGroupModal = ({ group, open, onOpenChange, onUpdated }: any) =>
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-lg p-6 bg-card border-border/60 max-h-[85vh] overflow-y-auto">
-        <DialogTitle className="text-base font-bold text-foreground">Editar Grupo e Membros</DialogTitle>
+        <DialogTitle className="text-base font-bold text-foreground">{t('Editar Grupo e Membros')}</DialogTitle>
         <DialogDescription className="text-xs text-muted-foreground mt-1">
-          Ajuste o nome do grupo e a distribuição de cargos da equipe.
+          {t('Ajuste o nome do grupo e a distribuição de cargos da equipe.')}
         </DialogDescription>
 
         <div className="space-y-4 mt-4">
           <div>
-            <label className="text-xs font-semibold text-foreground mb-1 block">Nome do Grupo</label>
+            <label className="text-xs font-semibold text-foreground mb-1 block">{t('Nome do Grupo')}</label>
             <input
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
@@ -3258,7 +3259,7 @@ const TeacherEditGroupModal = ({ group, open, onOpenChange, onUpdated }: any) =>
 
           <div>
             <label className="text-xs font-semibold text-foreground mb-2 block">
-              Membros ({selectedUserIds.length} selecionados, mín. 3 e máx. 8)
+              {t('Membros (')}{selectedUserIds.length} {t('selecionados, mín. 3 e máx. 8)')}
             </label>
             <div
               onWheelCapture={(e) => e.stopPropagation()}
@@ -3288,10 +3289,10 @@ const TeacherEditGroupModal = ({ group, open, onOpenChange, onUpdated }: any) =>
                         onChange={(e) => handleRoleChange(u.id, e.target.value)}
                         className="text-xs px-2 py-1 rounded-lg border border-border/60 bg-background text-foreground"
                       >
-                        <option value="Líder de Grupo">Líder de Grupo</option>
-                        <option value="Gestor de Projetos">Gestor de Projetos</option>
+                        <option value="Líder de Grupo">{t('Líder de Grupo')}</option>
+                        <option value="Gestor de Projetos">{t('Gestor de Projetos')}</option>
                         <option value="Social Media">Social Media</option>
-                        <option value="Construtor">Construtor</option>
+                        <option value="Construtor">{t('Construtor')}</option>
                       </select>
                     )}
                   </div>
@@ -3302,14 +3303,14 @@ const TeacherEditGroupModal = ({ group, open, onOpenChange, onUpdated }: any) =>
 
           <div className="flex justify-end gap-2 pt-2 border-t border-border/50">
             <button onClick={() => onOpenChange(false)} className="px-4 py-2 text-xs rounded-xl text-muted-foreground hover:bg-accent">
-              Cancelar
+              {t('Cancelar')}
             </button>
             <button
               onClick={handleSave}
               disabled={selectedUserIds.length < 3 || loading || !displayName.trim()}
               className="px-4 py-2 text-xs font-semibold rounded-xl bg-primary text-primary-foreground hover:brightness-110 disabled:opacity-50"
             >
-              Salvar Grupo
+              {t('Salvar Grupo')}
             </button>
           </div>
         </div>

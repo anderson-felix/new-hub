@@ -14,6 +14,8 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import * as Blockly from 'blockly/core';
 import 'blockly/blocks';
 import { CustomBlockDefinitions, registerCustomBlockFromSpec, registerCustomExtensions } from '@/_base/config/custom_definitions';
+import { tb, translateBlocks } from '@/i18n/blocks';
+import { t } from '@/i18n';
 
 // CORREÇÃO: Forçar desativação da lógica de toque globalmente para este módulo para prevenir prompts nativos.
 // Isso garante que mesmo em dispositivos de toque (ou simulados), o editor inline (WidgetDiv) seja usado.
@@ -148,7 +150,7 @@ export default function ProcedureModal({ isOpen, onClose, workspace }: Procedure
     ws.clear();
     const state = blockStateRef.current;
     const uniqueBlockType = 'dyn_block_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7);
-    let msg = 'Defina %1';
+    let msg = tb('Defina %1');
     const args0: Array<{ type: string; name: string; text?: string; check?: string }> = [{ type: 'field_input', name: 'NAME', text: state.mainName }];
     state.args.forEach((arg, i) => {
       msg += ' %' + (args0.length + 1);
@@ -215,7 +217,7 @@ export default function ProcedureModal({ isOpen, onClose, workspace }: Procedure
 
   useEffect(() => {
     registerCustomExtensions();
-    Blockly.defineBlocksWithJsonArray(CustomBlockDefinitions);
+    Blockly.defineBlocksWithJsonArray(translateBlocks(CustomBlockDefinitions));
   }, []);
 
   useEffect(() => {
@@ -272,7 +274,7 @@ export default function ProcedureModal({ isOpen, onClose, workspace }: Procedure
       return false;
     });
     if (nameExists) {
-      alert('Já existe uma função com esse nome.');
+      alert(t('Já existe uma função com esse nome.'));
       return;
     }
     const uniqueID = Date.now();
@@ -364,7 +366,7 @@ export default function ProcedureModal({ isOpen, onClose, workspace }: Procedure
             className="modal-header border-0 text-white"
             style={{ backgroundColor: '#FF6680', borderTopLeftRadius: '15px', borderTopRightRadius: '15px' }}
           >
-            <h5 className="modal-title fw-bold">Criar um Bloco</h5>
+            <h5 className="modal-title fw-bold">{t('Criar um Bloco')}</h5>
             <button type="button" className="btn-close btn-close-white" onClick={onClose}></button>
           </div>
 
@@ -431,12 +433,12 @@ export default function ProcedureModal({ isOpen, onClose, workspace }: Procedure
                       fontWeight: 'bold',
                     }}
                   >
-                    número
+                    {t('número')}
                   </div>
                 </div>
-                <div className="fw-bold small text-dark">Adicionar entrada</div>
+                <div className="fw-bold small text-dark">{t('Adicionar entrada')}</div>
                 <div className="text-secondary" style={{ fontSize: '0.8rem' }}>
-                  número
+                  {t('número')}
                 </div>
               </div>
               {/* Text */}
@@ -456,12 +458,12 @@ export default function ProcedureModal({ isOpen, onClose, workspace }: Procedure
                       fontWeight: 'bold',
                     }}
                   >
-                    texto
+                    {t('texto')}
                   </div>
                 </div>
-                <div className="fw-bold small text-dark">Adicionar entrada</div>
+                <div className="fw-bold small text-dark">{t('Adicionar entrada')}</div>
                 <div className="text-secondary" style={{ fontSize: '0.8rem' }}>
-                  texto
+                  {t('texto')}
                 </div>
               </div>
               {/* Boolean */}
@@ -479,9 +481,9 @@ export default function ProcedureModal({ isOpen, onClose, workspace }: Procedure
                     }}
                   ></div>
                 </div>
-                <div className="fw-bold small text-dark">Adicionar entrada</div>
+                <div className="fw-bold small text-dark">{t('Adicionar entrada')}</div>
                 <div className="text-secondary" style={{ fontSize: '0.8rem' }}>
-                  booleana
+                  {t('booleana')}
                 </div>
               </div>
               {/* Label */}
@@ -501,10 +503,10 @@ export default function ProcedureModal({ isOpen, onClose, workspace }: Procedure
                       fontWeight: 'bold',
                     }}
                   >
-                    rótulo
+                    {t('rótulo')}
                   </div>
                 </div>
-                <div className="fw-bold small text-dark">Adicionar rótulo</div>
+                <div className="fw-bold small text-dark">{t('Adicionar rótulo')}</div>
               </div>
             </div>
 
@@ -518,7 +520,7 @@ export default function ProcedureModal({ isOpen, onClose, workspace }: Procedure
                 onChange={(e) => setScreenRefresh(e.target.checked)}
               />
               <label className="form-check-label text-secondary" htmlFor="screenRefreshCheck">
-                Executar sem atualização de tela
+                {t('Executar sem atualização de tela')}
               </label>
             </div>
           </div>
@@ -534,7 +536,7 @@ export default function ProcedureModal({ isOpen, onClose, workspace }: Procedure
               style={{ backgroundColor: '#E0E0E0', border: 'none', color: '#555' }}
               onClick={onClose}
             >
-              Cancelar
+              {t('Cancelar')}
             </button>
             <button
               type="button"

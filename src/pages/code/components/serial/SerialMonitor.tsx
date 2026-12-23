@@ -14,6 +14,7 @@ import { useFirmware } from '@/_base/context/FirmwareContext';
 import { useUI } from '@/_base/context/UIContext';
 import { DEFAULT_SERIAL_CONFIG } from '@/_base/domain/entities';
 import { useEffect, useRef, useState } from 'react';
+import { t } from '@/i18n';
 
 interface SerialMonitorProps {
   isOpen: boolean;
@@ -172,7 +173,7 @@ export default function SerialMonitor({ isOpen, onClose, onBack }: SerialMonitor
       setInputValue('');
     } catch (err) {
       console.error('Erro ao enviar:', err);
-      setOutput((prev) => (prev + `\n[Erro ao enviar: ${String(err)}]\n`).slice(-5000));
+      setOutput((prev) => (prev + `\n[${t('Erro ao enviar: {0}', String(err))}]\n`).slice(-5000));
     }
   };
 
@@ -198,9 +199,9 @@ export default function SerialMonitor({ isOpen, onClose, onBack }: SerialMonitor
                 <i className="bi bi-terminal-fill fs-5"></i>
               </div>
               <div>
-                <h5 className="modal-title fw-bold text-dark lh-1">Monitor Serial</h5>
+                <h5 className="modal-title fw-bold text-dark lh-1">{t('Monitor Serial')}</h5>
                 <small className="text-muted" style={{ fontSize: '0.75rem' }}>
-                  Comunicação direta com a placa
+                  {t('Comunicação direta com a placa')}
                 </small>
               </div>
             </div>
@@ -236,7 +237,7 @@ export default function SerialMonitor({ isOpen, onClose, onBack }: SerialMonitor
                 style={{ resize: 'none', boxShadow: 'none', fontSize: '0.9rem', outline: 'none' }}
                 readOnly
                 value={output}
-                placeholder="// Aguardando dados..."
+                placeholder={t('// Aguardando dados...')}
               ></textarea>
             </div>
 
@@ -245,7 +246,7 @@ export default function SerialMonitor({ isOpen, onClose, onBack }: SerialMonitor
               <input
                 type="text"
                 className="form-control bg-light"
-                placeholder="Mensagem..."
+                placeholder={t('Mensagem...')}
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 disabled={!isMonitoring || !isSerialConnected}
@@ -254,9 +255,9 @@ export default function SerialMonitor({ isOpen, onClose, onBack }: SerialMonitor
                 type="submit"
                 className="btn btn-primary px-4 d-flex align-items-center justify-content-center gap-2"
                 disabled={!isMonitoring || !isSerialConnected || !inputValue}
-                title="Enviar (Enter)"
+                title={t('Enviar (Enter)')}
               >
-                <i className="bi bi-send-fill"></i> <span>Enviar</span>
+                <i className="bi bi-send-fill"></i> <span>{t('Enviar')}</span>
               </button>
             </form>
           </div>
@@ -272,13 +273,13 @@ export default function SerialMonitor({ isOpen, onClose, onBack }: SerialMonitor
                 onChange={(e) => setIsAutoScroll(e.target.checked)}
               />
               <label className="form-check-label fw-bold text-secondary" htmlFor="checkAutoscroll">
-                Rolagem Automática
+                {t('Rolagem Automática')}
               </label>
             </div>
 
             <div className="d-flex gap-2">
               <button className="btn btn-sm btn-outline-secondary px-3 rounded-pill" onClick={() => setOutput('')}>
-                <i className="bi bi-eraser me-1"></i> Limpar
+                <i className="bi bi-eraser me-1"></i> {t('Limpar')}
               </button>
 
               {/* Lógica de Alternância Conectar/Desconectar */}
@@ -307,11 +308,11 @@ export default function SerialMonitor({ isOpen, onClose, onBack }: SerialMonitor
                     }
                   }}
                 >
-                  <i className="bi bi-plug-fill me-1"></i> Conectar
+                  <i className="bi bi-plug-fill me-1"></i> {t('Conectar')}
                 </button>
               ) : (
                 <button className="btn btn-sm btn-danger px-4 rounded-pill fw-bold" onClick={() => setIsMonitoring(false)}>
-                  <i className="bi bi-x-circle me-1"></i> Desconectar
+                  <i className="bi bi-x-circle me-1"></i> {t('Desconectar')}
                 </button>
               )}
             </div>

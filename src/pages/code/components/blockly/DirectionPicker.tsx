@@ -10,6 +10,7 @@
  */
 import React, { useState, useEffect, useRef, useCallback, useLayoutEffect } from 'react';
 import { createPortal } from 'react-dom';
+import { t } from '@/i18n';
 
 interface DirectionPickerProps {
   angle: number;
@@ -181,7 +182,7 @@ export const DirectionPicker: React.FC<DirectionPickerProps> = ({
         <button
           className={`btn btn-sm flex-grow-1 mx-1 d-flex align-items-center justify-content-center ${rotationStyle === 'all around' ? 'btn-primary-subtle border-primary text-primary' : 'btn-outline-secondary border-0 opacity-50'}`}
           onClick={() => onSelectRotationStyle('all around')}
-          title="Girar sempre"
+          title={t('Girar sempre')}
           style={{ height: '32px' }}
         >
           <svg
@@ -202,7 +203,7 @@ export const DirectionPicker: React.FC<DirectionPickerProps> = ({
         <button
           className={`btn btn-sm flex-grow-1 mx-1 d-flex align-items-center justify-content-center ${rotationStyle === 'left-right' ? 'btn-primary-subtle border-primary text-primary' : 'btn-outline-secondary border-0 opacity-50'}`}
           onClick={() => onSelectRotationStyle('left-right')}
-          title="Esquerda/Direita"
+          title={t('Esquerda/Direita')}
           style={{ height: '32px' }}
         >
           <svg
@@ -225,7 +226,7 @@ export const DirectionPicker: React.FC<DirectionPickerProps> = ({
         <button
           className={`btn btn-sm flex-grow-1 mx-1 d-flex align-items-center justify-content-center ${rotationStyle === "don't rotate" ? 'btn-primary-subtle border-primary text-primary' : 'btn-outline-secondary border-0 opacity-50'}`}
           onClick={() => onSelectRotationStyle("don't rotate")}
-          title="Não girar"
+          title={t('Não girar')}
           style={{ height: '32px' }}
         >
           <svg

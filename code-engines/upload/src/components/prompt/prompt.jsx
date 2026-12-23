@@ -9,6 +9,7 @@ import Modal from '../../containers/modal.jsx';
 import styles from './prompt.css';
 import { SCRATCH_MAX_CLOUD_VARIABLES } from '../../lib/tw-cloud-limits.js';
 import isScratchDesktop from '../../lib/isScratchDesktop.js';
+import uiText from '../../lib/ui-text';
 
 
 const messages = defineMessages({
@@ -105,7 +106,7 @@ const PromptComponent = props => {
                                 onClick={() => props.onTypeOptionSelection('number')}
                             >
                                 <div className={styles.typeIcon}>123</div>
-                                <div className={styles.typeLabel}>Numérico</div>
+                                <div className={styles.typeLabel}>{uiText('Numérico')}</div>
                             </div>
                             <div
                                 className={classNames(styles.typeButton, {
@@ -114,7 +115,7 @@ const PromptComponent = props => {
                                 onClick={() => props.onTypeOptionSelection('text')}
                             >
                                 <div className={styles.typeIcon}>Abc</div>
-                                <div className={styles.typeLabel}>Texto</div>
+                                <div className={styles.typeLabel}>{uiText('Texto')}</div>
                             </div>
                         </Box>
                     </Box>
@@ -127,7 +128,7 @@ const PromptComponent = props => {
                         className={styles.cancelButton}
                         onClick={props.onCancel}
                     >
-                        Cancelar
+                        {uiText('Cancelar')}
                     </button>
                     <button
                         className={styles.okButton}
@@ -136,7 +137,7 @@ const PromptComponent = props => {
                         <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor">
                             <path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z" />
                         </svg>
-                        Criar
+                        {uiText('Criar')}
                     </button>
                 </Box>
             </Box>

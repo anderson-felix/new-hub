@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Plus, Users, ArrowUpRight, Loader2 } from 'lucide-react';
@@ -41,6 +41,15 @@ const StudentGroupsView = () => {
   const [loading, setLoading] = useState(true);
 
   const activeSchoolId = chosenSchool?.hub_school_id || user?.chosen_school_id || '';
+
+  // The API may return projects from other classes, depending on the network permissions.
+  const classProjects = useMemo(
+    () =>
+      user?.hub_class_id
+        ? availableProjects.filter((p) => p.class_id === user.hub_class_id)
+        : availableProjects,
+    [availableProjects, user?.hub_class_id]
+  );
 
   const loadData = async () => {
     try {
@@ -287,7 +296,7 @@ const StudentGroupsView = () => {
           avatar: user?.avatar || '',
         } as any}
         availableStudents={[]}
-        availableProjects={(availableProjects || []).map((p: any) => ({
+        availableProjects={classProjects.map((p: any) => ({
           id: p.id || 'p-1',
           name: p.title || p.name || 'Projeto',
           status: p.status || 'Em Execução',

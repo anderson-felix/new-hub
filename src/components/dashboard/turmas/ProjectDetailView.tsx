@@ -117,6 +117,8 @@ const ProjectDetailView = ({ onBack }: Props) => {
     accept: boolean;
   } | null>(null);
 
+  const [groupToRemove, setGroupToRemove] = useState<IHubGroup | null>(null);
+
   // Photos
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -392,6 +394,22 @@ const ProjectDetailView = ({ onBack }: Props) => {
       toast.error('Erro ao atualizar grupo.');
     } finally {
       setPendingGroupAction(null);
+    }
+  };
+
+  const handleConfirmRemoveGroup = async () => {
+    if (!groupToRemove) return;
+    const { id } = groupToRemove;
+    try {
+      await removeGroup(id);
+      setProject((p) => (p ? { ...p, groups: p.groups.filter((g) => g.id !== id) } : p));
+      setSavedProject((p) => (p ? { ...p, groups: p.groups.filter((g) => g.id !== id) } : p));
+      toast.success('Grupo excluído');
+    } catch (err) {
+      console.error('Erro ao excluir grupo:', err);
+      toast.error('Erro ao excluir grupo.');
+    } finally {
+      setGroupToRemove(null);
     }
   };
 
@@ -1030,6 +1048,21 @@ const ProjectDetailView = ({ onBack }: Props) => {
                             Recusar
                           </button>
                         </div>
+                      )}
+
+                      {!isPending && canEdit && (
+                        <button
+                          type="button"
+                          title="Excluir grupo"
+                          aria-label={`Excluir grupo ${group.display_name}`}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setGroupToRemove(group);
+                          }}
+                          className="shrink-0 p-1.5 rounded-lg text-muted-foreground/60 hover:text-destructive hover:bg-destructive/10 transition-colors"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
                       )}
                     </div>
                   </div>
@@ -1714,6 +1747,34 @@ const ProjectDetailView = ({ onBack }: Props) => {
               }`}
             >
               {pendingGroupAction?.accept ? 'Sim, aprovar' : 'Sim, recusar'}
+            </button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* MODAL CONFIRMAÇÃO EXCLUIR GRUPO APROVADO */}
+      <Dialog open={!!groupToRemove} onOpenChange={(open) => !open && setGroupToRemove(null)}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Excluir grupo</DialogTitle>
+            <DialogDescription>
+              {`Excluir o grupo "${groupToRemove?.display_name}"? Essa ação não pode ser desfeita.`}
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter className="gap-2 sm:gap-0">
+            <button
+              type="button"
+              onClick={() => setGroupToRemove(null)}
+              className="px-4 py-2 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-accent"
+            >
+              Cancelar
+            </button>
+            <button
+              type="button"
+              onClick={handleConfirmRemoveGroup}
+              className="px-4 py-2 rounded-xl text-sm font-bold shadow-sm bg-destructive text-destructive-foreground"
+            >
+              Sim, excluir
             </button>
           </DialogFooter>
         </DialogContent>

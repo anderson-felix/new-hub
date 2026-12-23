@@ -12,7 +12,9 @@ interface Props {
 const StudentsTab = ({ turma }: Props) => {
   const navigate = useNavigate();
 
-  const students = turma.students || [];
+  const students = [...(turma.students || [])].sort((a, b) =>
+    a.name.localeCompare(b.name, 'pt-BR', { sensitivity: 'base' })
+  );
 
   if (students.length === 0) {
     return (

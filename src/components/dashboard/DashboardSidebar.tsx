@@ -13,9 +13,6 @@ import {
   Flame,
   CalendarRange,
   FileText,
-  Trophy,
-  Calendar,
-  ShoppingBag,
   LifeBuoy,
 } from 'lucide-react';
 import { useIsMobile } from '@/hooks/use-mobile';
@@ -46,8 +43,6 @@ const teacherNav: NavItem[] = [
   { icon: BookOpen, label: 'Biblioteca' },
   { icon: MessageCircle, label: 'Comunidade' },
   { icon: FileText, label: 'Relatórios' },
-  { icon: Trophy, label: 'Ranking' },
-  { icon: Calendar, label: 'Eventos' },
   { icon: LifeBuoy, label: 'Suporte' },
 ];
 
@@ -58,9 +53,6 @@ const studentNav: NavItem[] = [
   { icon: CodeXml, label: 'Code Lab' },
   { icon: BrainCircuit, label: 'Vision Lab' },
   { icon: BookOpen, label: 'Biblioteca' },
-  { icon: ShoppingBag, label: 'Loja' },
-  { icon: Trophy, label: 'Ranking' },
-  { icon: Calendar, label: 'Eventos' },
   { icon: LifeBuoy, label: 'Suporte' },
 ];
 

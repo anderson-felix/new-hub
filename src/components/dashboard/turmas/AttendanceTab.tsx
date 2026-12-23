@@ -288,6 +288,14 @@ const AttendanceTab = ({ turma, hubClass }: Props) => {
                   }
                 }}
                 disabled={(date) => isWeekend(date) || isAfter(startOfDay(date), today)}
+                locale={ptBR}
+                formatters={{
+                  formatWeekdayName: (day) => format(day, 'EEEEE', { locale: ptBR }).toUpperCase(),
+                  formatCaption: (month) => {
+                    const label = format(month, 'LLLL yyyy', { locale: ptBR });
+                    return label.charAt(0).toUpperCase() + label.slice(1);
+                  },
+                }}
                 initialFocus
               />
             </PopoverContent>

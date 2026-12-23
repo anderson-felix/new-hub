@@ -5,7 +5,6 @@ import {
   User,
   AtSign,
   Mail,
-  Calendar,
   Lock,
   HelpCircle,
   Eye,
@@ -17,6 +16,7 @@ import {
 import { signup, checkUsername, checkEmail } from '@/_base/services/user';
 import { toast } from 'sonner';
 import AuthLogo from './AuthLogo';
+import { DatePicker } from '@/components/ui/date-picker';
 
 interface RegistrationFormProps {
   profile?: 'student' | 'teacher';
@@ -248,14 +248,7 @@ const RegistrationForm = ({
 
         {/* DOB */}
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: fields[3].delay }} className="relative">
-          <Calendar className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <input
-            type="date"
-            className="apple-input pl-10 text-muted-foreground focus:text-foreground"
-            value={dob}
-            onChange={(e) => setDob(e.target.value)}
-            required
-          />
+          <DatePicker label="Data de nascimento" value={dob} onChange={setDob} birthdate className="h-12 border-transparent bg-input hover:bg-input-hover" />
         </motion.div>
 
         {/* Password */}

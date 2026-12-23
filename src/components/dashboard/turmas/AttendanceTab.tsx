@@ -27,6 +27,7 @@ import { Turma } from './turmasData';
 import { Switch } from '@/components/ui/switch';
 import { Calendar } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { DatePicker } from '@/components/ui/date-picker';
 import {
   Dialog,
   DialogContent,
@@ -444,22 +445,12 @@ const AttendanceTab = ({ turma, hubClass }: Props) => {
           <div className="space-y-4 py-2">
             <div className="space-y-1.5">
               <label className="text-xs font-bold text-foreground">Data Inicial</label>
-              <input
-                type="date"
-                value={exportStartDate}
-                onChange={(e) => setExportStartDate(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-border bg-background text-sm font-medium outline-none focus:border-primary"
-              />
+              <DatePicker label="Data Inicial" value={exportStartDate} onChange={setExportStartDate} />
             </div>
 
             <div className="space-y-1.5">
               <label className="text-xs font-bold text-foreground">Data Final</label>
-              <input
-                type="date"
-                value={exportEndDate}
-                onChange={(e) => setExportEndDate(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-border bg-background text-sm font-medium outline-none focus:border-primary"
-              />
+              <DatePicker label="Data Final" value={exportEndDate} onChange={setExportEndDate} />
             </div>
 
             <p className="text-[11px] text-muted-foreground leading-relaxed">

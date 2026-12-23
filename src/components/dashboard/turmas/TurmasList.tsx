@@ -48,7 +48,7 @@ const TurmasList = ({
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
     >
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
             <Users className="w-5 h-5 text-primary" />
@@ -59,23 +59,24 @@ const TurmasList = ({
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5 w-full sm:w-auto">
+        <div className="flex items-center gap-2.5 w-full md:w-auto">
           {onExportEvaluations && (
             <button
               type="button"
               disabled={isExporting || turmas.length === 0}
               onClick={onExportEvaluations}
-              className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-border/80 bg-card hover:bg-accent/60 text-foreground font-semibold text-sm transition-all shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+              aria-label={isExporting ? 'Gerando relatório de avaliações' : 'Exportar Avaliações'}
+              className="flex-auto md:flex-initial flex [@media(pointer:coarse)]:min-h-11 items-center justify-center gap-2 whitespace-nowrap px-3 sm:px-4 py-2.5 rounded-xl border border-border/80 bg-card hover:bg-accent/60 text-foreground font-semibold text-sm transition-all shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isExporting ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin text-primary" />
-                  <span>Gerando relatório...</span>
+                  <span>Gerando<span className="hidden sm:inline"> relatório</span>...</span>
                 </>
               ) : (
                 <>
                   <Download className="w-4 h-4 text-muted-foreground" />
-                  <span>Exportar Avaliações</span>
+                  <span>Exportar<span className="hidden sm:inline"> Avaliações</span></span>
                 </>
               )}
             </button>
@@ -85,7 +86,7 @@ const TurmasList = ({
             type="button"
             onClick={onAddTurma}
             data-tour="add-turma-btn"
-            className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold text-sm hover:brightness-105 transition-all shadow-md"
+            className="flex-auto md:flex-initial flex [@media(pointer:coarse)]:min-h-11 items-center justify-center gap-2 whitespace-nowrap px-3 sm:px-4 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold text-sm hover:brightness-105 transition-all shadow-md"
           >
             <Plus className="w-4 h-4" />
             <span>Adicionar Turma</span>
@@ -95,7 +96,7 @@ const TurmasList = ({
 
       {/* Grid */}
       {turmas.length === 0 ? (
-        <div className="glass-card p-12 text-center rounded-2xl border border-border/60 bg-card/60 space-y-3">
+        <div className="glass-card p-6 sm:p-12 text-center rounded-2xl border border-border/60 bg-card/60 space-y-3">
           <div className="w-12 h-12 rounded-2xl bg-muted/60 flex items-center justify-center mx-auto text-muted-foreground">
             <Users className="w-6 h-6" />
           </div>
@@ -115,82 +116,65 @@ const TurmasList = ({
                 key={turma.id}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.03, duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ delay: i * 0.04, duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 whileHover={{ y: -3 }}
-                className="group relative w-full overflow-hidden rounded-2xl border border-border/60 bg-card text-left transition-all duration-300 hover:border-border hover:shadow-[0_12px_32px_-16px_rgba(0,0,0,0.18)]"
+                whileTap={{ scale: 0.99 }}
+                tabIndex={-1}
+                className="group relative w-full overflow-hidden rounded-2xl border border-border/50 bg-card text-left transition-all duration-300 hover:border-border hover:shadow-[0_12px_32px_-16px_rgba(0,0,0,0.18)]"
               >
                 {/* Soft accent gradient background */}
                 <div
-                  className="pointer-events-none absolute inset-0 opacity-40 transition-opacity duration-500 group-hover:opacity-80"
+                  className="pointer-events-none absolute inset-0 opacity-60 transition-opacity duration-500 group-hover:opacity-100"
                   style={{
-                    background: `radial-gradient(120% 80% at 100% 0%, ${gradeColor}22 0%, ${gradeColor}08 35%, transparent 65%)`,
+                    background: `radial-gradient(120% 80% at 100% 0%, ${gradeColor}26 0%, ${gradeColor}0d 35%, transparent 65%)`,
                   }}
                 />
 
                 {/* Left accent bar */}
                 <span
-                  className="absolute left-0 top-0 bottom-0 w-[4px] transition-all duration-300 group-hover:w-[6px]"
+                  className="pointer-events-none absolute left-0 bottom-5 h-12 w-[3px] rounded-r-full opacity-80 transition-all duration-300 group-hover:h-16 group-hover:opacity-100"
                   style={{ backgroundColor: gradeColor }}
                 />
 
-                <div
-                  role="button"
-                  tabIndex={0}
+                <button
+                  type="button"
                   onClick={() => onSelectTurma(turma)}
-                  className="relative p-4 sm:p-5 pl-5 sm:pl-6 cursor-pointer"
+                  className="relative block w-full rounded-2xl p-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                 >
-                  {/* Top: icon + code + remove button */}
-                  <div className="flex items-start justify-between mb-3.5">
+                  {/* Top: icon + code */}
+                  <div className="flex items-start justify-between mb-8">
                     <div
-                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-105"
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110"
                       style={{
                         backgroundColor: `${gradeColor}1a`,
-                        color: gradeColor,
                         boxShadow: `inset 0 0 0 1px ${gradeColor}33`,
                       }}
                     >
-                      <Users className="h-5 w-5" strokeWidth={2.2} />
+                      <Users className="h-[18px] w-[18px]" style={{ color: gradeColor }} strokeWidth={2.2} />
                     </div>
-
-                    <div className="flex items-center gap-1.5">
-                      {cleanCode && (
-                        <span
-                          className="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold tabular-nums font-mono"
-                          style={{
-                            backgroundColor: `${gradeColor}1f`,
-                            color: gradeColor,
-                            border: `1px solid ${gradeColor}33`,
-                          }}
-                        >
-                          #{cleanCode}
-                        </span>
-                      )}
-
-                      {onRemoveTurma && (
-                        <button
-                          type="button"
-                          title="Remover turma"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setClassToRemove(turma);
-                          }}
-                          className="p-1.5 rounded-lg text-muted-foreground/40 hover:text-destructive hover:bg-destructive/10 transition-colors opacity-0 group-hover:opacity-100"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      )}
-                    </div>
+                    {cleanCode && (
+                      <span
+                        className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold tabular-nums backdrop-blur-md"
+                        style={{
+                          backgroundColor: `${gradeColor}1f`,
+                          color: gradeColor,
+                          border: `1px solid ${gradeColor}33`,
+                        }}
+                      >
+                        #{cleanCode}
+                      </span>
+                    )}
                   </div>
 
                   {/* Name */}
-                  <h3 className="text-base sm:text-lg font-bold text-foreground tracking-tight truncate mb-1">
+                  <h3 className="text-base font-semibold text-foreground tracking-tight truncate mb-1">
                     {turma.name}
                   </h3>
 
                   {/* Footer */}
-                  <div className="flex items-center justify-between mt-3.5 pt-3 border-t border-border/40">
+                  <div className="flex items-center justify-between mt-3">
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className="text-xs sm:text-sm text-muted-foreground font-medium tabular-nums">
+                      <span className="text-xs text-muted-foreground tabular-nums">
                         {turma.studentCount} {turma.studentCount === 1 ? 'Aluno' : 'Alunos'}
                       </span>
                       {turma.studentCount > 0 && turma.students?.length > 0 && (
@@ -198,14 +182,14 @@ const TurmasList = ({
                           {turma.students.slice(0, 3).map((s) => (
                             <div
                               key={s.id}
-                              className="flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-bold text-white ring-2 ring-card"
+                              className="flex h-5 w-5 items-center justify-center rounded-full text-[8px] font-bold text-white ring-2 ring-card"
                               style={{ backgroundColor: s.color || gradeColor }}
                             >
                               {s.initials}
                             </div>
                           ))}
                           {turma.studentCount > 3 && (
-                            <div className="flex h-6 w-6 items-center justify-center rounded-full bg-muted text-[10px] font-bold text-muted-foreground ring-2 ring-card">
+                            <div className="flex h-5 w-5 items-center justify-center rounded-full bg-muted text-[8px] font-bold text-muted-foreground ring-2 ring-card">
                               +{turma.studentCount - 3}
                             </div>
                           )}
@@ -213,9 +197,22 @@ const TurmasList = ({
                       )}
                     </div>
 
-                    <ArrowUpRight className="h-4 w-4 sm:h-5 sm:w-5 shrink-0 text-muted-foreground/40 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground/40 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />
                   </div>
-                </div>
+                </button>
+
+                {/* Remove: sempre visível no toque; com mouse, aparece no hover ou no foco */}
+                {onRemoveTurma && (
+                  <button
+                    type="button"
+                    title="Remover turma"
+                    aria-label={`Remover ${turma.name}`}
+                    onClick={() => setClassToRemove(turma)}
+                    className="absolute right-2 top-10 flex h-11 w-11 items-center justify-center rounded-xl text-muted-foreground/70 transition-all hover:bg-destructive/10 hover:text-destructive focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring [@media(hover:hover)_and_(pointer:fine)]:opacity-0 [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-100"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                )}
               </motion.div>
             );
           })}
@@ -246,7 +243,7 @@ const TurmasList = ({
               type="button"
               disabled={isRemoving}
               onClick={() => setClassToRemove(null)}
-              className="px-4 py-2 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-accent transition-colors"
+              className="[@media(pointer:coarse)]:min-h-11 px-4 py-2 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-accent transition-colors"
             >
               Cancelar
             </button>
@@ -254,7 +251,7 @@ const TurmasList = ({
               type="button"
               disabled={isRemoving}
               onClick={handleConfirmRemove}
-              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-destructive text-destructive-foreground text-sm font-bold shadow-sm hover:brightness-105 transition-all"
+              className="flex [@media(pointer:coarse)]:min-h-11 items-center justify-center gap-2 px-4 py-2 rounded-xl bg-destructive text-destructive-foreground text-sm font-bold shadow-sm hover:brightness-105 transition-all"
             >
               {isRemoving ? (
                 <>

@@ -15,6 +15,7 @@ import {ensureMicroPython} from './micropython-firmware';
 import {getBoardLink} from '../board-connection';
 import {isSupported as isWebSerialSupported} from '../board-serial/web-serial';
 import {checkPythonSyntax, formatSyntaxError} from './python-syntax-service';
+import uiText from '../ui-text';
 
 /**
  * Valida a sintaxe de `code` e, se válida, grava como `main.py` no ESP32 já
@@ -46,27 +47,27 @@ const RUNTIME_WATCH_MS = 1500;
  */
 const formatRuntimeError = function (error) {
     const where = error.line ? ` (linha ${error.line})` : '';
-    return `Erro ao rodar na placa${where}: ${error.errorType}: ${error.message}`;
+    return uiText('Erro ao rodar na placa{0}: {1}: {2}', where, error.errorType, error.message);
 };
 
 export const uploadMicroPythonScript = async function (code, callbacks, libraryFiles) {
     const {onPhaseChange, onError, onSyntaxError, onProgress} = callbacks;
 
     if (!isWebSerialSupported()) {
-        onError('Web Serial API não suportada neste navegador.');
+        onError(uiText('Web Serial API não suportada neste navegador.'));
         onPhaseChange('failure');
         return;
     }
 
     const link = getBoardLink();
     if (!link || !link.isConnected) {
-        onError('O ESP32 não está conectado. Clique no botão "Conectar" primeiro.');
+        onError(uiText('O ESP32 não está conectado. Clique no botão "Conectar" primeiro.'));
         onPhaseChange('failure');
         return;
     }
 
     if (!code) {
-        onError('Código vazio!');
+        onError(uiText('Código vazio!'));
         onPhaseChange('failure');
         return;
     }

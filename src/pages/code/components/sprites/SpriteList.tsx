@@ -22,6 +22,7 @@ import { StageColumn } from '../stage/StageColumn';
 import { useProject } from '@/_base/context/ProjectContext';
 import { useUI } from '@/_base/context/UIContext';
 import { BackdropData } from '@/_base/domain/entities';
+import { t } from '@/i18n';
 
 export default function SpriteList() {
   // Acessa dados consolidados do Projeto (Atores e Cenários)
@@ -157,7 +158,7 @@ export default function SpriteList() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="p-3 border-bottom d-flex justify-content-between align-items-center">
-              <h5 className="m-0">Galeria de Cenários</h5>
+              <h5 className="m-0">{t('Galeria de Cenários')}</h5>
               <button className="btn-close" onClick={() => setIsBackdropModalOpen(false)}></button>
             </div>
             <div className="p-3 overflow-auto flex-grow-1">
@@ -202,7 +203,7 @@ export default function SpriteList() {
             </div>
             <div className="p-3 border-top text-end">
               <button className="btn btn-primary" onClick={() => setIsBackdropModalOpen(false)}>
-                Concluído
+                {t('Concluído')}
               </button>
             </div>
           </div>
@@ -222,7 +223,7 @@ export default function SpriteList() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="p-3 border-bottom d-flex justify-content-between align-items-center">
-              <h5 className="m-0">Fantasias: {activeSprite.name}</h5>
+              <h5 className="m-0">{t('Fantasias:')} {activeSprite.name}</h5>
               <button className="btn-close" onClick={() => setIsCostumeModalOpen(false)}></button>
             </div>
             <div className="p-3 overflow-auto flex-grow-1">
@@ -281,13 +282,13 @@ export default function SpriteList() {
                   onClick={() => costumeInputRef.current?.click()}
                 >
                   <i className="bi bi-plus-lg h4 mb-0"></i>
-                  <span className="small">Nova</span>
+                  <span className="small">{t('Nova')}</span>
                 </div>
               </div>
             </div>
             <div className="p-3 border-top text-end">
               <button className="btn btn-primary" onClick={() => setIsCostumeModalOpen(false)}>
-                Concluído
+                {t('Concluído')}
               </button>
             </div>
           </div>

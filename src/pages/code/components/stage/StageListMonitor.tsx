@@ -3,6 +3,7 @@
 import { useProject } from '@/_base/context/ProjectContext';
 import { MonitorData } from '@/_base/domain/entities';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { t } from '@/i18n';
 
 export interface StageListMonitorProps {
   monitor: MonitorData;
@@ -188,7 +189,7 @@ export const StageListMonitor: React.FC<StageListMonitorProps> = ({ monitor, sca
               fontFamily: 'system-ui, -apple-system, sans-serif',
             }}
           >
-            (vazia)
+            {t('(vazia)')}
           </div>
         ) : (
           items.map((item, index) => (
@@ -265,7 +266,7 @@ export const StageListMonitor: React.FC<StageListMonitorProps> = ({ monitor, sca
             letterSpacing: '0.3px',
           }}
         >
-          comprimento: {items.length}
+          {t('comprimento:')} {items.length}
         </span>
 
         {/* Resize handle */}
@@ -281,7 +282,7 @@ export const StageListMonitor: React.FC<StageListMonitorProps> = ({ monitor, sca
             opacity: 0.5,
             flexShrink: 0,
           }}
-          title="Redimensionar"
+          title={t('Redimensionar')}
         >
           {/* Small triangle icon (CSS-only) */}
           <svg width="8" height="8" viewBox="0 0 8 8" fill="none">

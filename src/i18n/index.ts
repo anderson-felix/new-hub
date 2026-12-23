@@ -4,6 +4,8 @@ import en from './en';
 export type Language = 'pt' | 'en';
 
 const STORAGE_KEY = 'picode.language';
+// Read by the packaged Code editor (code-engines/shared/src/lib/detect-locale.js).
+const ENGINE_STORAGE_KEY = 'tw:language';
 
 const readLanguage = (): Language => {
   try {
@@ -25,6 +27,7 @@ export const setLanguage = (next: Language) => {
   if (next === language) return;
   try {
     localStorage.setItem(STORAGE_KEY, next);
+    localStorage.setItem(ENGINE_STORAGE_KEY, next === 'en' ? 'en' : 'pt-br');
   } catch {
     return;
   }

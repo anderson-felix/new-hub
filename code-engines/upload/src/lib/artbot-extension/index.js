@@ -13,6 +13,7 @@ import ArgumentType from 'scratch-vm/src/extension-support/argument-type';
 // lib/libraries/extensions/index.jsx): sem isto a categoria aparecia com um
 // círculo vazio na paleta.
 import artbotIconURI from '../libraries/extensions/artbot/artbot-icon.svg';
+import uiText from '../ui-text';
 
 const EXTENSION_ID = 'artbot';
 const ARTBOT_COLOR = '#bababa';
@@ -133,57 +134,57 @@ class ArtbotExtension {
                 moveDir: {
                     acceptReporters: false,
                     items: [
-                        {text: 'frente', value: 'FORWARD'},
-                        {text: 'trás', value: 'BACKWARD'}
+                        {text: uiText('frente'), value: 'FORWARD'},
+                        {text: uiText('trás'), value: 'BACKWARD'}
                     ]
                 },
                 turnDir: {
                     acceptReporters: false,
                     items: [
-                        {text: 'esquerda', value: 'LEFT'},
-                        {text: 'direita', value: 'RIGHT'}
+                        {text: uiText('esquerda'), value: 'LEFT'},
+                        {text: uiText('direita'), value: 'RIGHT'}
                     ]
                 },
                 actionMenu: {
                     acceptReporters: false,
                     items: [
-                        {text: 'sentar', value: 'SIT'},
-                        {text: 'levantar', value: 'STANDUP'},
-                        {text: 'equilibrar', value: 'BALANCE'}
+                        {text: uiText('sentar'), value: 'SIT'},
+                        {text: uiText('levantar'), value: 'STANDUP'},
+                        {text: uiText('equilibrar'), value: 'BALANCE'}
                     ]
                 },
                 danceMenu: {
                     acceptReporters: false,
                     items: [
                         {text: 'Ballet', value: 'BALLET'},
-                        {text: 'Moonwalker para a esquerda', value: 'MOONWALKER_LEFT'},
-                        {text: 'Moonwalker para a direita', value: 'MOONWALKER_RIGHT'},
-                        {text: 'Passo cruzado para a esquerda', value: 'CROSSSTEP_LEFT'},
-                        {text: 'Passo cruzado para a direita', value: 'CROSSSTEP_RIGHT'}
+                        {text: uiText('Moonwalker para a esquerda'), value: 'MOONWALKER_LEFT'},
+                        {text: uiText('Moonwalker para a direita'), value: 'MOONWALKER_RIGHT'},
+                        {text: uiText('Passo cruzado para a esquerda'), value: 'CROSSSTEP_LEFT'},
+                        {text: uiText('Passo cruzado para a direita'), value: 'CROSSSTEP_RIGHT'}
                     ]
                 },
                 songMenu: {
                     acceptReporters: false,
                     items: [
-                        {text: 'fofinho', value: 'S_cuddly'},
+                        {text: uiText('fofinho'), value: 'S_cuddly'},
                         {text: 'oh-ooh', value: 'S_OhOoh'},
                         {text: 'oh-ooh 2', value: 'S_OhOoh2'},
-                        {text: 'surpresa', value: 'S_surprise'},
-                        {text: 'botao pressionado', value: 'S_buttonPushed'},
-                        {text: 'modo 1', value: 'S_mode1'},
-                        {text: 'modo 2', value: 'S_mode2'},
-                        {text: 'modo 3', value: 'S_mode3'},
-                        {text: 'dormindo', value: 'S_sleeping'},
-                        {text: 'pum 1', value: 'S_fart1'},
-                        {text: 'pum 2', value: 'S_fart2'},
-                        {text: 'pum 3', value: 'S_fart3'},
-                        {text: 'feliz', value: 'S_happy'},
-                        {text: 'feliz curto', value: 'S_happy_short'},
-                        {text: 'super feliz', value: 'S_superHappy'},
-                        {text: 'triste', value: 'S_sad'},
-                        {text: 'confuso', value: 'S_confused'},
-                        {text: 'desconectado', value: 'S_disconnection'},
-                        {text: 'parabens', value: 'SONG_BIRTHDAY'}
+                        {text: uiText('surpresa'), value: 'S_surprise'},
+                        {text: uiText('botao pressionado'), value: 'S_buttonPushed'},
+                        {text: uiText('modo 1'), value: 'S_mode1'},
+                        {text: uiText('modo 2'), value: 'S_mode2'},
+                        {text: uiText('modo 3'), value: 'S_mode3'},
+                        {text: uiText('dormindo'), value: 'S_sleeping'},
+                        {text: uiText('pum 1'), value: 'S_fart1'},
+                        {text: uiText('pum 2'), value: 'S_fart2'},
+                        {text: uiText('pum 3'), value: 'S_fart3'},
+                        {text: uiText('feliz'), value: 'S_happy'},
+                        {text: uiText('feliz curto'), value: 'S_happy_short'},
+                        {text: uiText('super feliz'), value: 'S_superHappy'},
+                        {text: uiText('triste'), value: 'S_sad'},
+                        {text: uiText('confuso'), value: 'S_confused'},
+                        {text: uiText('desconectado'), value: 'S_disconnection'},
+                        {text: uiText('parabens'), value: 'SONG_BIRTHDAY'}
                     ]
                 },
                 compareOp: {

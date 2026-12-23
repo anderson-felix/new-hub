@@ -5,6 +5,7 @@ import React from 'react';
 import CustomProceduresComponent from '../components/custom-procedures/custom-procedures.jsx';
 import LazyScratchBlocks from '../lib/tw-lazy-scratch-blocks';
 import {connect} from 'react-redux';
+import uiText from '../lib/ui-text';
 
 class CustomProcedures extends React.Component {
     constructor (props) {
@@ -122,7 +123,7 @@ class CustomProcedures extends React.Component {
         if (this.mutationRoot) {
             const ScratchBlocks = LazyScratchBlocks.get();
             ScratchBlocks.WidgetDiv.hide(true);
-            this.mutationRoot.procCode_ = this.mutationRoot.procCode_ + ' rótulo';
+            this.mutationRoot.procCode_ = this.mutationRoot.procCode_ + uiText(' rótulo');
             this.mutationRoot.updateDisplay_();
             this.mutationRoot.focusLastEditor_();
         }
@@ -132,7 +133,7 @@ class CustomProcedures extends React.Component {
             const ScratchBlocks = LazyScratchBlocks.get();
             ScratchBlocks.WidgetDiv.hide(true);
             this.mutationRoot.procCode_ = this.mutationRoot.procCode_ + ' %b';
-            this.mutationRoot.displayNames_.push('booleana');
+            this.mutationRoot.displayNames_.push(uiText('booleana'));
             this.mutationRoot.argumentIds_.push(ScratchBlocks.utils.genUid());
             this.mutationRoot.argumentDefaults_.push('false');
             this.mutationRoot.updateDisplay_();
@@ -144,7 +145,7 @@ class CustomProcedures extends React.Component {
             const ScratchBlocks = LazyScratchBlocks.get();
             ScratchBlocks.WidgetDiv.hide(true);
             this.mutationRoot.procCode_ = this.mutationRoot.procCode_ + ' %n';
-            this.mutationRoot.displayNames_.push('número');
+            this.mutationRoot.displayNames_.push(uiText('número'));
             this.mutationRoot.argumentIds_.push(ScratchBlocks.utils.genUid());
             this.mutationRoot.argumentDefaults_.push('1');
             this.mutationRoot.updateDisplay_();
@@ -156,7 +157,7 @@ class CustomProcedures extends React.Component {
             const ScratchBlocks = LazyScratchBlocks.get();
             ScratchBlocks.WidgetDiv.hide(true);
             this.mutationRoot.procCode_ = this.mutationRoot.procCode_ + ' %s';
-            this.mutationRoot.displayNames_.push('texto');
+            this.mutationRoot.displayNames_.push(uiText('texto'));
             this.mutationRoot.argumentIds_.push(ScratchBlocks.utils.genUid());
             this.mutationRoot.argumentDefaults_.push('');
             this.mutationRoot.updateDisplay_();

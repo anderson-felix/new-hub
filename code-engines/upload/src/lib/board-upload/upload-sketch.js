@@ -9,6 +9,7 @@ import {uploadFirmware} from './stk500';
 import {compile, parseCompileError} from './compiler-service';
 import {getBoardLink} from '../board-connection';
 import {isSupported as isWebSerialSupported} from '../board-serial/web-serial';
+import uiText from '../ui-text';
 
 const RECONNECT_DELAY_MS = 500;
 
@@ -16,19 +17,19 @@ const COMPILATION_ERROR_PREFIX = 'COMPILATION_ERROR|';
 
 const translateError = function (message) {
     if (message.includes('device was disconnected') || message.includes('NetworkError')) {
-        return 'Cabo USB desconectado ou placa perdida!';
+        return uiText('Cabo USB desconectado ou placa perdida!');
     }
     if (message.includes('Access denied') || message.includes('is already open')) {
-        return 'Acesso à porta negado. Feche outros programas (Arduino IDE, monitor serial...).';
+        return uiText('Acesso à porta negado. Feche outros programas (Arduino IDE, monitor serial...).');
     }
     if (message.includes('Port not found') || message.includes('no port')) {
-        return 'Placa não encontrada. Reconecte o USB.';
+        return uiText('Placa não encontrada. Reconecte o USB.');
     }
     if (message.includes('Failed to execute \'open\'')) {
-        return 'Erro ao abrir a porta USB. Tente novamente.';
+        return uiText('Erro ao abrir a porta USB. Tente novamente.');
     }
     if (message.includes('An unknown system error has occurred')) {
-        return 'Erro de sistema desconhecido. Desconecte e reconecte o cabo USB.';
+        return uiText('Erro de sistema desconhecido. Desconecte e reconecte o cabo USB.');
     }
     return message;
 };
@@ -54,20 +55,20 @@ export const uploadSketch = async function (code, callbacks, libraryFiles) {
     const {onPhaseChange, onError, onTimeout, onSyntaxError, onProgress} = callbacks;
 
     if (!isWebSerialSupported()) {
-        onError('Web Serial API não suportada neste navegador.');
+        onError(uiText('Web Serial API não suportada neste navegador.'));
         onPhaseChange('failure');
         return;
     }
 
     const link = getBoardLink();
     if (!link || !link.isConnected) {
-        onError('A placa não está conectada. Clique no botão "Conectar" primeiro.');
+        onError(uiText('A placa não está conectada. Clique no botão "Conectar" primeiro.'));
         onPhaseChange('failure');
         return;
     }
 
     if (!code) {
-        onError('Código vazio!');
+        onError(uiText('Código vazio!'));
         onPhaseChange('failure');
         return;
     }
@@ -113,11 +114,11 @@ export const uploadSketch = async function (code, callbacks, libraryFiles) {
             const parsed = error && error.logs ? parseCompileError(error.logs) : null;
             if (parsed) {
                 message = parsed.errorType === 'LinkError' ?
-                    `Erro de compilação: ${parsed.message}` :
-                    `Erro de compilação (linha ${parsed.line}): ${parsed.message}`;
+                    uiText('Erro de compilação: {0}', parsed.message) :
+                    uiText('Erro de compilação (linha {0}): {1}', parsed.line, parsed.message);
                 if (onSyntaxError) onSyntaxError(parsed);
             } else {
-                message = 'Erro de compilação. Veja o console do navegador para o log completo.';
+                message = uiText('Erro de compilação. Veja o console do navegador para o log completo.');
             }
         } else {
             message = translateError(rawMessage);

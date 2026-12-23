@@ -8,6 +8,7 @@ import type { EngineMode as Mode } from "./readProject";
 import {
   clearInterruptedDraft, keepInterruptedDraft, type ProjectScope, type RemoteProject,
 } from "./projectSession";
+import { t } from '@/i18n';
 
 type Session = { exportProject(): Promise<Blob>; markSaved(): void; dispose(): void };
 type Mobile = NonNullable<ReturnType<typeof connectMobile>>;
@@ -20,7 +21,7 @@ type EngineEvents = {
   onNativeExport?(): void;
 };
 type Engine = { mount(node: HTMLElement, bytes: ArrayBuffer, events: EngineEvents): Session };
-const titles = { upload: "Upload", palco: "Palco" };
+const titles = { upload: "Upload", palco: t('Palco') };
 const folder = "/experimentos/code";
 const drafts = new Map<Mode, Blob>();
 const engines = new Map<Mode, Promise<Engine>>();
@@ -34,9 +35,9 @@ function loadEngine(mode: Mode) {
     script.onload = () => {
       const engine = (window as Window & Partial<Record<`PicodeEngine_${Mode}`, Engine>>)[`PicodeEngine_${mode}`];
       if (engine) resolve(engine);
-      else reject(new Error("O pacote carregado não registrou o editor."));
+      else reject(new Error(t('O pacote carregado não registrou o editor.')));
     };
-    script.onerror = () => reject(new Error("Falha ao carregar o pacote do editor."));
+    script.onerror = () => reject(new Error(t('Falha ao carregar o pacote do editor.')));
     document.head.append(script);
   }).catch((error: unknown) => {
     engines.delete(mode);
@@ -48,7 +49,7 @@ function loadEngine(mode: Mode) {
 
 async function example(mode: Mode) {
   const response = await fetch(`/code-engines/${mode}/exemplo.sb3`);
-  if (!response.ok) throw new Error("A amostra do editor está indisponível.");
+  if (!response.ok) throw new Error(t('A amostra do editor está indisponível.'));
   return response.arrayBuffer();
 }
 
@@ -168,11 +169,11 @@ export function ProjectEditor({ mode, remote, scope, back = folder }: Props) {
           onError(message) {
             if (!active) return;
             setReady(false);
-            setError(remote ? "O editor não conseguiu abrir o .sb3. Verifique o modo e as extensões do projeto." : message);
+            setError(remote ? t('O editor não conseguiu abrir o .sb3. Verifique o modo e as extensões do projeto.') : message);
           },
         });
       })
-      .catch(() => active && setError("Não foi possível iniciar o editor."));
+      .catch(() => active && setError(t('Não foi possível iniciar o editor.')));
     return () => {
       active = false;
       request.current?.abort();
@@ -234,7 +235,7 @@ export function ProjectEditor({ mode, remote, scope, back = folder }: Props) {
         committed = result.change;
         edits.current.revision = result.revision;
         setRevision(result.revision);
-        setNotice(`Revisão ${result.revision} salva`);
+        setNotice(t('Revisão {0} salva', result.revision));
       } else {
         const file = await serialize(editor, controller.signal);
         if (!valid()) return;
@@ -243,11 +244,11 @@ export function ProjectEditor({ mode, remote, scope, back = folder }: Props) {
           if (mobile.current) await mobile.current.save(file, remote?.name || mode, controller.signal);
           else download(file, remote?.name || mode);
           if (!valid()) return;
-          setNotice("Cópia exportada");
+          setNotice(t('Cópia exportada'));
         }
       }
       if (committed !== edits.current.version || board.current) {
-        setError("Há mudanças posteriores à cópia. Guarde as alterações antes de sair.");
+        setError(t('Há mudanças posteriores à cópia. Guarde as alterações antes de sair.'));
         return;
       }
       // Exporting a writable project never confirms the remote revision.
@@ -257,8 +258,8 @@ export function ProjectEditor({ mode, remote, scope, back = folder }: Props) {
       else if (destination) navigate(destination);
     } catch (reason) {
       if (session.current !== editor) return;
-      setError(controller.signal.aborted ? "O tempo da operação se esgotou. Tente novamente." :
-        (action === "save" || mobile.current) && reason instanceof Error ? reason.message : "Falha ao exportar o arquivo.");
+      setError(controller.signal.aborted ? t('O tempo da operação se esgotou. Tente novamente.') :
+        (action === "save" || mobile.current) && reason instanceof Error ? reason.message : t('Falha ao exportar o arquivo.'));
     } finally {
       clearTimeout(timeout);
       if (request.current === controller) request.current = null;
@@ -282,18 +283,18 @@ export function ProjectEditor({ mode, remote, scope, back = folder }: Props) {
   });
 
   const disabled = !ready || busy;
-  const status = boardBusy ? "Operação com a placa em andamento…" :
-    transfer ? (transfer === "save" ? "Salvando projeto…" : "Preparando arquivo…") :
-    error || (!ready ? "Abrindo projeto…" : dirty ? "Alterações não salvas" : notice || "Projeto aberto");
+  const status = boardBusy ? t('Operação com a placa em andamento…') :
+    transfer ? (transfer === "save" ? t('Salvando projeto…') : t('Preparando arquivo…')) :
+    error || (!ready ? t('Abrindo projeto…') : dirty ? t('Alterações não salvas') : notice || t('Projeto aberto'));
 
   return <main className="flex h-dvh flex-col">
-    <nav aria-label="Projeto do Code" className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b bg-background px-4 py-2 text-sm">
+    <nav aria-label={t('Projeto do Code')} className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b bg-background px-4 py-2 text-sm">
       <strong className="max-w-xs truncate">{remote ? `${remote.name} · ${titles[mode]}` : titles[mode]}</strong>
       {remote ? <span className="text-muted-foreground">
-        {remote.exportOnlyDraft ? "Salvamento no hub indisponível. Exporte o .sb3 para guardar suas alterações." :
-          !writable ? "Somente leitura" : revision === 0 ? "Primeiro salvamento pendente" : `Revisão ${revision}`}
+        {remote.exportOnlyDraft ? t('Salvamento no hub indisponível. Exporte o .sb3 para guardar suas alterações.') :
+          !writable ? t('Somente leitura') : revision === 0 ? t('Primeiro salvamento pendente') : t('Revisão {0}', revision)}
       </span> :
-      <label>Abrir .sb3 <input type="file" accept=".sb3" disabled={busy || (!ready && !error)} onChange={event => {
+      <label>{t('Abrir .sb3')} <input type="file" accept=".sb3" disabled={busy || (!ready && !error)} onChange={event => {
         const file = event.currentTarget.files?.[0];
         if (file) {
           if (dirty) setIncoming(file);
@@ -301,19 +302,19 @@ export function ProjectEditor({ mode, remote, scope, back = folder }: Props) {
         }
         event.currentTarget.value = "";
       }} /></label>}
-      {remote?.recovered && dirty && <span>Rascunho recuperado nesta aba.</span>}
+      {remote?.recovered && dirty && <span>{t('Rascunho recuperado nesta aba.')}</span>}
       {connection && <span className="text-xs text-muted-foreground" aria-live="polite">
-        {mode === "upload" ? connection : "Palco no aplicativo · sem controle USB"}
+        {mode === "upload" ? connection : t('Palco no aplicativo · sem controle USB')}
       </span>}
       <span role="status" className={error ? "text-destructive" : dirty ? "font-medium" : "text-muted-foreground"}>
-        {confirming && error ? "Alterações não salvas" : status}
+        {confirming && error ? t('Alterações não salvas') : status}
       </span>
       <div className="ml-auto flex flex-wrap items-center gap-3">
-        {writable && <Button disabled={disabled} onClick={() => run("save")}>Salvar projeto</Button>}
-        <Button variant="outline" disabled={disabled} onClick={() => run("export")}>Exportar .sb3</Button>
-        {!remote && <button disabled={disabled} onClick={() => run("draft", false, `${folder}/${other}`)}>Ir para {titles[other]}</button>}
-        {!remote && ready ? <button disabled={busy} onClick={() => run("draft", false, folder)}>Voltar à pasta</button>
-          : busy ? <button disabled>Voltar à pasta</button> : <Link className="underline" to={back}>Voltar à pasta</Link>}
+        {writable && <Button disabled={disabled} onClick={() => run("save")}>{t('Salvar projeto')}</Button>}
+        <Button variant="outline" disabled={disabled} onClick={() => run("export")}>{t('Exportar .sb3')}</Button>
+        {!remote && <button disabled={disabled} onClick={() => run("draft", false, `${folder}/${other}`)}>{t('Ir para')} {titles[other]}</button>}
+        {!remote && ready ? <button disabled={busy} onClick={() => run("draft", false, folder)}>{t('Voltar à pasta')}</button>
+          : busy ? <button disabled>{t('Voltar à pasta')}</button> : <Link className="underline" to={back}>{t('Voltar à pasta')}</Link>}
       </div>
     </nav>
     <div ref={node} style={{ position: "relative", flex: 1, minHeight: 0, overflow: "hidden", isolation: "isolate" }} />

@@ -15,6 +15,7 @@ import LuminosityModal from '../monitors/LuminosityModal';
 import HumidityModal from '../monitors/HumidityModal';
 import MLMonitorModal from '../monitors/MLMonitorModal';
 import { useSerial } from '@/_base/context/SerialContext';
+import { t } from '@/i18n';
 
 interface ToolsModalProps {
   isOpen: boolean;
@@ -72,10 +73,10 @@ export default function ToolsModal({ isOpen, onClose, onOpenSerial }: ToolsModal
                   <i className="bi bi-exclamation-triangle-fill fs-1"></i>
                 </div>
               </div>
-              <h4 className="fw-bold text-dark mb-3">Conexão Necessária</h4>
-              <p className="text-secondary px-4">Para utilizar as ferramentas de monitoramento, é necessário conectar a placa primeiro.</p>
+              <h4 className="fw-bold text-dark mb-3">{t('Conexão Necessária')}</h4>
+              <p className="text-secondary px-4">{t('Para utilizar as ferramentas de monitoramento, é necessário conectar a placa primeiro.')}</p>
               <button className="btn btn-primary rounded-pill px-5 fw-bold mt-3" onClick={() => setActiveTool('MENU')}>
-                Entendi
+                {t('Entendi')}
               </button>
             </div>
           </div>
@@ -104,13 +105,13 @@ export default function ToolsModal({ isOpen, onClose, onOpenSerial }: ToolsModal
               </div>
               <div className="d-flex flex-column">
                 <h2 className="m-0 fs-4 fw-bold text-dark leading-tight" style={{ color: '#1e293b' }}>
-                  Monitores
+                  {t('Monitores')}
                 </h2>
                 <p
                   className="m-0 text-[10px] font-bold text-primary uppercase tracking-widest mt-1 text-left"
                   style={{ fontSize: '0.65rem', letterSpacing: '0.1em' }}
                 >
-                  Ferramentas da Placa
+                  {t('Ferramentas da Placa')}
                 </p>
               </div>
             </div>
@@ -149,7 +150,7 @@ export default function ToolsModal({ isOpen, onClose, onOpenSerial }: ToolsModal
                   <div className="tool-card-banner">
                     <i className="bi bi-droplet-fill"></i>
                   </div>
-                  <div className="tool-card-content fw-normal">Umidade</div>
+                  <div className="tool-card-content fw-normal">{t('Umidade')}</div>
                 </div>
               </div>
 
@@ -159,7 +160,7 @@ export default function ToolsModal({ isOpen, onClose, onOpenSerial }: ToolsModal
                   <div className="tool-card-banner">
                     <i className="bi bi-brightness-high"></i>
                   </div>
-                  <div className="tool-card-content fw-normal">Luz</div>
+                  <div className="tool-card-content fw-normal">{t('Luz')}</div>
                 </div>
               </div>
 
@@ -169,7 +170,7 @@ export default function ToolsModal({ isOpen, onClose, onOpenSerial }: ToolsModal
                   <div className="tool-card-banner">
                     <i className="bi bi-eye-fill"></i>
                   </div>
-                  <div className="tool-card-content fw-normal">Câmera IA</div>
+                  <div className="tool-card-content fw-normal">{t('Câmera IA')}</div>
                 </div>
               </div>
             </div>

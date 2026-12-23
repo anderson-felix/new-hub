@@ -1,5 +1,6 @@
 import * as Blockly from 'blockly/core';
 import { MonitorData, ExtendedWorkspace } from '@/_base/domain/entities';
+import { tb } from '@/i18n/blocks';
 
 // Lista de blocos que podem ter monitores (Sincronizado com useBlocklyFlyout)
 const MONITORABLE_BLOCKS = [
@@ -69,7 +70,7 @@ export function setupContextMenu(options?: ContextMenuOptions): void {
           if (!scope.block) return '';
           const { monitorId } = getMonitorMeta(scope.block, options);
           const isVisible = options.monitorsRef.current?.some((m) => m.id === monitorId && m.visible);
-          return isVisible ? 'Esconder Monitor' : 'Mostrar Monitor';
+          return isVisible ? tb('Esconder Monitor') : tb('Mostrar Monitor');
         },
         preconditionFn: (scope: { block?: Blockly.BlockSvg }) => {
           return scope.block && MONITORABLE_BLOCKS.includes(scope.block.type) ? 'enabled' : 'hidden';
@@ -100,7 +101,7 @@ export function setupContextMenu(options?: ContextMenuOptions): void {
     // --- OPÇÃO DUPLICAR PILHA (SCRIPT INTEIRO) ---
     const duplicateStackId = 'duplicate_stack_option';
     const duplicateStackOption: Blockly.ContextMenuRegistry.RegistryItem = {
-      displayText: 'Duplicar',
+      displayText: tb('Duplicar'),
       preconditionFn: function (scope: { block?: Blockly.BlockSvg }) {
         const block = scope.block;
         if (!block) return 'hidden';
@@ -135,7 +136,7 @@ export function setupContextMenu(options?: ContextMenuOptions): void {
     const deleteOption = registry.getItem('blockDelete');
     if (deleteOption) {
       deleteOption.displayText = function () {
-        return Blockly.Msg['DELETE_BLOCK'] || 'Deletar bloco';
+        return Blockly.Msg['DELETE_BLOCK'] || tb('Deletar bloco');
       };
     }
   } catch (e) {
@@ -163,13 +164,13 @@ function getMonitorMeta(block: Blockly.Block, options: ContextMenuOptions) {
     monitorId = `var_${varId}`;
   } else {
     monitorId = isGlobalSensing ? block.type : `${block.type}_${spriteId}`;
-    if (block.type === 'sensing_answer') label = 'resposta';
-    else if (block.type === 'sensing_timer') label = 'cronômetro';
-    else if (block.type === 'sensing_mousex') label = 'x do mouse';
-    else if (block.type === 'sensing_mousey') label = 'y do mouse';
-    else if (block.type === 'posicao_x') label = 'posição x';
-    else if (block.type === 'posicao_y') label = 'posição y';
-    else if (block.type === 'direcao') label = 'direção';
+    if (block.type === 'sensing_answer') label = tb('resposta');
+    else if (block.type === 'sensing_timer') label = tb('cronômetro');
+    else if (block.type === 'sensing_mousex') label = tb('x do mouse');
+    else if (block.type === 'sensing_mousey') label = tb('y do mouse');
+    else if (block.type === 'posicao_x') label = tb('posição x');
+    else if (block.type === 'posicao_y') label = tb('posição y');
+    else if (block.type === 'direcao') label = tb('direção');
   }
 
   const finalLabel = isGlobalSensing || isGlobalVariable ? label : `${options.activeSpriteNameRef.current}: ${label}`;

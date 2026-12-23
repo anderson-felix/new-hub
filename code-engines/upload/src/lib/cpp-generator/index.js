@@ -17,6 +17,7 @@ import './variables';
 import './lists';
 import './artbot';
 import './ml-vision';
+import uiText from '../ui-text';
 
 const SETUP_OPCODE = 'uploadControl_setup_block';
 const LOOP_OPCODE = 'uploadControl_loop_block';
@@ -30,7 +31,7 @@ export const generateCppCode = function (vm) {
     const target = (vm && vm.editingTarget) ||
         (vm && vm.runtime && vm.runtime.getTargetForStage());
     if (!target || !target.blocks) {
-        throw new Error('Nenhum alvo com blocos disponível para gerar código.');
+        throw new Error(uiText('Nenhum alvo com blocos disponível para gerar código.'));
     }
 
     cppGenerator.init(target.blocks);

@@ -1,3 +1,4 @@
+import { tb } from '@/i18n/blocks';
 /**
  * BlockBuilder & CategoryBuilder - Utilitários para Definição Fluida do Toolbox.
  *
@@ -72,7 +73,7 @@ export function shadowNum(value: number): BlockBuilder {
 }
 
 export function shadowText(value: string): BlockBuilder {
-  return new BlockBuilder('text').asShadow().withField('TEXT', value);
+  return new BlockBuilder('text').asShadow().withField('TEXT', tb(value));
 }
 
 export function shadowBlock(type: string, fieldName: string, value: unknown): BlockBuilder {
@@ -99,7 +100,7 @@ export class CategoryBuilder {
   public iconScale: number = 70;
 
   constructor(name: string, color: string, custom: string | null = null) {
-    this.name = name;
+    this.name = tb(name);
     this.color = color;
     this.custom = custom;
   }
@@ -116,7 +117,7 @@ export class CategoryBuilder {
   addButton(text: string, callbackKey: string): CategoryBuilder {
     this.items.push({
       kind: 'button',
-      text: text,
+      text: tb(text),
       callbackKey: callbackKey,
     });
     return this;
@@ -125,7 +126,7 @@ export class CategoryBuilder {
   addLabel(text: string): CategoryBuilder {
     this.items.push({
       kind: 'label',
-      text: text,
+      text: tb(text),
     });
     return this;
   }

@@ -5,6 +5,7 @@
 import formatMessage from 'format-message';
 import {setBoardBusy} from '../board-busy';
 import rocketImage from './rocket.png';
+import uiText from '../ui-text';
 
 const STYLE_ID = 'picode-esp32-loader-style';
 const AUTO_CLOSE_MS = 2000;
@@ -453,11 +454,11 @@ export class Esp32PrepOverlay {
         } else if (phase === 'failure') {
             this._resultIcon.setAttribute('data-kind', 'failure');
             this._resultIcon.replaceChildren(makeSvg('#e74c3c', '<circle cx="12" cy="12" r="10" /><line x1="15" y1="9" x2="9" y2="15" /><line x1="9" y1="9" x2="15" y2="15" />'));
-            this._resultTitle.textContent = state.title || t('esp32.loader.failureTitle', 'Não foi possível preparar a placa', 'ESP32 loader failure title');
+            this._resultTitle.textContent = state.title || t('esp32.loader.failureTitle', uiText('Não foi possível preparar a placa'), 'ESP32 loader failure title');
             this._resultSubtitle.style.display = 'none';
             this._errorBox.textContent = state.errorMessage || '';
             this._errorBox.style.display = state.errorMessage ? 'block' : 'none';
-            this._closeBtn.textContent = t('esp32.loader.closeButton', 'Fechar', 'Close button on ESP32 loader failure');
+            this._closeBtn.textContent = t('esp32.loader.closeButton', uiText('Fechar'), 'Close button on ESP32 loader failure');
             this._closeBtn.style.display = 'inline-block';
         }
     }

@@ -1,3 +1,4 @@
+import uiText from './ui-text';
 /**
  * Checagem de sintaxe leve, sem depender de rede nem de um parser completo
  * (nada de compilador C++/Python de verdade rodando no navegador — isso
@@ -54,7 +55,7 @@ export const checkSyntax = function (code, language) {
                         problems.push({
                             line: lineNumber,
                             ch: 0,
-                            message: 'String não fechada nesta linha.'
+                            message: uiText('String não fechada nesta linha.')
                         });
                         inString = null;
                     }
@@ -108,7 +109,7 @@ export const checkSyntax = function (code, language) {
         problems.push({
             line: lines.length - 1,
             ch: 0,
-            message: 'Comentário de bloco "/*" não fechado com "*/".'
+            message: uiText('Comentário de bloco "/*" não fechado com "*/".')
         });
     }
 
@@ -116,7 +117,7 @@ export const checkSyntax = function (code, language) {
         problems.push({
             line: lines.length - 1,
             ch: 0,
-            message: `String de aspas triplas (${inString}) não fechada.`
+            message: uiText('String de aspas triplas ({0}) não fechada.', inString)
         });
     }
 
@@ -124,7 +125,7 @@ export const checkSyntax = function (code, language) {
         problems.push({
             line: open.line,
             ch: open.ch,
-            message: `"${open.char}" nunca foi fechado com "${PAIRS[open.char]}".`
+            message: uiText('"{0}" nunca foi fechado com "{1}".', open.char, PAIRS[open.char])
         });
     }
 

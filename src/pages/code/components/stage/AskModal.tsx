@@ -3,6 +3,7 @@
 import { useExecutionRunner } from '@/_base/context/ExecutionRunnerContext';
 import React, { useState, useEffect, useRef } from 'react';
 import { FaCheck } from 'react-icons/fa6';
+import { t } from '@/i18n';
 
 /**
  * AskModal - Modal de entrada de dados para o bloco 'pergunte [ ] e espere'.
@@ -87,7 +88,7 @@ export const AskModal = () => {
           type="text"
           value={answer}
           onChange={(e) => setAnswer(e.target.value)}
-          placeholder="Digite sua resposta..."
+          placeholder={t('Digite sua resposta...')}
           style={{
             flex: 1,
             padding: '12px 18px',

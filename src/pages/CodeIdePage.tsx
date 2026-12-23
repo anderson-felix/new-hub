@@ -19,6 +19,7 @@ import { BoardConnectionWarningModal } from './code/components/modals/BoardConne
 import { DeviceLostModal } from './code/components/modals/DeviceLostModal';
 import { RestoreConfirmModal } from './code/components/modals/RestoreConfirmModal';
 import { UploadTimeoutModal } from './code/components/modals/UploadTimeoutModal';
+import { t } from '@/i18n';
 
 interface CodeIdeProps {
   initialProject: ICodeProject;
@@ -141,7 +142,7 @@ function CodeIdeContent({ initialProject: project }: CodeIdeProps) {
                 transition: 'all 0.3s ease',
               }}
               onClick={() => setIsCodePanelOpen(true)}
-              title="Ver Código C++"
+              title={t('Ver Código C++')}
             >
               <i className="bi bi-code-slash" style={{ fontSize: '1.2rem' }}></i>
             </button>
@@ -199,7 +200,7 @@ function CodeIdeContent({ initialProject: project }: CodeIdeProps) {
                             className={`btn btn-link p-0 btn-stop d-flex align-items-center ${
                               runnerContext.isAnyCodeRunning ? 'active' : 'inactive'
                             }`}
-                            title="Parar"
+                            title={t('Parar')}
                             onClick={(e) => {
                               handleStop();
                               e.currentTarget.blur();
@@ -217,7 +218,7 @@ function CodeIdeContent({ initialProject: project }: CodeIdeProps) {
                         <button
                           id="btnMaximize"
                           className="btn btn-link p-0 d-flex align-items-center text-secondary"
-                          title={isStageFullScreen ? 'Sair da Tela Cheia' : 'Tela Cheia'}
+                          title={isStageFullScreen ? t('Sair da Tela Cheia') : t('Tela Cheia')}
                           style={{ transition: 'color 0.2s' }}
                           onClick={(e) => {
                             setIsStageFullScreen(!isStageFullScreen);
@@ -239,22 +240,22 @@ function CodeIdeContent({ initialProject: project }: CodeIdeProps) {
                             style={{ fontSize: '0.75rem', borderRadius: '20px', backgroundColor: '#fff' }}
                             onClick={() => {
                               if (!isSerialConnected) {
-                                alert('Conecte a placa primeiro clicando no ícone de USB na barra superior.');
+                                alert(t('Conecte a placa primeiro clicando no ícone de USB na barra superior.'));
                                 return;
                               }
                               setShowRestoreConfirmModal(true);
                             }}
                             title={
                               isSerialConnected
-                                ? 'Clique para restaurar novamente'
-                                : 'Clique para interagir (Restaurar Firmware)'
+                                ? t('Clique para restaurar novamente')
+                                : t('Clique para interagir (Restaurar Firmware)')
                             }
                           >
                             <i
                               className={`bi ${isSerialConnected ? 'bi-usb-plug-fill' : 'bi-usb-plug'} me-1`}
                               style={{ color: isSerialConnected ? '#22c55e' : 'inherit', fontSize: '1rem' }}
                             ></i>
-                            <span>Interagir Placa</span>
+                            <span>{t('Interagir Placa')}</span>
                           </button>
                         )}
                       </div>

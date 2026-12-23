@@ -9,6 +9,7 @@
 import { useFirmware } from '@/_base/context/FirmwareContext';
 import { useUI } from '@/_base/context/UIContext';
 import React from 'react';
+import { t } from '@/i18n';
 
 export function RestoreConfirmModal() {
   const { showRestoreConfirmModal, setShowRestoreConfirmModal } = useUI();
@@ -44,13 +45,13 @@ export function RestoreConfirmModal() {
             </div>
 
             <h3 className="fw-bold mb-3" style={{ color: '#131432' }}>
-              Restaurar Conexão?
+              {t('Restaurar Conexão?')}
             </h3>
 
             <p className="text-secondary mb-5 px-3">
-              Isso irá interromper qualquer código em execução e irá apagar o código salvo na placa para que ela possa interagir com o palco.
+              {t('Isso irá interromper qualquer código em execução e irá apagar o código salvo na placa para que ela possa interagir com o palco.')}
               <br />
-              <span className="fw-bold text-dark">Deseja continuar?</span>
+              <span className="fw-bold text-dark">{t('Deseja continuar?')}</span>
             </p>
 
             <div className="d-flex gap-3">
@@ -60,7 +61,7 @@ export function RestoreConfirmModal() {
                 style={{ border: '1px solid #e1e4e8' }}
                 onClick={() => setShowRestoreConfirmModal(false)}
               >
-                Manter como está
+                {t('Manter como está')}
               </button>
               <button
                 type="button"
@@ -68,7 +69,7 @@ export function RestoreConfirmModal() {
                 style={{ backgroundColor: '#131432', border: 'none' }}
                 onClick={handleConfirm}
               >
-                Restaurar Agora
+                {t('Restaurar Agora')}
               </button>
             </div>
           </div>

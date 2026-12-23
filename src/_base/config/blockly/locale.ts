@@ -8,8 +8,11 @@
  */
 
 import * as Blockly from 'blockly/core';
+import * as En from 'blockly/msg/en';
 import * as PtBr from 'blockly/msg/pt-br';
 import { FieldAngle } from '@blockly/field-angle';
+import { language, t } from '@/i18n';
+import { tb } from '@/i18n/blocks';
 
 let _initialized = false;
 
@@ -28,23 +31,23 @@ export function setupBlocklyLocale(): void {
         // Ignora erro se já estiver registrado
     }
 
-    // Configura o idioma do Blockly para Português do Brasil
+    // Configura o idioma do Blockly conforme o idioma da plataforma
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    Blockly.setLocale(PtBr as any);
+    Blockly.setLocale((language === 'en' ? En : PtBr) as any);
 
     // Sobrescreve mensagens para estilo Scratch/PictoBlox
-    Blockly.Msg['VARIABLES_SET'] = 'mude %1 para %2';
-    Blockly.Msg['MATH_CHANGE_TITLE'] = 'adicione %2 a %1';
-    Blockly.Msg['DELETE_BLOCK'] = 'Deletar bloco';
+    Blockly.Msg['VARIABLES_SET'] = tb('mude %1 para %2');
+    Blockly.Msg['MATH_CHANGE_TITLE'] = tb('adicione %2 a %1');
+    Blockly.Msg['DELETE_BLOCK'] = tb('Deletar bloco');
 
     // Tradução para o plugin de seletor de cores HSV (Sliders)
-    Blockly.Msg['COLOUR_HSV_HUE_LABEL'] = 'Cor';
-    Blockly.Msg['COLOUR_HSV_SATURATION_LABEL'] = 'Saturação';
-    Blockly.Msg['COLOUR_HSV_VALUE_LABEL'] = 'Brilho';
+    Blockly.Msg['COLOUR_HSV_HUE_LABEL'] = t('Cor');
+    Blockly.Msg['COLOUR_HSV_SATURATION_LABEL'] = t('Saturação');
+    Blockly.Msg['COLOUR_HSV_VALUE_LABEL'] = language === 'en' ? 'Brightness' : 'Brilho';
 
     // O plugin @blockly/field-colour-hsv-sliders usa textContent hardcoded.
     // Este MutationObserver traduz os labels quando o picker é aberto.
-    if (typeof window !== 'undefined') {
+    if (typeof window !== 'undefined' && language !== 'en') {
         const LABEL_MAP: Record<string, string> = {
             'Hue': 'Cor',
             'Saturation': 'Saturação',

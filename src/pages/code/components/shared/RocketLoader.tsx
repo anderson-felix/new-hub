@@ -13,6 +13,7 @@
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import Image from 'next/image';
+import { t } from '@/i18n';
 
 interface RocketLoaderProps {
     isVisible: boolean; // Controla se o overlay está visível
@@ -59,9 +60,9 @@ export default function RocketLoader({ isVisible, phase, errorMessage }: RocketL
     // --- Mapeamento de Textos por Fase ---
     const getLoadingText = () => {
         switch (phase) {
-            case 'ready': return 'Pronto para o lançamento...';
-            case 'compiling': return 'Compilando...';
-            case 'flying': return 'Carregando na placa...';
+            case 'ready': return t('Pronto para o lançamento...');
+            case 'compiling': return t('Compilando...');
+            case 'flying': return t('Carregando na placa...');
             default: return '';
         }
     };
@@ -301,8 +302,8 @@ export default function RocketLoader({ isVisible, phase, errorMessage }: RocketL
                                     <polyline points="20 6 9 17 4 12"></polyline>
                                 </svg>
                             </div>
-                            <h2 style={{ fontWeight: 700, marginBottom: '10px' }}>Upload Concluído!</h2>
-                            <p className="text-white-50">O código já está rodando na sua placa.</p>
+                            <h2 style={{ fontWeight: 700, marginBottom: '10px' }}>{t('Upload Concluído!')}</h2>
+                            <p className="text-white-50">{t('O código já está rodando na sua placa.')}</p>
                         </div>
                     )}
 
@@ -316,7 +317,7 @@ export default function RocketLoader({ isVisible, phase, errorMessage }: RocketL
                                     <line x1="9" y1="9" x2="15" y2="15"></line>
                                 </svg>
                             </div>
-                            <h2 style={{ fontWeight: 700, marginBottom: '15px' }}>Ocorreu uma Falha</h2>
+                            <h2 style={{ fontWeight: 700, marginBottom: '15px' }}>{t('Ocorreu uma Falha')}</h2>
 
                             <div style={{
                                 backgroundColor: 'rgba(0,0,0,0.5)',
@@ -328,12 +329,12 @@ export default function RocketLoader({ isVisible, phase, errorMessage }: RocketL
                                 maxWidth: '90vw',
                                 margin: '0 auto 20px auto'
                             }}>
-                                {errorMessage || 'Erro de conexão ou compilação inválida.'}
+                                {errorMessage || t('Erro de conexão ou compilação inválida.')}
                             </div>
 
                             <div className="d-flex align-items-center justify-content-center text-white-50" style={{ fontSize: '0.9rem' }}>
                                 <div className="spinner-border spinner-border-sm me-2" role="status" style={{ opacity: 0.6 }}></div>
-                                Fechando tela em {countdown}s...
+                                {t('Fechando tela em')} {countdown}s...
                             </div>
                         </div>
                     )}

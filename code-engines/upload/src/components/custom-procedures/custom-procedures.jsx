@@ -10,6 +10,7 @@ import textInputIcon from './icon--text-input.svg';
 import labelIcon from './icon--label.svg';
 
 import styles from './custom-procedures.css';
+import uiText from '../../lib/ui-text';
 
 const messages = defineMessages({
     myblockModalTitle: {
@@ -34,22 +35,22 @@ const CustomProcedures = props => (
             <div className={styles.optionsRow}>
                 <div className={styles.optionCard} role="button" tabIndex="0" onClick={props.onAddNumber}>
                     <img className={styles.optionIcon} src={numberInputIcon} draggable={false} />
-                    <div className={styles.optionTitle}>Adicionar entrada</div>
-                    <div className={styles.optionDescription}>número</div>
+                    <div className={styles.optionTitle}>{uiText('Adicionar entrada')}</div>
+                    <div className={styles.optionDescription}>{uiText('número')}</div>
                 </div>
                 <div className={styles.optionCard} role="button" tabIndex="0" onClick={props.onAddString}>
                     <img className={styles.optionIcon} src={textInputIcon} draggable={false} />
-                    <div className={styles.optionTitle}>Adicionar entrada</div>
-                    <div className={styles.optionDescription}>texto</div>
+                    <div className={styles.optionTitle}>{uiText('Adicionar entrada')}</div>
+                    <div className={styles.optionDescription}>{uiText('texto')}</div>
                 </div>
                 <div className={styles.optionCard} role="button" tabIndex="0" onClick={props.onAddBoolean}>
                     <img className={styles.optionIcon} src={booleanInputIcon} draggable={false} />
-                    <div className={styles.optionTitle}>Adicionar entrada</div>
-                    <div className={styles.optionDescription}>booleana</div>
+                    <div className={styles.optionTitle}>{uiText('Adicionar entrada')}</div>
+                    <div className={styles.optionDescription}>{uiText('booleana')}</div>
                 </div>
                 <div className={styles.optionCard} role="button" tabIndex="0" onClick={props.onAddLabel}>
                     <img className={styles.optionIcon} src={labelIcon} draggable={false} />
-                    <div className={styles.optionTitle}>Adicionar rótulo</div>
+                    <div className={styles.optionTitle}>{uiText('Adicionar rótulo')}</div>
                     <div className={styles.optionDescription}>&nbsp;</div>
                 </div>
             </div>

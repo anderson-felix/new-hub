@@ -12,6 +12,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import * as Blockly from 'blockly/core';
 import { useProject } from '@/_base/context/ProjectContext';
+import { t } from '@/i18n';
 
 interface VariableModalProps {
   isOpen: boolean;
@@ -43,7 +44,7 @@ export default function VariableModal({ isOpen, onClose, workspace, isUploadMode
   const handleConfirm = () => {
     const varName = name.trim();
     if (!varName) {
-      alert('Por favor, digite um nome para a variável.');
+      alert(t('Por favor, digite um nome para a variável.'));
       return;
     }
     if (!workspace) return;
@@ -56,7 +57,7 @@ export default function VariableModal({ isOpen, onClose, workspace, isUploadMode
 
     if (exists) {
       alert(
-        `Já existe uma variável com o nome "${varName}" (como ${exists.scope === 'global' ? 'global' : 'local deste ator'}). Escolha um nome diferente.`,
+        t('Já existe uma variável com o nome "{0}" (como {1}). Escolha um nome diferente.', varName, exists.scope === 'global' ? 'global' : t('local deste ator')),
       );
       return;
     }
@@ -112,7 +113,7 @@ export default function VariableModal({ isOpen, onClose, workspace, isUploadMode
           >
             <h4 className="modal-title fw-bold" style={{ textShadow: '2px 2px 0px rgba(0,0,0,0.1)' }}>
               <i className="bi bi-box-seam me-2"></i>
-              Nova Variável
+              {t('Nova Variável')}
             </h4>
             <button type="button" className="btn-close btn-close-white" onClick={onClose} style={{ opacity: 1 }}></button>
           </div>
@@ -120,14 +121,14 @@ export default function VariableModal({ isOpen, onClose, workspace, isUploadMode
           <div className="modal-body p-4 bg-light">
             <div className="mb-4">
               <label className="form-label fw-bold text-secondary text-uppercase" style={{ fontSize: '0.9rem', letterSpacing: '1px' }}>
-                Nome da Variável:
+                {t('Nome da Variável:')}
               </label>
               <input
                 ref={inputRef}
                 type="text"
                 className="form-control form-control-lg border-2 shadow-sm"
                 style={{ borderRadius: '15px', color: '#333', fontWeight: 'bold' }}
-                placeholder="Minha Variável..."
+                placeholder={t('Minha Variável...')}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleConfirm()}
@@ -136,7 +137,7 @@ export default function VariableModal({ isOpen, onClose, workspace, isUploadMode
 
             <div className="mb-4">
               <label className="form-label fw-bold text-secondary text-uppercase" style={{ fontSize: '0.9rem', letterSpacing: '1px' }}>
-                Quem é ela?
+                {t('Quem é ela?')}
               </label>
               <div className="d-flex gap-2">
                 <button
@@ -151,7 +152,7 @@ export default function VariableModal({ isOpen, onClose, workspace, isUploadMode
                   onClick={() => setType('Number')}
                 >
                   <i className="bi bi-123 fs-4 d-block mb-1"></i>
-                  Número
+                  {t('Número')}
                 </button>
                 <button
                   type="button"
@@ -165,7 +166,7 @@ export default function VariableModal({ isOpen, onClose, workspace, isUploadMode
                   onClick={() => setType('String')}
                 >
                   <i className="bi bi-fonts fs-4 d-block mb-1"></i>
-                  Texto
+                  {t('Texto')}
                 </button>
               </div>
             </div>
@@ -174,7 +175,7 @@ export default function VariableModal({ isOpen, onClose, workspace, isUploadMode
             {!isUploadMode && (
               <div className="mb-2">
                 <label className="form-label fw-bold text-secondary text-uppercase" style={{ fontSize: '0.9rem', letterSpacing: '1px' }}>
-                  Para quem?
+                  {t('Para quem?')}
                 </label>
                 <div className="d-flex gap-2">
                   <button
@@ -190,7 +191,7 @@ export default function VariableModal({ isOpen, onClose, workspace, isUploadMode
                     onClick={() => setScope('global')}
                   >
                     <i className="bi bi-globe2 me-2"></i>
-                    Para todos os atores
+                    {t('Para todos os atores')}
                   </button>
                   <button
                     type="button"
@@ -205,7 +206,7 @@ export default function VariableModal({ isOpen, onClose, workspace, isUploadMode
                     onClick={() => setScope('local')}
                   >
                     <i className="bi bi-person me-2"></i>
-                    Apenas para este ator
+                    {t('Apenas para este ator')}
                   </button>
                 </div>
               </div>
@@ -216,7 +217,7 @@ export default function VariableModal({ isOpen, onClose, workspace, isUploadMode
             style={{ borderBottomLeftRadius: '25px', borderBottomRightRadius: '25px' }}
           >
             <button type="button" className="btn btn-secondary px-4 fw-bold" onClick={onClose} style={{ borderRadius: '25px', minWidth: '120px' }}>
-              Cancelar
+              {t('Cancelar')}
             </button>
             <button
               type="button"
@@ -225,7 +226,7 @@ export default function VariableModal({ isOpen, onClose, workspace, isUploadMode
               style={{ borderRadius: '25px', minWidth: '150px', backgroundColor: '#FF8C1A', borderColor: '#FF8C1A' }}
             >
               <i className="bi bi-check-lg me-2"></i>
-              CRIAR
+              {t('CRIAR')}
             </button>
           </div>
         </div>

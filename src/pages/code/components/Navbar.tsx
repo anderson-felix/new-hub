@@ -19,6 +19,7 @@ import { IProjectContextUI, SerializationService } from '@/_base/services/code';
 import { useCustomRouter, useCustomToast } from '@/_base/hooks';
 import { FiLogOut } from 'react-icons/fi';
 import { ICodeProject } from '@/_base/interfaces/codeProject/IProject';
+import { t } from '@/i18n';
 
 interface IProps {
   project: ICodeProject | null;
@@ -136,12 +137,12 @@ export default function CodeNavbar({ project }: IProps) {
       const workspace = runnerContext.blocklyWorkspaceRef?.current?.getWorkspace?.();
       const saved = await SerializationService.saveProject(contextAdapter, project, 'meu_projeto.json', workspace || undefined);
       if (!saved) return;
-      toast({ title: 'Projeto salvo com sucesso!', status: 'success' });
+      toast({ title: t('Projeto salvo com sucesso!'), status: 'success' });
     } catch (err) {
       console.error('[Navbar] Erro ao salvar:', err);
       toast({
-        title: 'Erro ao salvar projeto',
-        description: 'Não foi possível salvar os dados no servidor.',
+        title: t('Erro ao salvar projeto'),
+        description: t('Não foi possível salvar os dados no servidor.'),
         status: 'error',
       });
     } finally {
@@ -162,7 +163,7 @@ export default function CodeNavbar({ project }: IProps) {
    */
   const handleUpload = async () => {
     if (!isUploadMode) {
-      alert('Vá para o modo Upload.');
+      alert(t('Vá para o modo Upload.'));
       return;
     }
 
@@ -179,8 +180,8 @@ export default function CodeNavbar({ project }: IProps) {
       } catch (err) {
         console.error('[Navbar] Erro ao conectar em React Native:', err);
         toast({
-          title: 'Erro ao conectar',
-          description: 'Não foi possível conectar à porta serial. Verifique se o dispositivo está conectado.',
+          title: t('Erro ao conectar'),
+          description: t('Não foi possível conectar à porta serial. Verifique se o dispositivo está conectado.'),
           status: 'error',
         });
       }
@@ -190,8 +191,8 @@ export default function CodeNavbar({ project }: IProps) {
       } catch (err) {
         console.error('[Navbar] Erro ao conectar:', err);
         toast({
-          title: 'Erro ao conectar',
-          description: 'Não foi possível selecionar a porta serial.',
+          title: t('Erro ao conectar'),
+          description: t('Não foi possível selecionar a porta serial.'),
           status: 'error',
         });
       }
@@ -230,7 +231,7 @@ export default function CodeNavbar({ project }: IProps) {
               className="btn btn-sm d-flex align-items-center gap-2"
               onClick={isSerialConnected ? disconnectSerial : handleConnectClick}
               disabled={false}
-              title={isSerialConnected ? 'Clique para desconectar' : isReactNative ? 'Conectar via React Native' : 'Clique para conectar'}
+              title={isSerialConnected ? t('Clique para desconectar') : isReactNative ? t('Conectar via React Native') : t('Clique para conectar')}
               style={{
                 backgroundColor: isActive ? '#22c55e' : '#f1f5f9',
                 color: isActive ? '#fff' : '#64748b',
@@ -242,7 +243,7 @@ export default function CodeNavbar({ project }: IProps) {
               }}
             >
               <i className={`bi ${isActive ? 'bi-usb-plug-fill' : 'bi-usb-plug'}`} style={{ fontSize: '14px' }}></i>
-              {isSerialConnected || isUploading || isUploadingLocal || isBusy ? 'Conectado' : 'Conectar'}
+              {isSerialConnected || isUploading || isUploadingLocal || isBusy ? t('Conectado') : t('Conectar')}
             </button>
 
             {/* Botão Salvar */}
@@ -264,11 +265,11 @@ export default function CodeNavbar({ project }: IProps) {
               {isSaving ? (
                 <>
                   <span className="spinner-border spinner-border-sm me-1"></span>
-                  Salvando...
+                  {t('Salvando...')}
                 </>
               ) : (
                 <>
-                  <i className="bi bi-save me-1" style={{ fontSize: '14px' }}></i> Salvar
+                  <i className="bi bi-save me-1" style={{ fontSize: '14px' }}></i> {t('Salvar')}
                 </>
               )}
             </button>
@@ -302,7 +303,7 @@ export default function CodeNavbar({ project }: IProps) {
                 whiteSpace: 'nowrap',
               }}
             >
-              {project ? project.name : 'Carregando...'}
+              {project ? project.name : t('Carregando...')}
             </div>
           </div>
 
@@ -313,7 +314,7 @@ export default function CodeNavbar({ project }: IProps) {
               <button
                 className="btn btn-sm d-flex align-items-center gap-2"
                 onClick={() => setShowTools(true)}
-                title="Ferramentas e Monitores"
+                title={t('Ferramentas e Monitores')}
                 style={{
                   backgroundColor: '#f1f5f9',
                   color: '#64748b',
@@ -323,7 +324,7 @@ export default function CodeNavbar({ project }: IProps) {
                   fontWeight: 500,
                 }}
               >
-                <i className="bi bi-speedometer2" style={{ fontSize: '14px' }}></i> Monitores
+                <i className="bi bi-speedometer2" style={{ fontSize: '14px' }}></i> {t('Monitores')}
               </button>
             )}
 
@@ -336,7 +337,7 @@ export default function CodeNavbar({ project }: IProps) {
                   handleUpload().finally(() => setIsUploadingLocal(false));
                 }}
                 disabled={isUploadingLocal || isUploading || !isSerialConnected}
-                title={!isSerialConnected ? 'Conecte a placa primeiro' : ''}
+                title={!isSerialConnected ? t('Conecte a placa primeiro') : ''}
                 style={{
                   backgroundColor: !isSerialConnected ? '#94a3b8' : '#0047b3',
                   color: '#fff',
@@ -348,11 +349,11 @@ export default function CodeNavbar({ project }: IProps) {
               >
                 {isUploadingLocal ? (
                   <span>
-                    <span className="spinner-border spinner-border-sm me-2"></span>Enviando...
+                    <span className="spinner-border spinner-border-sm me-2"></span>{t('Enviando...')}
                   </span>
                 ) : (
                   <span>
-                    <i className="bi bi-lightning-fill me-1" style={{ fontSize: '14px' }}></i> Carregar
+                    <i className="bi bi-lightning-fill me-1" style={{ fontSize: '14px' }}></i> {t('Carregar')}
                   </span>
                 )}
               </button>
@@ -380,7 +381,7 @@ export default function CodeNavbar({ project }: IProps) {
                   padding: '4px 12px',
                 }}
               >
-                <i className="bi bi-play-circle-fill" style={{ fontSize: '14px' }}></i> Palco
+                <i className="bi bi-play-circle-fill" style={{ fontSize: '14px' }}></i> {t('Palco')}
               </button>
               <button
                 className="btn btn-sm px-3 fw-semibold d-flex align-items-center gap-2"
@@ -415,7 +416,7 @@ export default function CodeNavbar({ project }: IProps) {
               onClick={() => {
                 router.back();
               }}
-              title="Sair do editor"
+              title={t('Sair do editor')}
             >
               <FiLogOut style={{ fontSize: '18px', color: '#D92D20' }} />
             </button>

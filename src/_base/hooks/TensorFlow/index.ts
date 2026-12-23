@@ -1,5 +1,6 @@
 import { getModel } from '@/_base/lib/ml';
 import { useState, useEffect } from 'react';
+import { t } from '@/i18n';
 
 export function useTensorFlow() {
   const [isLoaded, setIsLoaded] = useState(false);
@@ -15,7 +16,7 @@ export function useTensorFlow() {
       .catch((err) => {
         // eslint-disable-next-line no-console
         console.error('Erro ao carregar TensorFlow/MobileNet:', err);
-        if (mounted) setError('Falha ao carregar a inteligência artificial.');
+        if (mounted) setError(t('Falha ao carregar a inteligência artificial.'));
       });
 
     return () => {

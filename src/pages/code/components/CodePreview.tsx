@@ -7,6 +7,7 @@
 
 import { useUI } from '@/_base/context/UIContext';
 import React from 'react';
+import { t } from '@/i18n';
 
 interface CodePreviewProps {
   onToggle?: () => void; // Função para alternar visibilidade do painel
@@ -55,7 +56,7 @@ export default function CodePreview({ onToggle, isOpen = true, isUploadMode = tr
             ●
           </span>
           <h6 className="m-0 fw-semibold" style={{ color: '#1e293b', fontSize: '0.95rem' }}>
-            Código
+            {t('Código')}
           </h6>
         </div>
 
@@ -75,7 +76,7 @@ export default function CodePreview({ onToggle, isOpen = true, isUploadMode = tr
             }}
           >
             <i className={`bi ${copied ? 'bi-check-lg' : 'bi-clipboard'} me-1`}></i>
-            {copied ? 'Copiado!' : 'Copiar'}
+            {copied ? t('Copiado!') : t('Copiar')}
           </button>
           {onToggle && (
             <button
@@ -130,7 +131,7 @@ export default function CodePreview({ onToggle, isOpen = true, isUploadMode = tr
             })}
           </code>
         ) : (
-          <span style={{ color: '#64748b' }}>{`// Nenhum bloco conectado...`}</span>
+          <span style={{ color: '#64748b' }}>{t('// Nenhum bloco conectado...')}</span>
         )}
       </div>
     </div>

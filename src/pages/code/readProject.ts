@@ -2,6 +2,7 @@ import { isAxiosError } from "axios";
 import type { ICodeProject } from "@/_base/interfaces/codeProject/IProject";
 import { getCodeProject } from "@/_base/services/codeProject";
 import { storageUrl, transferOptions } from "./projectFile";
+import { t } from '@/i18n';
 
 export type EngineMode = "upload" | "palco";
 export type LoadedProject =
@@ -17,7 +18,7 @@ function resolveSource(metadata: unknown, ownsFolder: boolean) {
   const origin = "engineMode" in metadata ? metadata.engineMode : undefined;
   const mode = origin === "code" ? "upload" : origin;
   if (mode !== "upload" && mode !== "palco") {
-    throw new Error("O projeto não informa um modo de origem reconhecido.");
+    throw new Error(t('O projeto não informa um modo de origem reconhecido.'));
   }
   const link = "sb3Url" in metadata ? metadata.sb3Url : undefined;
   const revision = "sb3Revision" in metadata ? metadata.sb3Revision : undefined;
@@ -27,7 +28,7 @@ function resolveSource(metadata: unknown, ownsFolder: boolean) {
     // Older servers have no write capability flag. Only their folder owner
     // can open this empty template, without granting any upload permission.
     const legacyOwner = !("sb3CanWrite" in metadata) && ownsFolder;
-    if (writableRevision !== 0 && !legacyOwner) throw new Error("O proprietário ainda não salvou este projeto.");
+    if (writableRevision !== 0 && !legacyOwner) throw new Error(t('O proprietário ainda não salvou este projeto.'));
     const exportOnlyDraft = legacyOwner || ("sb3StorageAvailable" in metadata && metadata.sb3StorageAvailable === false);
     return {
       mode, url: new URL(`/code-engines/${mode}/exemplo.sb3`, window.location.origin),
@@ -35,16 +36,16 @@ function resolveSource(metadata: unknown, ownsFolder: boolean) {
     } as const;
   }
   if (typeof link !== "string" || !link.trim()) {
-    throw new Error("A API não forneceu um link de leitura para o .sb3 deste projeto.");
+    throw new Error(t('A API não forneceu um link de leitura para o .sb3 deste projeto.'));
   }
   return { mode, url: storageUrl(link), writableRevision } as const;
 }
 
 function readFailure(status?: number) {
-  if (status === 401) return new Error("Sessão expirada. Entre novamente no hub.");
-  if (status === 403) return new Error("Você não tem permissão para abrir este projeto.");
-  if (status === 404) return new Error("Projeto não encontrado.");
-  return new Error("Não foi possível consultar o projeto.");
+  if (status === 401) return new Error(t('Sessão expirada. Entre novamente no hub.'));
+  if (status === 403) return new Error(t('Você não tem permissão para abrir este projeto.'));
+  if (status === 404) return new Error(t('Projeto não encontrado.'));
+  return new Error(t('Não foi possível consultar o projeto.'));
 }
 
 export async function readProject(folderId: string, projectId: string, signal: AbortSignal, userId?: string): Promise<LoadedProject> {
@@ -52,12 +53,12 @@ export async function readProject(folderId: string, projectId: string, signal: A
     throw readFailure(isAxiosError(error) ? error.response?.status : undefined);
   });
   if (project?.id !== projectId || (folderId !== "shared" && project.folder_id !== folderId)) {
-    throw new Error("O projeto retornado não corresponde à pasta ou ao ID solicitado.");
+    throw new Error(t('O projeto retornado não corresponde à pasta ou ao ID solicitado.'));
   }
   const source = resolveSource(project.metadata, !!userId && project.folder?.hub_user_id === userId);
   if (!source) {
     if (!project.source_code && !project.metadata?.settings) {
-      throw new Error("O projeto não contém dados de edição reconhecidos.");
+      throw new Error(t('O projeto não contém dados de edição reconhecidos.'));
     }
     return { kind: "legacy", project };
   }
@@ -65,15 +66,15 @@ export async function readProject(folderId: string, projectId: string, signal: A
   // The hub's authenticated Axios client must never forward its bearer to object storage.
   const response = await fetch(source.url, {
     signal, ...transferOptions,
-  }).catch(() => { throw new Error("Falha ao baixar o arquivo .sb3."); });
+  }).catch(() => { throw new Error(t('Falha ao baixar o arquivo .sb3.')); });
   if (response.status === 403 || response.status === 401) {
-    throw new Error("Acesso ao arquivo recusado. Tente novamente para obter um novo link.");
+    throw new Error(t('Acesso ao arquivo recusado. Tente novamente para obter um novo link.'));
   }
-  if (response.status === 404) throw new Error("O arquivo .sb3 vinculado ao projeto não foi encontrado.");
-  if (!response.ok) throw new Error("Falha ao baixar o arquivo .sb3.");
+  if (response.status === 404) throw new Error(t('O arquivo .sb3 vinculado ao projeto não foi encontrado.'));
+  if (!response.ok) throw new Error(t('Falha ao baixar o arquivo .sb3.'));
   const bytes = await response.arrayBuffer();
   if (bytes.byteLength < 4 || new DataView(bytes).getUint32(0) !== 0x504b0304) {
-    throw new Error("O arquivo recebido não é um projeto .sb3 válido.");
+    throw new Error(t('O arquivo recebido não é um projeto .sb3 válido.'));
   }
   return { kind: "sb3", mode: source.mode, id: project.id, name: project.name, bytes,
     writableRevision: source.writableRevision, exportOnlyDraft: "exportOnlyDraft" in source && source.exportOnlyDraft };

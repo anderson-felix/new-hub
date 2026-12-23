@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import * as tf from "@tensorflow/tfjs";
+import { t } from '@/i18n';
 
 export interface VisionLabSample {
   id: string;
@@ -115,7 +116,7 @@ export const useVisionLabStore = create<AppState>((set, get) => ({
         ...state.classes,
         {
           id: state.nextClassId,
-          name: `Classe ${state.nextClassId + 1}`,
+          name: t('Classe {0}', state.nextClassId + 1),
           samples: [],
         },
       ],

@@ -1,4 +1,5 @@
 import { compileCode } from './compile';
+import { t } from '@/i18n';
 
 /**
  * Interface com o serviço de compilação externo.
@@ -22,9 +23,9 @@ export const CompilerService = {
 
       if (!response.success) {
         if (response.status === 500) {
-          throw new Error('Erro no Servidor de Compilação, tente novamente mais tarde.');
+          throw new Error(t('Erro no Servidor de Compilação, tente novamente mais tarde.'));
         }
-        throw new Error(`Erro HTTP: ${response.status}`);
+        throw new Error(t('Erro HTTP: {0}', response.status));
       }
 
       const res = response.data;
@@ -40,7 +41,7 @@ export const CompilerService = {
 
       if (!isSuccess) {
         // Formato legado: COMPILATION_ERROR|LOGS
-        throw new Error('COMPILATION_ERROR|' + (res.logs || 'Erro desconhecido na compilação.'));
+        throw new Error('COMPILATION_ERROR|' + (res.logs || t('Erro desconhecido na compilação.')));
       }
 
       return {
@@ -53,12 +54,12 @@ export const CompilerService = {
 
       // Se for erro de timeout do fetch
       if (error instanceof Error && error.name === 'AbortError') {
-        throw new Error('Servidor Offline ou Erro de Conexão');
+        throw new Error(t('Servidor Offline ou Erro de Conexão'));
       }
 
       // Se for erro de conexão (API desligada/offline)
       if (error instanceof TypeError && error.message.includes('fetch')) {
-        throw new Error('Servidor Offline ou Erro de Conexão');
+        throw new Error(t('Servidor Offline ou Erro de Conexão'));
       }
 
       throw error;

@@ -1,3 +1,4 @@
+import uiText from '../ui-text';
 /**
  * Cliente do endpoint de compilação C++ pro ESP32 (`/compileEsp32`, core
  * esp32:esp32 no arduino-cli). Diferente do AVR (compiler-service.js, .hex
@@ -52,23 +53,23 @@ export const compileEsp32 = async function (code, libraryFiles) {
             signal: controller.signal
         });
     } catch (error) {
-        throw new Error('Servidor Offline ou Erro de Conexão');
+        throw new Error(uiText('Servidor Offline ou Erro de Conexão'));
     } finally {
         clearTimeout(timeoutId);
     }
 
     if (!response.ok) {
         if (response.status === 500) {
-            throw new Error('Erro no Servidor de Compilação, tente novamente mais tarde.');
+            throw new Error(uiText('Erro no Servidor de Compilação, tente novamente mais tarde.'));
         }
-        throw new Error(`Erro HTTP: ${response.status}`);
+        throw new Error(uiText('Erro HTTP: {0}', response.status));
     }
 
     const data = await response.json();
     if (data.error) throw new Error(data.error);
 
     if (!data.success) {
-        const error = new Error(`COMPILATION_ERROR|${data.logs || 'Erro desconhecido na compilação.'}`);
+        const error = new Error(`COMPILATION_ERROR|${data.logs || uiText('Erro desconhecido na compilação.')}`);
         // Mesmo padrão do compiler-service.js: log bruto anexado ao objeto,
         // pra upload-esp32-sketch.js poder extrair a linha do erro sem
         // reparsear a mensagem.

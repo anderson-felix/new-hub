@@ -7,6 +7,7 @@
  */
 import React, { useState, useEffect, useCallback } from 'react';
 import { MousePointer2, Pencil, Eraser, PaintBucket, Square, Circle, Minus, Type } from 'lucide-react';
+import { t } from '@/i18n';
 
 interface ToolbarProps {
     activeToolId: string;
@@ -14,14 +15,14 @@ interface ToolbarProps {
 }
 
 const toolsList = [
-    { id: 'select', icon: MousePointer2, label: 'Selecionar' },
-    { id: 'pencil', icon: Pencil, label: 'Lápis' },
-    { id: 'eraser', icon: Eraser, label: 'Borracha' },
-    { id: 'bucket', icon: PaintBucket, label: 'Preencher' },
-    { id: 'rect', icon: Square, label: 'Retângulo' },
-    { id: 'circle', icon: Circle, label: 'Círculo' },
-    { id: 'line', icon: Minus, label: 'Linha' },
-    { id: 'text', icon: Type, label: 'Texto' },
+    { id: 'select', icon: MousePointer2, label: t('Selecionar') },
+    { id: 'pencil', icon: Pencil, label: t('Lápis') },
+    { id: 'eraser', icon: Eraser, label: t('Borracha') },
+    { id: 'bucket', icon: PaintBucket, label: t('Preencher') },
+    { id: 'rect', icon: Square, label: t('Retângulo') },
+    { id: 'circle', icon: Circle, label: t('Círculo') },
+    { id: 'line', icon: Minus, label: t('Linha') },
+    { id: 'text', icon: Type, label: t('Texto') },
 ];
 
 /* ── Hook responsivo: retorna tamanhos baseados na largura da tela ── */

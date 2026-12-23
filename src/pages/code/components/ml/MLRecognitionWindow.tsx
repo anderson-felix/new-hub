@@ -15,6 +15,7 @@ import * as mobilenet from '@tensorflow-models/mobilenet';
 import { useProject } from '@/_base/context/ProjectContext';
 import { useUI } from '@/_base/context/UIContext';
 import { ITMModel, IMLPrediction } from '@/_base/domain/entities';
+import { t as tr } from '@/i18n';
 
 type InputTab = 'webcam' | 'arquivo';
 
@@ -213,8 +214,8 @@ export const MLRecognitionWindow: React.FC<MLRecognitionWindowProps> = React.mem
         fetch(activeModel.modelBinUrl),
       ]);
 
-      if (!modelResponse.ok) throw new Error(`Falha ao baixar model.json (${modelResponse.status})`);
-      if (!binResponse.ok) throw new Error(`Falha ao baixar weights.bin (${binResponse.status})`);
+      if (!modelResponse.ok) throw new Error(tr('Falha ao baixar model.json ({0})', modelResponse.status));
+      if (!binResponse.ok) throw new Error(tr('Falha ao baixar weights.bin ({0})', binResponse.status));
 
       const modelJson = await modelResponse.json();
       const weightData = await binResponse.arrayBuffer();
@@ -230,7 +231,7 @@ export const MLRecognitionWindow: React.FC<MLRecognitionWindowProps> = React.mem
       setModelLoading(false);
       return true;
     } catch (err) {
-      setCameraError(err instanceof Error ? err.message : 'Erro ao carregar modelo');
+      setCameraError(err instanceof Error ? err.message : tr('Erro ao carregar modelo'));
       setModelLoading(false);
       return false;
     }
@@ -252,7 +253,7 @@ export const MLRecognitionWindow: React.FC<MLRecognitionWindowProps> = React.mem
         const preds = (customModel as tf.LayersModel).predict(activation) as tf.Tensor;
         const data = preds.dataSync() as Float32Array;
         formattedData = Array.from(data).map((val: number, i: number) => ({
-          label: activeModel?.labels?.[i] || `Classe ${i}`,
+          label: activeModel?.labels?.[i] || tr('Classe {0}', i),
           value: Math.round(val * 100),
         }));
       });
@@ -291,7 +292,7 @@ export const MLRecognitionWindow: React.FC<MLRecognitionWindowProps> = React.mem
           loop();
         }
       } catch (err) {
-        setCameraError(err instanceof Error ? err.message : 'Erro ao acessar câmera');
+        setCameraError(err instanceof Error ? err.message : tr('Erro ao acessar câmera'));
       }
     };
 
@@ -358,7 +359,7 @@ export const MLRecognitionWindow: React.FC<MLRecognitionWindowProps> = React.mem
     try {
       runInference(fileImgRef.current);
     } catch (err) {
-      setCameraError(err instanceof Error ? err.message : 'Erro na inferência');
+      setCameraError(err instanceof Error ? err.message : tr('Erro na inferência'));
     }
   };
 
@@ -400,7 +401,7 @@ export const MLRecognitionWindow: React.FC<MLRecognitionWindowProps> = React.mem
             ●
           </span>
           <h6 className="m-0 fw-semibold whitespace-nowrap text-truncate" style={{ color: '#1e293b', fontSize: '0.85rem' }}>
-            Câmera IA
+            {tr('Câmera IA')}
           </h6>
         </div>
 
@@ -426,7 +427,7 @@ export const MLRecognitionWindow: React.FC<MLRecognitionWindowProps> = React.mem
                   fontWeight: 'normal',
                 }}
               >
-                {tab === 'webcam' ? 'Webcam' : 'Arquivo'}
+                {tab === 'webcam' ? 'Webcam' : tr('Arquivo')}
               </button>
             ))}
           </div>
@@ -448,7 +449,7 @@ export const MLRecognitionWindow: React.FC<MLRecognitionWindowProps> = React.mem
               padding: 0,
               transition: 'all 0.2s ease',
             }}
-            title={collapsed ? 'Expandir' : 'Minimizar'}
+            title={collapsed ? tr('Expandir') : tr('Minimizar')}
           >
             <i className={`bi ${collapsed ? 'bi-fullscreen' : 'bi-dash-lg'}`} style={{ fontSize: '0.75rem' }} />
           </button>
@@ -469,7 +470,7 @@ export const MLRecognitionWindow: React.FC<MLRecognitionWindowProps> = React.mem
               padding: 0,
               transition: 'all 0.2s ease',
             }}
-            title="Fechar Vídeo"
+            title={tr('Fechar Vídeo')}
           >
             <i className="bi bi-x-lg" style={{ fontSize: '0.75rem' }} />
           </button>
@@ -491,7 +492,7 @@ export const MLRecognitionWindow: React.FC<MLRecognitionWindowProps> = React.mem
                 <video ref={videoRef} autoPlay playsInline muted className="w-full h-full object-cover scale-x-[-1]" />
                 {!cameraReady && (
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-gray-400 text-[10px] font-black uppercase animate-pulse">
-                    <i className="bi bi-camera-video mr-2 text-2xl" /> Ligando...
+                    <i className="bi bi-camera-video mr-2 text-2xl" /> {tr('Ligando...')}
                   </div>
                 )}
               </>
@@ -501,14 +502,14 @@ export const MLRecognitionWindow: React.FC<MLRecognitionWindowProps> = React.mem
                 <img
                   ref={fileImgRef}
                   src={uploadedImageUrl}
-                  alt="Imagem para análise"
+                  alt={tr('Imagem para análise')}
                   onLoad={handleFileImageLoad}
                   className="w-full h-full object-contain"
                   crossOrigin="anonymous"
                 />
                 {!fileImageReady && (
                   <div className="absolute inset-0 flex items-center justify-center text-gray-400 text-[10px] font-black uppercase animate-pulse">
-                    Carregando...
+                    {tr('Carregando...')}
                   </div>
                 )}
               </>
@@ -520,7 +521,7 @@ export const MLRecognitionWindow: React.FC<MLRecognitionWindowProps> = React.mem
                 className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-gray-500 hover:text-gray-300 transition-colors cursor-pointer bg-transparent border-none w-full"
               >
                 <i className="bi bi-cloud-upload text-4xl" />
-                <span className="text-[10px] font-black uppercase tracking-widest">Escolher Imagem</span>
+                <span className="text-[10px] font-black uppercase tracking-widest">{tr('Escolher Imagem')}</span>
                 <span className="text-[9px] text-gray-600 normal-case font-medium">PNG, JPG, WEBP</span>
               </button>
             )}
@@ -541,7 +542,7 @@ export const MLRecognitionWindow: React.FC<MLRecognitionWindowProps> = React.mem
               }}
               className="mt-2 w-full text-[9px] font-black uppercase tracking-widest text-gray-400 hover:text-gray-600 transition-colors bg-transparent border-none py-1"
             >
-              <i className="bi bi-arrow-repeat me-1" /> Trocar imagem
+              <i className="bi bi-arrow-repeat me-1" /> {tr('Trocar imagem')}
             </button>
           )}
         </div>
@@ -551,12 +552,12 @@ export const MLRecognitionWindow: React.FC<MLRecognitionWindowProps> = React.mem
             {!activeModel ? (
               <div className="text-center py-6">
                 <i className="bi bi-box-seam text-4xl text-gray-200 mb-2 block"></i>
-                <p className="text-[10px] text-gray-400 font-black uppercase tracking-widest">Sem Modelo</p>
+                <p className="text-[10px] text-gray-400 font-black uppercase tracking-widest">{tr('Sem Modelo')}</p>
               </div>
             ) : modelLoading ? (
               <div className="text-center py-6">
                 <i className="bi bi-arrow-repeat animate-spin text-3xl text-[#4C97FF] mb-2 block"></i>
-                <p className="text-[10px] text-gray-500 font-black uppercase tracking-widest">Carregando IA...</p>
+                <p className="text-[10px] text-gray-500 font-black uppercase tracking-widest">{tr('Carregando IA...')}</p>
               </div>
             ) : (
               (() => {
@@ -567,7 +568,7 @@ export const MLRecognitionWindow: React.FC<MLRecognitionWindowProps> = React.mem
                 if (items.length === 0) {
                   return (
                     <div className="text-center py-6 italic text-[10px] text-gray-400 font-black uppercase tracking-widest">
-                      {activeTab === 'webcam' ? 'Aguardando vídeo...' : 'Envie uma imagem...'}
+                      {activeTab === 'webcam' ? tr('Aguardando vídeo...') : tr('Envie uma imagem...')}
                     </div>
                   );
                 }

@@ -20,6 +20,7 @@
  */
 import { ISerialPortAdapter } from '../domain/ports/ISerialPortAdapter';
 import { SerialStatus, SerialConfig, ISerialPort, SerialOptions, NavigatorWithSerial, SerialConnectionEvent } from '../domain/entities/ISerial';
+import { t } from '@/i18n';
 
 export class WebSerialAdapter implements ISerialPortAdapter {
   private _port: ISerialPort | null = null;
@@ -145,7 +146,7 @@ export class WebSerialAdapter implements ISerialPortAdapter {
 
     // Verificação de segurança para SSR/build
     if (typeof navigator === 'undefined' || !('serial' in navigator)) {
-      throw new Error('Web Serial API não disponível neste ambiente.');
+      throw new Error(t('Web Serial API não disponível neste ambiente.'));
     }
 
     try {
@@ -241,7 +242,7 @@ export class WebSerialAdapter implements ISerialPortAdapter {
       });
 
       if (!portSelected) {
-        throw new Error('Timeout ao aguardar seleção de porta no React Native');
+        throw new Error(t('Timeout ao aguardar seleção de porta no React Native'));
       }
 
       this.status = SerialStatus.CONNECTED;
@@ -369,7 +370,7 @@ export class WebSerialAdapter implements ISerialPortAdapter {
       }
     }
 
-    throw new Error('Porta não disponível para escrita.');
+    throw new Error(t('Porta não disponível para escrita.'));
   }
 
   public async writeString(data: string): Promise<void> {

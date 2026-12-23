@@ -8,6 +8,7 @@
 'use client';
 
 import { useMemo, useRef, useCallback } from 'react';
+import { t } from '@/i18n';
 
 // Resolução interna do SVG (número de amostras). Independente do tamanho de exibição.
 const SAMPLE_RESOLUTION = 800;
@@ -147,7 +148,7 @@ export default function WaveformViewer({
                 className={`w-full flex items-center justify-center bg-slate-50 border border-slate-200 rounded-lg ${className}`}
                 style={{ height }}
             >
-                <span className="text-slate-400 text-sm">Carregando áudio...</span>
+                <span className="text-slate-400 text-sm">{t('Carregando áudio...')}</span>
             </div>
         );
     }

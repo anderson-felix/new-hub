@@ -1,5 +1,6 @@
 import * as tf from '@tensorflow/tfjs';
 import * as mobilenet from '@tensorflow-models/mobilenet';
+import { t } from '@/i18n';
 
 let cachedModel: mobilenet.MobileNet | null = null;
 let loadPromise: Promise<mobilenet.MobileNet> | null = null;
@@ -144,7 +145,7 @@ export async function loadModelFromUrls(modelUrl: string, binUrl: string): Promi
 }
 
 export async function getModelArtifacts(): Promise<{ modelJson: any; weightData: ArrayBuffer | undefined }> {
-  if (!trainedModel) throw new Error('Nenhum modelo treinado disponível para extrair os artefatos.');
+  if (!trainedModel) throw new Error(t('Nenhum modelo treinado disponível para extrair os artefatos.'));
 
   return new Promise((resolve, reject) => {
     const saveHandler = tf.io.withSaveHandler(async (artifacts) => {

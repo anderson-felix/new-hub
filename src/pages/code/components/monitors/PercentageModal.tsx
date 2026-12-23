@@ -9,6 +9,7 @@
 
 import { useSerialLine } from '@/_base/hooks/Code/useSerialLine';
 import { useEffect, useMemo } from 'react';
+import { t } from '@/i18n';
 
 interface PercentageModalProps {
   isOpen: boolean;
@@ -54,7 +55,7 @@ export default function PercentageModal({ isOpen, onBack }: PercentageModalProps
               >
                 <i className="bi bi-pie-chart-fill fs-5"></i>
               </div>
-              <h5 className="modal-title fw-bold text-dark">Monitor Porcentagem</h5>
+              <h5 className="modal-title fw-bold text-dark">{t('Monitor Porcentagem')}</h5>
             </div>
             <button
               type="button"
@@ -106,7 +107,7 @@ export default function PercentageModal({ isOpen, onBack }: PercentageModalProps
               </div>
             </div>
 
-            <div className="text-muted small mt-4 fw-bold bg-light d-inline-block px-3 py-1 rounded-pill">Entrada Analógica: {value}</div>
+            <div className="text-muted small mt-4 fw-bold bg-light d-inline-block px-3 py-1 rounded-pill">{t('Entrada Analógica:')} {value}</div>
           </div>
 
           {/* FOOTER */}
@@ -122,11 +123,11 @@ export default function PercentageModal({ isOpen, onBack }: PercentageModalProps
                 }}
               >
                 <i className="bi bi-play-circle-fill me-2"></i>
-                Monitorar
+                {t('Monitorar')}
               </button>
             ) : (
               <button className="btn btn-outline-danger px-5 rounded-pill fw-bold" onClick={disconnect}>
-                Parar
+                {t('Parar')}
               </button>
             )}
           </div>

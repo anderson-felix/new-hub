@@ -9,6 +9,7 @@
  */
 import WebSerialLink, {isSupported as isWebSerialSupported} from './board-serial/web-serial';
 import {getBoardBaudRate} from './boards';
+import uiText from './ui-text';
 
 let link = null;
 
@@ -114,7 +115,7 @@ const getBaudRate = () => (link && link.isConnected ? link.baudRate : null);
  * @returns {Promise<void>} resolve quando o driver aceitar os bytes.
  */
 const writeToBoard = async function (text) {
-    if (!link || !link.isConnected) throw new Error('A placa não está conectada.');
+    if (!link || !link.isConnected) throw new Error(uiText('A placa não está conectada.'));
     await link.write(new TextEncoder().encode(text));
 };
 

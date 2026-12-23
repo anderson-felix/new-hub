@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import HsbColorPicker from '../../../shared/HsbColorPicker';
 import { PaintState } from '@/_base/domain/entities/IPaintEditor';
+import { t } from '@/i18n';
 
 export type { PaintState };
 
@@ -162,11 +163,11 @@ export const Header: React.FC<HeaderProps> = ({
       {/* ── LINHA SUPERIOR ── */}
       <div className="flex flex-wrap items-end justify-center md:justify-around gap-x-2 gap-y-1 px-2 py-1.5 border-b border-slate-100/50">
         {/* ↩️ Desfazer */}
-        <RibbonGroup label="Desfazer" color="text-sky-400" gap={s.gap} gpx={s.gpx}>
-          <Btn onClick={onUndo} title="Desfazer (Ctrl+Z)" disabled={!canUndo} color="text-slate-500" pad={s.pad}>
+        <RibbonGroup label={t('Desfazer')} color="text-sky-400" gap={s.gap} gpx={s.gpx}>
+          <Btn onClick={onUndo} title={t('Desfazer (Ctrl+Z)')} disabled={!canUndo} color="text-slate-500" pad={s.pad}>
             <Undo2 size={s.icon} strokeWidth={2.5} />
           </Btn>
-          <Btn onClick={onRedo} title="Refazer (Ctrl+Shift+Z)" disabled={!canRedo} color="text-slate-500" pad={s.pad}>
+          <Btn onClick={onRedo} title={t('Refazer (Ctrl+Shift+Z)')} disabled={!canRedo} color="text-slate-500" pad={s.pad}>
             <Redo2 size={s.icon} strokeWidth={2.5} />
           </Btn>
         </RibbonGroup>
@@ -174,11 +175,11 @@ export const Header: React.FC<HeaderProps> = ({
         <Sep />
 
         {/* ✂️ Editar */}
-        <RibbonGroup label="Editar" color="text-sky-400" gap={s.gap} gpx={s.gpx}>
-          <Btn onClick={onDuplicate} title="Duplicar" color="text-slate-500" pad={s.pad}>
+        <RibbonGroup label={t('Editar')} color="text-sky-400" gap={s.gap} gpx={s.gpx}>
+          <Btn onClick={onDuplicate} title={t('Duplicar')} color="text-slate-500" pad={s.pad}>
             <Copy size={s.icon} strokeWidth={2.5} />
           </Btn>
-          <Btn onClick={onDelete} title="Apagar (Delete)" color="text-slate-400" pad={s.pad}>
+          <Btn onClick={onDelete} title={t('Apagar (Delete)')} color="text-slate-400" pad={s.pad}>
             <Trash2 size={s.icon} strokeWidth={2.5} />
           </Btn>
         </RibbonGroup>
@@ -186,7 +187,7 @@ export const Header: React.FC<HeaderProps> = ({
         <Sep />
 
         {/* 🎨 Cores */}
-        <RibbonGroup label="Cores" color="text-sky-400" gap={s.gap} gpx={s.gpx}>
+        <RibbonGroup label={t('Cores')} color="text-sky-400" gap={s.gap} gpx={s.gpx}>
           <div className="flex items-center gap-2 px-1">
             <HsbColorPicker
               initialColor={fillColor}
@@ -205,7 +206,7 @@ export const Header: React.FC<HeaderProps> = ({
                   ? 'bg-white border-blue-400 ring-4 ring-blue-50/50 scale-105' 
                   : 'bg-white border-slate-200 text-slate-300 hover:border-blue-200 hover:shadow-md'
               }`}
-              title="Sem Preenchimento"
+              title={t('Sem Preenchimento')}
             >
               <div className="relative w-7 h-7 rounded-full border border-slate-100 flex items-center justify-center overflow-hidden">
                 <div className="absolute w-[140%] h-[3px] bg-red-500/80 -rotate-45" />
@@ -227,10 +228,10 @@ export const Header: React.FC<HeaderProps> = ({
         <Sep />
 
         {/* 🖊️ Traço */}
-        <RibbonGroup label="Traço" color="text-sky-400" gap={s.gap} gpx={s.gpx}>
+        <RibbonGroup label={t('Traço')} color="text-sky-400" gap={s.gap} gpx={s.gpx}>
           <div className="flex items-center gap-3 lg:gap-6 px-1">
             <div className="flex flex-col items-center gap-1.5">
-              <span className="text-[8px] sm:text-[12px] text-sky-400/80">Linha</span>
+              <span className="text-[8px] sm:text-[12px] text-sky-400/80">{t('Linha')}</span>
               <div className="flex items-center gap-2">
                 <input
                   type="range"
@@ -247,7 +248,7 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
 
             <div className="flex flex-col items-center gap-1.5">
-              <span className="text-[8px] sm:text-[12px] text-sky-400/80">{activeToolId === 'eraser' ? 'Borracha' : 'Pincel'}</span>
+              <span className="text-[8px] sm:text-[12px] text-sky-400/80">{activeToolId === 'eraser' ? t('Borracha') : t('Pincel')}</span>
               <div className="flex items-center gap-2">
                 <input
                   type="range"
@@ -268,7 +269,7 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* ── LINHA INFERIOR ── */}
       <div className="flex flex-wrap items-end justify-center gap-x-1 sm:gap-x-2 md:gap-x-4 lg:gap-x-6 px-1 lg:px-4 py-1.5">
-        <RibbonGroup label="Fonte" color="text-sky-400" gap={s.gap} gpx={s.gpx}>
+        <RibbonGroup label={t('Fonte')} color="text-sky-400" gap={s.gap} gpx={s.gpx}>
           <div className="flex items-center gap-1">
             <select
               value={fontFamily}
@@ -300,39 +301,39 @@ export const Header: React.FC<HeaderProps> = ({
 
         <Sep />
 
-        <RibbonGroup label="Transformar" color="text-sky-400" gap={s.gap} gpx={s.gpx}>
-          <Btn onClick={onFlipHorizontal} title="Inverter Horizontal" color="text-slate-500" pad={s.pad}>
+        <RibbonGroup label={t('Transformar')} color="text-sky-400" gap={s.gap} gpx={s.gpx}>
+          <Btn onClick={onFlipHorizontal} title={t('Inverter Horizontal')} color="text-slate-500" pad={s.pad}>
             <FlipHorizontal size={s.icon} strokeWidth={2.5} />
           </Btn>
-          <Btn onClick={onFlipVertical} title="Inverter Vertical" color="text-slate-500" pad={s.pad}>
+          <Btn onClick={onFlipVertical} title={t('Inverter Vertical')} color="text-slate-500" pad={s.pad}>
             <FlipVertical size={s.icon} strokeWidth={2.5} />
           </Btn>
         </RibbonGroup>
 
         <Sep />
 
-        <RibbonGroup label="Agrupar" color="text-sky-400" gap={s.gap} gpx={s.gpx}>
-          <Btn onClick={onGroup} title="Agrupar" color="text-slate-500" pad={s.pad}>
+        <RibbonGroup label={t('Agrupar')} color="text-sky-400" gap={s.gap} gpx={s.gpx}>
+          <Btn onClick={onGroup} title={t('Agrupar')} color="text-slate-500" pad={s.pad}>
             <Group size={s.icon} strokeWidth={2.5} />
           </Btn>
-          <Btn onClick={onUngroup} title="Desagrupar" color="text-slate-500" pad={s.pad}>
+          <Btn onClick={onUngroup} title={t('Desagrupar')} color="text-slate-500" pad={s.pad}>
             <Ungroup size={s.icon} strokeWidth={2.5} />
           </Btn>
         </RibbonGroup>
 
         <Sep />
 
-        <RibbonGroup label="Organizar" color="text-sky-400" gap={s.gap} gpx={s.gpx}>
-          <Btn onClick={onMoveForward} title="Mover para Frente" color="text-slate-500" pad={s.pad}>
+        <RibbonGroup label={t('Organizar')} color="text-sky-400" gap={s.gap} gpx={s.gpx}>
+          <Btn onClick={onMoveForward} title={t('Mover para Frente')} color="text-slate-500" pad={s.pad}>
             <ChevronUp size={s.icon} strokeWidth={3} />
           </Btn>
-          <Btn onClick={onBringToFront} title="Trazer ao Topo" color="text-slate-500" pad={s.pad}>
+          <Btn onClick={onBringToFront} title={t('Trazer ao Topo')} color="text-slate-500" pad={s.pad}>
             <ChevronsUp size={s.icon} strokeWidth={3} />
           </Btn>
-          <Btn onClick={onMoveBackward} title="Mover para Trás" color="text-slate-500" pad={s.pad}>
+          <Btn onClick={onMoveBackward} title={t('Mover para Trás')} color="text-slate-500" pad={s.pad}>
             <ChevronDown size={s.icon} strokeWidth={3} />
           </Btn>
-          <Btn onClick={onSendToBack} title="Enviar ao Fundo" color="text-slate-500" pad={s.pad}>
+          <Btn onClick={onSendToBack} title={t('Enviar ao Fundo')} color="text-slate-500" pad={s.pad}>
             <ChevronsDown size={s.icon} strokeWidth={3} />
           </Btn>
         </RibbonGroup>

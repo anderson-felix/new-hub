@@ -1,6 +1,7 @@
 import * as Blockly from 'blockly/core';
 import { applyVariableTypeLogic } from '../../config/custom_definitions';
 import { getProjectService } from '@/_base/services/code';
+import { tb } from '@/i18n/blocks';
 
 /**
  * Logic for updating variable type shadows dynamically when a variable is changed.
@@ -61,14 +62,14 @@ export const createVariableCategoryXml = (ws: Blockly.WorkspaceSvg, isUploadMode
 
   // Botão Criar
   const btnCreate = document.createElement('button');
-  btnCreate.setAttribute('text', 'Criar Variável');
+  btnCreate.setAttribute('text', tb('Criar Variável'));
   btnCreate.setAttribute('callbackKey', 'OPEN_VARIABLE_MODAL');
   xmlList.push(btnCreate);
 
   // Botão Deletar (apenas se existirem variáveis)
   if (currentVars.length > 0) {
     const btnDelete = document.createElement('button');
-    btnDelete.setAttribute('text', 'Apagar Variável');
+    btnDelete.setAttribute('text', tb('Apagar Variável'));
     btnDelete.setAttribute('callbackKey', 'OPEN_VARIABLE_DELETE_MODAL');
     xmlList.push(btnDelete);
   }

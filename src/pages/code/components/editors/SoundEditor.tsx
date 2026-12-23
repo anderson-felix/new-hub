@@ -12,6 +12,7 @@ import { Undo2, Redo2, Volume2, Volume1, VolumeX, FastForward, Rewind, Waves, Bo
 import { applyEffect, EffectName } from '@/_base/lib/audio/AudioEffects';
 import { AudioRecorder } from '@/_base/lib/audio/AudioRecorder';
 import { ScratchAddButton } from '../shared/ScratchAddButton';
+import { t } from '@/i18n';
 
 /* ── UI Helpers (Matching PaintEditor Pattern) ── */
 const RibbonGroup: React.FC<{ label: string; color?: string; gap?: string; children: React.ReactNode; isShort?: boolean }> = ({
@@ -130,7 +131,7 @@ export default function SoundEditor() {
         setLiveData(new Uint8Array(data));
       });
       recorderRef.current = recorder;
-      recorder.startListening().catch(() => setRecorderError('Não foi possível acessar o microfone. Verifique as permissões do navegador.'));
+      recorder.startListening().catch(() => setRecorderError(t('Não foi possível acessar o microfone. Verifique as permissões do navegador.')));
       return () => {
         recorder.stopListening();
         setRecordingStatus('idle');
@@ -392,7 +393,7 @@ export default function SoundEditor() {
       buf.getChannelData(0).set(result.samples);
       setRecordedBuffer(buf);
       const now = new Date();
-      setRecordedName(`Gravação ${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`);
+      setRecordedName(t('Gravação {0}:{1}', now.getHours().toString().padStart(2, '0'), now.getMinutes().toString().padStart(2, '0')));
       setRecordingStatus('finished');
     }
   };
@@ -408,7 +409,7 @@ export default function SoundEditor() {
   };
 
   if (!activeSprite) {
-    return <div className="p-4 flex-1 h-full bg-white flex items-center justify-center text-slate-400">Nenhum ator selecionado</div>;
+    return <div className="p-4 flex-1 h-full bg-white flex items-center justify-center text-slate-400">{t('Nenhum ator selecionado')}</div>;
   }
 
   // ── Tamanhos responsivos por altura de tela ──────────────────────────
@@ -525,16 +526,16 @@ export default function SoundEditor() {
           <div style={{ position: 'absolute', bottom: 0, width: '100%', height: '80px', pointerEvents: 'none' }}>
             <div style={{ pointerEvents: 'auto' }}>
               <ScratchAddButton
-                mainLabel="Escolher um Som"
-                mainTitle="Adicionar Som"
+                mainLabel={t('Escolher um Som')}
+                mainTitle={t('Adicionar Som')}
                 mainIcon="bi-plus-lg"
                 onMainClick={() => {}}
                 center={true}
                 alignLabel="right"
                 items={[
-                  { icon: 'bi-mic-fill', title: 'Gravar Som', onClick: () => setViewMode('recorder') },
-                  { icon: 'bi-upload', title: 'Carregar Som', onClick: () => fileInputRef.current?.click() },
-                  { icon: 'bi-stars', title: 'Surpresa', onClick: () => addSoundToSprite(activeSprite.id) },
+                  { icon: 'bi-mic-fill', title: t('Gravar Som'), onClick: () => setViewMode('recorder') },
+                  { icon: 'bi-upload', title: t('Carregar Som'), onClick: () => fileInputRef.current?.click() },
+                  { icon: 'bi-stars', title: t('Surpresa'), onClick: () => addSoundToSprite(activeSprite.id) },
                 ]}
               />
               <input type="file" ref={fileInputRef} onChange={handleFileChange} accept="audio/*" style={{ display: 'none' }} />
@@ -550,7 +551,7 @@ export default function SoundEditor() {
             style={{ height: headerH }}
           >
             {/* Group: Name & Info */}
-            <RibbonGroup label="Som" isShort={S}>
+            <RibbonGroup label={t('Som')} isShort={S}>
               <div className="flex items-center gap-2 px-1">
                 <div className="flex items-center justify-center text-sky-600 opacity-80" style={{ width: iconSize, height: iconSize }}>
                   <i className={`bi ${viewMode === 'recorder' ? 'bi-mic-fill' : 'bi-soundwave'}`} style={{ fontSize: iconSize * 0.5 }}></i>
@@ -561,11 +562,11 @@ export default function SoundEditor() {
                     style={{ fontSize: titleFs }}
                     value={(activeSprite.sounds ?? []).find((s) => s.id === activeSprite.currentSoundId)?.name ?? ''}
                     onChange={(e) => renameSound(activeSprite.id, activeSprite.currentSoundId!, e.target.value)}
-                    placeholder="Nome do som..."
+                    placeholder={t('Nome do som...')}
                   />
                 ) : (
                   <span className="font-bold text-slate-700 px-1" style={{ fontSize: titleFs }}>
-                    {viewMode === 'recorder' ? 'Gravador' : 'Nenhum Som'}
+                    {viewMode === 'recorder' ? t('Gravador') : t('Nenhum Som')}
                   </span>
                 )}
               </div>
@@ -573,11 +574,11 @@ export default function SoundEditor() {
 
             {/* Group: History */}
             {viewMode === 'editor' && (
-              <RibbonGroup label="Editar" isShort={S}>
-                <RibbonBtn onClick={handleUndo} title="Desfazer" disabled={bufferHistory.length === 0} isShort={S}>
+              <RibbonGroup label={t('Editar')} isShort={S}>
+                <RibbonBtn onClick={handleUndo} title={t('Desfazer')} disabled={bufferHistory.length === 0} isShort={S}>
                   <Undo2 size={S ? 14 : 18} strokeWidth={1.5} />
                 </RibbonBtn>
-                <RibbonBtn onClick={handleRedo} title="Refazer" disabled={redoHistory.length === 0} isShort={S}>
+                <RibbonBtn onClick={handleRedo} title={t('Refazer')} disabled={redoHistory.length === 0} isShort={S}>
                   <Redo2 size={S ? 14 : 18} strokeWidth={1.5} />
                 </RibbonBtn>
               </RibbonGroup>
@@ -588,23 +589,23 @@ export default function SoundEditor() {
             {/* Group: Effects (Speed) */}
             {viewMode === 'editor' && activeSprite.currentSoundId && (
               <>
-                <RibbonGroup label="Velocidade" isShort={S}>
-                  <RibbonBtn onClick={() => handleApplyEffect('faster')} title="Mais Rápido" isShort={S}>
+                <RibbonGroup label={t('Velocidade')} isShort={S}>
+                  <RibbonBtn onClick={() => handleApplyEffect('faster')} title={t('Mais Rápido')} isShort={S}>
                     <FastForward size={S ? 14 : 18} strokeWidth={1.5} />
                   </RibbonBtn>
-                  <RibbonBtn onClick={() => handleApplyEffect('slower')} title="Mais Devagar" isShort={S}>
+                  <RibbonBtn onClick={() => handleApplyEffect('slower')} title={t('Mais Devagar')} isShort={S}>
                     <Rewind size={S ? 14 : 18} strokeWidth={1.5} />
                   </RibbonBtn>
                 </RibbonGroup>
 
                 <RibbonGroup label="Volume" isShort={S}>
-                  <RibbonBtn onClick={() => handleApplyEffect('louder')} title="Mais Alto" isShort={S}>
+                  <RibbonBtn onClick={() => handleApplyEffect('louder')} title={t('Mais Alto')} isShort={S}>
                     <Volume2 size={S ? 14 : 18} strokeWidth={1.5} />
                   </RibbonBtn>
-                  <RibbonBtn onClick={() => handleApplyEffect('softer')} title="Mais Baixo" isShort={S}>
+                  <RibbonBtn onClick={() => handleApplyEffect('softer')} title={t('Mais Baixo')} isShort={S}>
                     <Volume1 size={S ? 14 : 18} strokeWidth={1.5} />
                   </RibbonBtn>
-                  <RibbonBtn onClick={() => handleApplyEffect('mute')} title="Silenciar" isShort={S}>
+                  <RibbonBtn onClick={() => handleApplyEffect('mute')} title={t('Silenciar')} isShort={S}>
                     <div className="relative">
                       <VolumeX size={S ? 14 : 18} strokeWidth={1.5} />
                       <div className="absolute inset-0 flex items-center justify-center">
@@ -614,23 +615,23 @@ export default function SoundEditor() {
                   </RibbonBtn>
                 </RibbonGroup>
 
-                <RibbonGroup label="Efeitos" isShort={S}>
-                  <RibbonBtn onClick={() => handleApplyEffect('echo')} title="Eco" isShort={S}>
+                <RibbonGroup label={t('Efeitos')} isShort={S}>
+                  <RibbonBtn onClick={() => handleApplyEffect('echo')} title={t('Eco')} isShort={S}>
                     <Waves size={S ? 14 : 18} strokeWidth={1.5} />
                   </RibbonBtn>
-                  <RibbonBtn onClick={() => handleApplyEffect('robot')} title="Robô" isShort={S}>
+                  <RibbonBtn onClick={() => handleApplyEffect('robot')} title={t('Robô')} isShort={S}>
                     <Bot size={S ? 14 : 18} strokeWidth={1.5} />
                   </RibbonBtn>
-                  <RibbonBtn onClick={() => handleApplyEffect('reverse')} title="Inverter" isShort={S}>
+                  <RibbonBtn onClick={() => handleApplyEffect('reverse')} title={t('Inverter')} isShort={S}>
                     <i className="bi bi-arrow-left-right" style={{ fontSize: S ? 12 : 16 }}></i>
                   </RibbonBtn>
                 </RibbonGroup>
 
                 <RibbonGroup label="Fade" isShort={S}>
-                  <RibbonBtn onClick={() => handleApplyEffect('fadein')} title="Entrada" isShort={S}>
+                  <RibbonBtn onClick={() => handleApplyEffect('fadein')} title={t('Entrada')} isShort={S}>
                     <ChevronRight size={S ? 14 : 18} strokeWidth={1.5} />
                   </RibbonBtn>
-                  <RibbonBtn onClick={() => handleApplyEffect('fadeout')} title="Saída" isShort={S}>
+                  <RibbonBtn onClick={() => handleApplyEffect('fadeout')} title={t('Saída')} isShort={S}>
                     <ChevronLeft size={S ? 14 : 18} strokeWidth={1.5} />
                   </RibbonBtn>
                 </RibbonGroup>
@@ -651,7 +652,7 @@ export default function SoundEditor() {
                         <div
                           className={`border-2 border-sky-500 border-t-transparent rounded-full animate-spin ${S ? 'w-6 h-6' : 'w-10 h-10'}`}
                         ></div>
-                        <span className="font-bold text-[11px] uppercase tracking-wider">{applyingEffect ? 'Aplicando...' : 'Carregando...'}</span>
+                        <span className="font-bold text-[11px] uppercase tracking-wider">{applyingEffect ? t('Aplicando...') : t('Carregando...')}</span>
                       </div>
                     ) : (
                       <div className="w-full h-full flex items-center">
@@ -701,13 +702,13 @@ export default function SoundEditor() {
                         <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
                           <i className="bi bi-exclamation-triangle-fill text-red-500 text-[24px]"></i>
                         </div>
-                        <h3 className="text-red-900 font-black text-lg mb-2">Ops!</h3>
+                        <h3 className="text-red-900 font-black text-lg mb-2">{t('Ops!')}</h3>
                         <p className="text-red-700 font-medium mb-6 text-sm">{recorderError}</p>
                         <button
                           onClick={() => setViewMode('editor')}
                           className="bg-white border-2 border-red-200 text-red-600 px-6 py-2 rounded-2xl font-bold hover:bg-red-500 hover:text-white transition-colors shadow-sm"
                         >
-                          Voltar
+                          {t('Voltar')}
                         </button>
                       </div>
                     ) : (
@@ -725,7 +726,7 @@ export default function SoundEditor() {
                         <div
                           className={`px-6 py-1.5 rounded-full font-black text-sm shadow-sm border-2 ${recordingStatus === 'recording' ? 'bg-red-50 border-red-100 text-red-600' : 'bg-sky-50 border-sky-100 text-sky-600'}`}
                         >
-                          {recordingStatus === 'recording' ? 'GRAVANDO' : 'PRONTO PARA GRAVAR'}
+                          {recordingStatus === 'recording' ? t('GRAVANDO') : t('PRONTO PARA GRAVAR')}
                         </div>
 
                         <div className="w-full max-w-md bg-white p-3 rounded-[24px] border border-[#ccc] shadow-sm overflow-hidden">
@@ -765,7 +766,7 @@ export default function SoundEditor() {
                         className={`bg-white ${S ? 'p-3' : 'p-5'} rounded-[24px] border border-[#ccc] shadow-sm flex flex-col ${S ? 'gap-2' : 'gap-4'}`}
                       >
                         <div className="flex flex-col gap-1 px-2">
-                          <label className="text-sky-600 font-bold text-[10px] tracking-widest uppercase">Nome do Som</label>
+                          <label className="text-sky-600 font-bold text-[10px] tracking-widest uppercase">{t('Nome do Som')}</label>
                           <input
                             autoFocus
                             className={`w-full ${S ? 'text-lg' : 'text-xl'} font-bold text-slate-700 border-b-2 border-sky-100 focus:border-sky-400 outline-none pb-1 transition-colors`}
@@ -808,14 +809,14 @@ export default function SoundEditor() {
                           className={`flex-1 bg-white border border-slate-200 ${S ? 'py-2' : 'py-3'} rounded-[32px] font-bold text-sm text-slate-500 hover:bg-slate-50 transition-colors`}
                           style={{ borderRadius: '32px' }}
                         >
-                          Descartar
+                          {t('Descartar')}
                         </button>
                         <button
                           onClick={handleSaveRecording}
                           className={`flex-[2] ${S ? 'py-2' : 'py-3'} font-bold text-sm text-white shadow-lg shadow-sky-500/20 hover:scale-[1.02] active:scale-[0.98] transition-all`}
                           style={{ borderRadius: '32px', backgroundColor: '#4483ff' }}
                         >
-                          Salvar som
+                          {t('Salvar som')}
                         </button>
                       </div>
                     </div>
@@ -833,7 +834,7 @@ export default function SoundEditor() {
                     <i className="bi bi-soundwave text-slate-300" style={{ fontSize: S ? 48 : 80 }}></i>
                   </div>
                   <div className="text-center">
-                    <p className="text-slate-400 font-bold text-xs">Adicione um novo som na lista ao lado!</p>
+                    <p className="text-slate-400 font-bold text-xs">{t('Adicione um novo som na lista ao lado!')}</p>
                   </div>
                 </div>
               )}

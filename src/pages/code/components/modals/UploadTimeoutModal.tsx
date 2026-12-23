@@ -8,6 +8,7 @@
 
 import React from 'react';
 import { useUI } from '@/_base/context/UIContext';
+import { t } from '@/i18n';
 
 export function UploadTimeoutModal() {
   const { showUploadTimeoutModal, setShowUploadTimeoutModal, setShowRocket, setRocketPhase } = useUI();
@@ -36,14 +37,14 @@ export function UploadTimeoutModal() {
             </div>
 
             <h3 className="fw-bold mb-3" style={{ color: '#131432' }}>
-              Placa sem resposta
+              {t('Placa sem resposta')}
             </h3>
 
             <p className="text-secondary mb-5 px-3">
-              A placa demorou para responder aos comandos.
+              {t('A placa demorou para responder aos comandos.')}
               <br />
               <br />
-              <span className="fw-bold text-dark">Por favor, desconecte e reconecte o cabo USB</span> da placa e tente novamente.
+              <span className="fw-bold text-dark">{t('Por favor, desconecte e reconecte o cabo USB')}</span> {t('da placa e tente novamente.')}
             </p>
 
             <button
@@ -52,7 +53,7 @@ export function UploadTimeoutModal() {
               style={{ backgroundColor: '#dc3545', border: 'none' }}
               onClick={handleClose}
             >
-              Entendi, vou reconectar
+              {t('Entendi, vou reconectar')}
             </button>
           </div>
         </div>

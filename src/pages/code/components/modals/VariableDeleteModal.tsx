@@ -15,6 +15,7 @@
 import React, { useState, useMemo } from 'react';
 import * as Blockly from 'blockly/core';
 import { useProject } from '@/_base/context/ProjectContext';
+import { t } from '@/i18n';
 
 interface VariableDeleteModalProps {
   isOpen: boolean;
@@ -101,17 +102,17 @@ const VariableDeleteModal: React.FC<VariableDeleteModalProps> = ({ isOpen, onClo
           >
             <h4 className="modal-title fw-bold" style={{ textShadow: '2px 2px 0px rgba(0,0,0,0.1)' }}>
               <i className="bi bi-trash me-2"></i>
-              Apagar Variáveis ({isUploadMode ? 'Upload' : 'Palco'})
+              {t('Apagar Variáveis (')}{isUploadMode ? 'Upload' : t('Palco')})
             </h4>
             <button type="button" className="btn-close btn-close-white" onClick={onClose}></button>
           </div>
 
           <div className="modal-body p-4 bg-light">
             {availableVars.length === 0 ? (
-              <p className="text-muted text-center fw-bold">Nenhuma variável disponível para apagar.</p>
+              <p className="text-muted text-center fw-bold">{t('Nenhuma variável disponível para apagar.')}</p>
             ) : (
               <>
-                <p className="fw-bold text-secondary mb-3">Selecione as variáveis para excluir:</p>
+                <p className="fw-bold text-secondary mb-3">{t('Selecione as variáveis para excluir:')}</p>
                 <div className="list-group" style={{ maxHeight: '300px', overflowY: 'auto' }}>
                   {availableVars.map((v: any) => (
                     <label key={v.name} className="list-group-item d-flex gap-3 align-items-center cursor-pointer" style={{ cursor: 'pointer' }}>
@@ -125,11 +126,11 @@ const VariableDeleteModal: React.FC<VariableDeleteModalProps> = ({ isOpen, onClo
                       <div className="d-flex flex-column">
                         <span className="fw-bold">{v.name}</span>
                         <small className="text-muted" style={{ fontSize: '0.75rem' }}>
-                          {v.isGlobal ? '(Global)' : '(Para este ator)'}
+                          {v.isGlobal ? '(Global)' : t('(Para este ator)')}
                         </small>
                       </div>
                       <span className="badge bg-secondary ms-auto">
-                        {v.type === 'Number' ? 'Número' : v.type === 'String' ? 'Texto' : v.type}
+                        {v.type === 'Number' ? t('Número') : v.type === 'String' ? t('Texto') : v.type}
                       </span>
                     </label>
                   ))}
@@ -141,7 +142,7 @@ const VariableDeleteModal: React.FC<VariableDeleteModalProps> = ({ isOpen, onClo
               <div className="mt-3 alert alert-danger d-flex align-items-center" role="alert">
                 <i className="bi bi-exclamation-triangle-fill me-2 fs-5"></i>
                 <div>
-                  <strong>Atenção:</strong> Blocos usando estas variáveis serão apagados do workspace!
+                  <strong>{t('Atenção:')}</strong> {t('Blocos usando estas variáveis serão apagados do workspace!')}
                 </div>
               </div>
             )}
@@ -152,7 +153,7 @@ const VariableDeleteModal: React.FC<VariableDeleteModalProps> = ({ isOpen, onClo
             style={{ borderBottomLeftRadius: '25px', borderBottomRightRadius: '25px' }}
           >
             <button type="button" className="btn btn-secondary px-4 fw-bold" onClick={onClose} style={{ borderRadius: '25px', minWidth: '120px' }}>
-              Cancelar
+              {t('Cancelar')}
             </button>
             <button
               type="button"
@@ -162,7 +163,7 @@ const VariableDeleteModal: React.FC<VariableDeleteModalProps> = ({ isOpen, onClo
               style={{ borderRadius: '25px', minWidth: '150px' }}
             >
               <i className="bi bi-trash-fill me-2"></i>
-              Apagar ({selectedVars.length})
+              {t('Apagar (')}{selectedVars.length})
             </button>
           </div>
         </div>

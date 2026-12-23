@@ -5,6 +5,7 @@ import { Turma } from './turmasData';
 import { sortGradesByClass } from '@/_base/utils';
 import { addClasses } from '@/_base/services/class';
 import { toast } from 'sonner';
+import { t as tr } from '@/i18n';
 
 interface Props {
   open: boolean;
@@ -67,12 +68,12 @@ const AddTurmaDialog = ({
     setIsSubmitting(true);
     try {
       const result = await addClasses({ class_ids: selectedNewIds });
-      toast.success('Turmas vinculadas com sucesso!');
+      toast.success(tr('Turmas vinculadas com sucesso!'));
       onClassesAdded(Array.isArray(result) ? result : [result]);
       onOpenChange(false);
     } catch (err) {
       console.error('Erro ao adicionar turmas:', err);
-      toast.error('Ocorreu um erro ao vincular as turmas. Tente novamente.');
+      toast.error(tr('Ocorreu um erro ao vincular as turmas. Tente novamente.'));
     } finally {
       setIsSubmitting(false);
     }
@@ -105,10 +106,10 @@ const AddTurmaDialog = ({
                   </div>
                   <div>
                     <h2 className="font-bold text-foreground text-base">
-                      Turmas da Escola {schoolName ? schoolName : ''}
+                      {tr('Turmas da Escola')} {schoolName ? schoolName : ''}
                     </h2>
                     <p className="text-xs text-muted-foreground mt-0.5">
-                      Selecione as turmas nas quais você leciona para adicioná-las ao seu painel.
+                      {tr('Selecione as turmas nas quais você leciona para adicioná-las ao seu painel.')}
                     </p>
                   </div>
                 </div>
@@ -131,7 +132,7 @@ const AddTurmaDialog = ({
                   className="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-card border border-border/60 hover:border-primary/50 hover:bg-accent/40 transition-colors disabled:opacity-50"
                 >
                   <span className="text-sm font-semibold text-foreground">
-                    Selecionar todas as disponíveis ({availableTurmas.length})
+                    {tr('Selecionar todas as disponíveis (')}{availableTurmas.length})
                   </span>
                   <div
                     className={`w-5 h-5 rounded-md flex items-center justify-center transition-all ${
@@ -190,7 +191,7 @@ const AddTurmaDialog = ({
                       <div className="flex items-center gap-2">
                         {isAlreadyLinked && (
                           <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-muted-foreground bg-muted px-2 py-0.5 rounded-full">
-                            Já vinculada
+                            {tr('Já vinculada')}
                           </span>
                         )}
                         <div
@@ -209,7 +210,7 @@ const AddTurmaDialog = ({
 
                 {sortedAllTurmas.length === 0 && (
                   <p className="text-center text-sm text-muted-foreground py-8 italic">
-                    Nenhuma turma encontrada na escola.
+                    {tr('Nenhuma turma encontrada na escola.')}
                   </p>
                 )}
               </div>
@@ -217,7 +218,7 @@ const AddTurmaDialog = ({
               {/* Footer */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-4 border-t border-border/50 bg-muted/10">
                 <span className="text-xs text-muted-foreground">
-                  {selectedNewIds.length} {selectedNewIds.length === 1 ? 'turma selecionada' : 'turmas selecionadas'}
+                  {selectedNewIds.length} {selectedNewIds.length === 1 ? tr('turma selecionada') : tr('turmas selecionadas')}
                 </span>
                 <div className="flex items-center gap-3">
                   <button
@@ -226,7 +227,7 @@ const AddTurmaDialog = ({
                     onClick={() => onOpenChange(false)}
                     className="flex-1 sm:flex-initial [@media(pointer:coarse)]:min-h-11 px-4 py-2.5 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-accent transition-colors disabled:opacity-50"
                   >
-                    Cancelar
+                    {tr('Cancelar')}
                   </button>
                   <button
                     type="button"
@@ -237,10 +238,10 @@ const AddTurmaDialog = ({
                     {isSubmitting ? (
                       <>
                         <Loader2 className="w-4 h-4 animate-spin" />
-                        Adicionando...
+                        {tr('Adicionando...')}
                       </>
                     ) : (
-                      'Adicionar Turmas'
+                      tr('Adicionar Turmas')
                     )}
                   </button>
                 </div>

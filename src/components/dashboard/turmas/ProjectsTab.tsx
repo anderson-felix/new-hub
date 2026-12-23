@@ -32,6 +32,7 @@ import {
   DialogDescription,
   DialogFooter,
 } from '@/components/ui/dialog';
+import { locale, t } from '@/i18n';
 
 interface Props {
   turma: Turma;
@@ -76,12 +77,12 @@ const ProjectsTab = ({ turma, onReloadClass }: Props) => {
       setLocalProjects((prev) =>
         prev.map((p) => (p.id === id ? { ...p, ...updated } : p))
       );
-      toast.success(`Status atualizado para: ${statusLabelMapper[status]}`);
+      toast.success(t('Status atualizado para: {0}', t(statusLabelMapper[status])));
       setFactoryProjectToStart(null);
       if (onReloadClass) onReloadClass();
     } catch (err) {
       console.error('Erro ao atualizar status do projeto:', err);
-      toast.error('Erro ao atualizar status do projeto');
+      toast.error(t('Erro ao atualizar status do projeto'));
     } finally {
       setUpdatingProjectId(null);
     }
@@ -97,9 +98,9 @@ const ProjectsTab = ({ turma, onReloadClass }: Props) => {
       {/* Action Header */}
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h2 className="text-lg font-bold text-foreground">Projetos da Turma</h2>
+          <h2 className="text-lg font-bold text-foreground">{t('Projetos da Turma')}</h2>
           <p className="text-xs text-muted-foreground">
-            Acompanhe o andamento das atividades e protótipos
+            {t('Acompanhe o andamento das atividades e protótipos')}
           </p>
         </div>
 
@@ -109,7 +110,7 @@ const ProjectsTab = ({ turma, onReloadClass }: Props) => {
           className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold text-sm hover:brightness-105 transition-all shadow-md"
         >
           <Plus className="w-4 h-4" />
-          <span>Novo Projeto</span>
+          <span>{t('Novo Projeto')}</span>
         </button>
       </div>
 
@@ -118,9 +119,9 @@ const ProjectsTab = ({ turma, onReloadClass }: Props) => {
           <div className="w-12 h-12 rounded-2xl bg-muted/60 flex items-center justify-center text-muted-foreground mb-3">
             <FolderOpen className="w-6 h-6" />
           </div>
-          <p className="text-base font-semibold text-foreground">Nenhum projeto nesta turma</p>
+          <p className="text-base font-semibold text-foreground">{t('Nenhum projeto nesta turma')}</p>
           <p className="text-xs text-muted-foreground mt-1 max-w-sm">
-            Crie um novo projeto manualmente ou use a Inteligência Artificial para gerar um plano maker completo alinhado à BNCC.
+            {t('Crie um novo projeto manualmente ou use a Inteligência Artificial para gerar um plano maker completo alinhado à BNCC.')}
           </p>
         </div>
       ) : (
@@ -167,7 +168,7 @@ const ProjectsTab = ({ turma, onReloadClass }: Props) => {
                             {updatingProjectId === project.id ? (
                               <Loader2 className="w-3 h-3 animate-spin" />
                             ) : null}
-                            <span>{statusLabelMapper[rawStatus]}</span>
+                            <span>{t(statusLabelMapper[rawStatus])}</span>
                           </button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end" className="w-36 rounded-xl">
@@ -186,7 +187,7 @@ const ProjectsTab = ({ turma, onReloadClass }: Props) => {
                                     : 'bg-rose-500'
                                 }`}
                               />
-                              {statusLabelMapper[st]}
+                              {t(statusLabelMapper[st])}
                             </DropdownMenuItem>
                           ))}
                         </DropdownMenuContent>
@@ -195,7 +196,7 @@ const ProjectsTab = ({ turma, onReloadClass }: Props) => {
                       <span
                         className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold border backdrop-blur-md shadow-sm ${statusInfo.bg} ${statusInfo.text} ${statusInfo.border}`}
                       >
-                        {statusLabelMapper[rawStatus]}
+                        {t(statusLabelMapper[rawStatus])}
                       </span>
                     )}
                   </div>
@@ -225,7 +226,7 @@ const ProjectsTab = ({ turma, onReloadClass }: Props) => {
                       <Calendar className="w-3.5 h-3.5" />
                       <span>
                         {project.created_at
-                          ? new Date(project.created_at).toLocaleDateString('pt-BR')
+                          ? new Date(project.created_at).toLocaleDateString(locale)
                           : '—'}
                       </span>
                     </div>
@@ -235,7 +236,7 @@ const ProjectsTab = ({ turma, onReloadClass }: Props) => {
                       <div className="relative" onClick={(e) => e.stopPropagation()}>
                         <div
                           className="w-9 h-9 rounded-full bg-card border-2 border-border flex items-center justify-center shadow-sm"
-                          title="Projeto da PiCode"
+                          title={t('Projeto da PiCode')}
                         >
                           <img
                             src="/logo/pi-logo-dark.svg"
@@ -248,7 +249,7 @@ const ProjectsTab = ({ turma, onReloadClass }: Props) => {
                         </div>
                         <button
                           type="button"
-                          title="Iniciar projeto PiCode"
+                          title={t('Iniciar projeto PiCode')}
                           onClick={() => setFactoryProjectToStart(project)}
                           className="absolute -right-1 -bottom-1 w-5 h-5 rounded-full bg-primary text-primary-foreground flex items-center justify-center border-2 border-card shadow-sm hover:scale-110 transition-transform"
                         >
@@ -258,12 +259,12 @@ const ProjectsTab = ({ turma, onReloadClass }: Props) => {
                     ) : (
                       <div
                         className="w-8 h-8 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center text-xs font-bold text-primary shadow-sm"
-                        title={project.educator?.name || 'Educador'}
+                        title={project.educator?.name || t('Educador')}
                       >
                         {project.educator?.avatar ? (
                           <img
                             src={project.educator.avatar}
-                            alt={project.educator.name || 'Educador'}
+                            alt={project.educator.name || t('Educador')}
                             className="w-full h-full rounded-full object-cover"
                           />
                         ) : (
@@ -290,13 +291,12 @@ const ProjectsTab = ({ turma, onReloadClass }: Props) => {
               <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
                 <Sparkles className="w-5 h-5" />
               </div>
-              <DialogTitle>Iniciar projeto PiCode</DialogTitle>
+              <DialogTitle>{t('Iniciar projeto PiCode')}</DialogTitle>
             </div>
           </DialogHeader>
           <div className="py-2 text-sm text-foreground/80 leading-relaxed">
-            Você está prestes a iniciar o projeto{' '}
-            <strong className="text-foreground">{factoryProjectToStart?.title}</strong>. Mantenha a
-            consistência com sua turma.
+            {t('Você está prestes a iniciar o projeto')}{' '}
+            <strong className="text-foreground">{factoryProjectToStart?.title}</strong>{t('. Mantenha a consistência com sua turma.')}
           </div>
           <DialogFooter className="gap-2 sm:gap-0">
             <button
@@ -305,7 +305,7 @@ const ProjectsTab = ({ turma, onReloadClass }: Props) => {
               onClick={() => setFactoryProjectToStart(null)}
               className="px-4 py-2 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-accent transition-colors"
             >
-              Cancelar
+              {t('Cancelar')}
             </button>
             <button
               type="button"
@@ -319,10 +319,10 @@ const ProjectsTab = ({ turma, onReloadClass }: Props) => {
               {updatingProjectId ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
-                  Iniciando...
+                  {t('Iniciando...')}
                 </>
               ) : (
-                'Iniciar o projeto'
+                t('Iniciar o projeto')
               )}
             </button>
           </DialogFooter>

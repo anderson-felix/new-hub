@@ -21,7 +21,6 @@ import {
   differenceInMonths,
   eachDayOfInterval,
 } from 'date-fns';
-import { ptBR } from 'date-fns/locale';
 import * as XLSX from 'xlsx';
 import { Turma } from './turmasData';
 import { Switch } from '@/components/ui/switch';
@@ -39,6 +38,7 @@ import { cn } from '@/lib/utils';
 import { addRollCall } from '@/_base/services/class';
 import { IHubClass } from '@/_base/interfaces/class';
 import { toast } from 'sonner';
+import { dateFnsLocale, t } from '@/i18n';
 
 interface Props {
   turma: Turma;
@@ -119,10 +119,10 @@ const AttendanceTab = ({ turma, hubClass }: Props) => {
         students: attendanceMap[dateKey] || [],
       });
       setHasUnsavedChanges(false);
-      toast.success('Lista de presença salva com sucesso!');
+      toast.success(t('Lista de presença salva com sucesso!'));
     } catch (err) {
       console.error('Erro ao salvar chamada remota:', err);
-      toast.error('Erro ao sincronizar chamada com o servidor.');
+      toast.error(t('Erro ao sincronizar chamada com o servidor.'));
     } finally {
       setIsSaving(false);
     }
@@ -150,7 +150,7 @@ const AttendanceTab = ({ turma, hubClass }: Props) => {
   // Export to professional Excel (.xlsx) using xlsx library
   const handleExportXLSX = () => {
     if (!exportStartDate || !exportEndDate) {
-      toast.error('Selecione as datas de início e fim.');
+      toast.error(t('Selecione as datas de início e fim.'));
       return;
     }
 
@@ -158,12 +158,12 @@ const AttendanceTab = ({ turma, hubClass }: Props) => {
     const end = startOfDay(new Date(exportEndDate));
 
     if (start > end) {
-      toast.error('A data inicial não pode ser posterior à data final.');
+      toast.error(t('A data inicial não pode ser posterior à data final.'));
       return;
     }
 
     if (differenceInMonths(end, start) > 6) {
-      toast.warning('O limite máximo para exportação do relatório é de 6 meses.');
+      toast.warning(t('O limite máximo para exportação do relatório é de 6 meses.'));
       return;
     }
 
@@ -171,21 +171,21 @@ const AttendanceTab = ({ turma, hubClass }: Props) => {
     const daysInterval = eachDayOfInterval({ start, end }).filter((day) => !isWeekend(day));
 
     if (daysInterval.length === 0) {
-      toast.warning('Nenhum dia útil encontrado no período selecionado.');
+      toast.warning(t('Nenhum dia útil encontrado no período selecionado.'));
       return;
     }
 
     // 2. Header: ['Data', Aluno 1, Aluno 2, ...]
-    const header = ['Data', ...studentsList.map((s: any) => s.name || s.display_name || 'Aluno')];
+    const header = [t('Data'), ...studentsList.map((s: any) => s.name || s.display_name || t('Aluno'))];
 
     // 3. Matrix rows: ['dd/MM/yyyy', 'P' | 'F', ...]
     const rows = daysInterval.map((day) => {
       const currentKey = format(day, 'yyyy-MM-dd');
       const presentInThisDay = attendanceMap[currentKey] || [];
-      const rowData = [format(day, 'dd/MM/yyyy')];
+      const rowData = [format(day, t('dd/MM/yyyy'))];
 
       studentsList.forEach((s: any) => {
-        rowData.push(presentInThisDay.includes(s.id) ? 'P' : 'F');
+        rowData.push(presentInThisDay.includes(s.id) ? 'P' : t('F'));
       });
 
       return rowData;
@@ -194,7 +194,7 @@ const AttendanceTab = ({ turma, hubClass }: Props) => {
     // 4. Generate Workbook
     const worksheet = XLSX.utils.aoa_to_sheet([header, ...rows]);
     const workbook = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(workbook, worksheet, 'Chamada');
+    XLSX.utils.book_append_sheet(workbook, worksheet, t('Chamada'));
 
     // Auto-fit column widths
     const colWidths = header.map((h) => ({ wch: Math.max(h.length + 4, 12) }));
@@ -202,10 +202,10 @@ const AttendanceTab = ({ turma, hubClass }: Props) => {
 
     // 5. Save file
     const safeName = (turma.name || 'Turma').replace(/[\s/\\?%*:|"<>]/g, '_');
-    XLSX.writeFile(workbook, `Chamada_${safeName}_Relatorio.xlsx`);
+    XLSX.writeFile(workbook, t('Chamada_{0}_Relatorio.xlsx', safeName));
 
     setExportOpen(false);
-    toast.success('Planilha Excel (.xlsx) gerada com sucesso!');
+    toast.success(t('Planilha Excel (.xlsx) gerada com sucesso!'));
   };
 
   return (
@@ -215,7 +215,7 @@ const AttendanceTab = ({ turma, hubClass }: Props) => {
         <div className="p-4 rounded-2xl border border-border/70 bg-card shadow-sm flex items-center justify-between">
           <div>
             <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-              Turma
+              {t('Turma')}
             </p>
             <p className="text-xl font-extrabold text-foreground mt-1 truncate max-w-[180px]">
               {turma.name}
@@ -229,7 +229,7 @@ const AttendanceTab = ({ turma, hubClass }: Props) => {
         <div className="p-4 rounded-2xl border border-border/70 bg-card shadow-sm flex items-center justify-between">
           <div>
             <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-              Total Alunos
+              {t('Total Alunos')}
             </p>
             <p className="text-2xl font-extrabold text-foreground mt-1">{totalStudents}</p>
           </div>
@@ -241,7 +241,7 @@ const AttendanceTab = ({ turma, hubClass }: Props) => {
         <div className="p-4 rounded-2xl border border-border/70 bg-card shadow-sm flex items-center justify-between">
           <div>
             <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-              Presença
+              {t('Presença')}
             </p>
             <p className="text-2xl font-extrabold text-foreground mt-1">{attendancePercent}%</p>
           </div>
@@ -253,7 +253,7 @@ const AttendanceTab = ({ turma, hubClass }: Props) => {
         <div className="p-4 rounded-2xl border border-border/70 bg-card shadow-sm flex items-center justify-between">
           <div>
             <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-              Presentes Agora
+              {t('Presentes Agora')}
             </p>
             <p className="text-2xl font-extrabold text-primary mt-1">{presentIds.length}</p>
           </div>
@@ -274,7 +274,7 @@ const AttendanceTab = ({ turma, hubClass }: Props) => {
                 className="flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-border bg-card hover:bg-accent text-sm font-semibold text-foreground shadow-sm transition-colors"
               >
                 <CalendarIcon className="w-4 h-4 text-primary" />
-                <span>{format(selectedDate, "dd 'de' MMMM", { locale: ptBR })}</span>
+                <span>{format(selectedDate, t("dd 'de' MMMM"), { locale: dateFnsLocale })}</span>
               </button>
             </PopoverTrigger>
             <PopoverContent className="w-auto p-0 rounded-2xl shadow-2xl border border-border" align="start">
@@ -288,11 +288,11 @@ const AttendanceTab = ({ turma, hubClass }: Props) => {
                   }
                 }}
                 disabled={(date) => isWeekend(date) || isAfter(startOfDay(date), today)}
-                locale={ptBR}
+                locale={dateFnsLocale}
                 formatters={{
-                  formatWeekdayName: (day) => format(day, 'EEEEE', { locale: ptBR }).toUpperCase(),
+                  formatWeekdayName: (day) => format(day, 'EEEEE', { locale: dateFnsLocale }).toUpperCase(),
                   formatCaption: (month) => {
-                    const label = format(month, 'LLLL yyyy', { locale: ptBR });
+                    const label = format(month, 'LLLL yyyy', { locale: dateFnsLocale });
                     return label.charAt(0).toUpperCase() + label.slice(1);
                   },
                 }}
@@ -306,7 +306,7 @@ const AttendanceTab = ({ turma, hubClass }: Props) => {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <input
               type="text"
-              placeholder="Buscar aluno..."
+              placeholder={t('Buscar aluno...')}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="w-full pl-9 pr-4 py-2 rounded-xl border border-border/80 bg-background text-xs font-medium focus:outline-none focus:border-primary"
@@ -330,7 +330,7 @@ const AttendanceTab = ({ turma, hubClass }: Props) => {
             ) : (
               <Save className="w-4 h-4" />
             )}
-            <span>Salvar Chamada</span>
+            <span>{t('Salvar Chamada')}</span>
           </button>
 
           <button
@@ -339,7 +339,7 @@ const AttendanceTab = ({ turma, hubClass }: Props) => {
             className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border/80 bg-card hover:bg-accent/60 text-foreground font-bold text-xs shadow-sm transition-colors"
           >
             <FileSpreadsheet className="w-4 h-4 text-emerald-600" />
-            <span>Relatório XLSX</span>
+            <span>{t('Relatório XLSX')}</span>
           </button>
         </div>
       </div>
@@ -348,9 +348,9 @@ const AttendanceTab = ({ turma, hubClass }: Props) => {
       <div className="rounded-2xl border border-border/70 bg-card shadow-sm overflow-hidden">
         <div className="p-4 border-b border-border/50 bg-muted/20 flex items-center justify-between text-xs font-bold text-muted-foreground">
           <div className="w-12 text-center">#</div>
-          <div className="flex-1">Aluno</div>
-          <div className="w-32 text-center">Último Acesso</div>
-          <div className="w-28 text-right pr-4">Presença</div>
+          <div className="flex-1">{t('Aluno')}</div>
+          <div className="w-32 text-center">{t('Último Acesso')}</div>
+          <div className="w-28 text-right pr-4">{t('Presença')}</div>
         </div>
 
         <div className="divide-y divide-border/40">
@@ -359,7 +359,7 @@ const AttendanceTab = ({ turma, hubClass }: Props) => {
             const lastAccessRaw = student.metadata?.last_access || student.lastAccess;
             const lastAccessFormatted = lastAccessRaw
               ? !isNaN(new Date(lastAccessRaw).getTime())
-                ? format(new Date(lastAccessRaw), 'dd/MM/yy')
+                ? format(new Date(lastAccessRaw), t('dd/MM/yy'))
                 : lastAccessRaw
               : '-';
 
@@ -405,7 +405,7 @@ const AttendanceTab = ({ turma, hubClass }: Props) => {
                       isPresent ? 'text-primary' : 'text-muted-foreground/60'
                     }`}
                   >
-                    {isPresent ? 'Presente' : 'Ausente'}
+                    {isPresent ? t('Presente') : t('Ausente')}
                   </span>
                   <Switch
                     checked={isPresent}
@@ -418,7 +418,7 @@ const AttendanceTab = ({ turma, hubClass }: Props) => {
 
           {filteredStudents.length === 0 && (
             <div className="p-12 text-center text-muted-foreground italic text-sm">
-              Nenhum aluno encontrado.
+              {t('Nenhum aluno encontrado.')}
             </div>
           )}
         </div>
@@ -433,9 +433,9 @@ const AttendanceTab = ({ turma, hubClass }: Props) => {
                 <FileSpreadsheet className="w-5 h-5" />
               </div>
               <div>
-                <DialogTitle>Relatório de Frequência</DialogTitle>
+                <DialogTitle>{t('Relatório de Frequência')}</DialogTitle>
                 <DialogDescription>
-                  Gere a planilha Excel (.xlsx) com a frequência diária dos alunos
+                  {t('Gere a planilha Excel (.xlsx) com a frequência diária dos alunos')}
                 </DialogDescription>
               </div>
             </div>
@@ -443,7 +443,7 @@ const AttendanceTab = ({ turma, hubClass }: Props) => {
 
           <div className="space-y-4 py-2">
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-foreground">Data Inicial</label>
+              <label className="text-xs font-bold text-foreground">{t('Data Inicial')}</label>
               <input
                 type="date"
                 value={exportStartDate}
@@ -453,7 +453,7 @@ const AttendanceTab = ({ turma, hubClass }: Props) => {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-foreground">Data Final</label>
+              <label className="text-xs font-bold text-foreground">{t('Data Final')}</label>
               <input
                 type="date"
                 value={exportEndDate}
@@ -463,7 +463,7 @@ const AttendanceTab = ({ turma, hubClass }: Props) => {
             </div>
 
             <p className="text-[11px] text-muted-foreground leading-relaxed">
-              * Apenas dias úteis serão incluídos na planilha. O intervalo máximo permitido é de 6 meses.
+              {t('* Apenas dias úteis serão incluídos na planilha. O intervalo máximo permitido é de 6 meses.')}
             </p>
           </div>
 
@@ -473,7 +473,7 @@ const AttendanceTab = ({ turma, hubClass }: Props) => {
               onClick={() => setExportOpen(false)}
               className="px-4 py-2 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-accent"
             >
-              Cancelar
+              {t('Cancelar')}
             </button>
             <button
               type="button"
@@ -481,7 +481,7 @@ const AttendanceTab = ({ turma, hubClass }: Props) => {
               className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm shadow-md hover:brightness-105"
             >
               <Download className="w-4 h-4" />
-              Gerar Excel (.xlsx)
+              {t('Gerar Excel (.xlsx)')}
             </button>
           </DialogFooter>
         </DialogContent>

@@ -50,6 +50,7 @@ const common: Record<string, string> = {
   'CURSOS': 'COURSES',
   'COMUNIDADE': 'COMMUNITY',
   'Sair': 'Log out',
+  'Fechar': 'Close',
 
   // App shell
   'Carregando plataforma PiCode...': 'Loading the PiCode platform...',
@@ -78,15 +79,17 @@ const common: Record<string, string> = {
   'Descrição': 'Description',
   'Descrição (opcional)': 'Description (optional)',
   'Pendente': 'Pending',
+  'Em execução': 'In progress',
   'Aprovado': 'Approved',
   'Recusado': 'Declined',
   'Em Execução': 'In Progress',
-  'Em execução': 'In progress',
   'Pausado': 'Paused',
   'Finalizado': 'Finished',
   'Não Iniciado': 'Not Started',
 
   // Date formats
+  'dd/MM/yyyy': 'MM/dd/yyyy',
+  'dd/MM/yy': 'MM/dd/yy',
   'dd/MM/yyyy HH:mm': 'MM/dd/yyyy HH:mm',
   'dd/MM/yy HH:mm': 'MM/dd/yy HH:mm',
 };

@@ -64,6 +64,7 @@ import {
 } from '@/components/ui/dialog';
 import CreateGroupDialog from './CreateGroupDialog';
 import { toast } from 'sonner';
+import { locale, t as tr } from '@/i18n';
 
 interface Props {
   project?: any;
@@ -186,7 +187,7 @@ const ProjectDetailView = ({ onBack }: Props) => {
     if (!newTool.trim() || !project) return;
     const currentTools = project.metadata?.tools || [];
     if (currentTools.includes(newTool.trim())) {
-      toast.error('Este material já foi adicionado.');
+      toast.error(tr('Este material já foi adicionado.'));
       return;
     }
     setProject({
@@ -274,10 +275,10 @@ const ProjectDetailView = ({ onBack }: Props) => {
         setProject(merged);
         setSavedProject(merged);
         setFiles([]);
-        toast.success('Projeto salvo com sucesso!');
+        toast.success(tr('Projeto salvo com sucesso!'));
       } catch (err) {
         console.error('Erro ao salvar projeto:', err);
-        toast.error('Ocorreu um erro ao salvar o projeto. Tente novamente.');
+        toast.error(tr('Ocorreu um erro ao salvar o projeto. Tente novamente.'));
       } finally {
         setIsSaving(false);
       }
@@ -297,10 +298,10 @@ const ProjectDetailView = ({ onBack }: Props) => {
       setProject((p) => (p ? { ...p, annotations: [annotation, ...(p.annotations || [])] } : p));
       setSavedProject((p) => (p ? { ...p, annotations: [annotation, ...(p.annotations || [])] } : p));
       setNoteText('');
-      toast.success('Anotação adicionada com sucesso!');
+      toast.success(tr('Anotação adicionada com sucesso!'));
     } catch (err) {
       console.error('Erro ao adicionar anotação:', err);
-      toast.error('Erro ao adicionar anotação.');
+      toast.error(tr('Erro ao adicionar anotação.'));
     } finally {
       setIsAddingNote(false);
     }
@@ -316,10 +317,10 @@ const ProjectDetailView = ({ onBack }: Props) => {
       setSavedProject((p) =>
         p ? { ...p, annotations: p.annotations.filter((a) => a.id !== annotationToDelete) } : p
       );
-      toast.success('Anotação excluída!');
+      toast.success(tr('Anotação excluída!'));
     } catch (err) {
       console.error('Erro ao remover anotação:', err);
-      toast.error('Erro ao remover anotação.');
+      toast.error(tr('Erro ao remover anotação.'));
     } finally {
       setAnnotationToDelete(null);
     }
@@ -334,7 +335,7 @@ const ProjectDetailView = ({ onBack }: Props) => {
       setGroupDialogOpen(true);
     } catch (err) {
       console.error('Erro ao listar alunos disponíveis para o grupo:', err);
-      toast.error('Erro ao buscar alunos da turma.');
+      toast.error(tr('Erro ao buscar alunos da turma.'));
     }
   };
 
@@ -367,10 +368,10 @@ const ProjectDetailView = ({ onBack }: Props) => {
       });
       setProject((p) => (p ? { ...p, groups: [newGroup, ...(p.groups || [])] } : p));
       setSavedProject((p) => (p ? { ...p, groups: [newGroup, ...(p.groups || [])] } : p));
-      toast.success('Grupo cadastrado com sucesso!');
+      toast.success(tr('Grupo cadastrado com sucesso!'));
     } catch (err) {
       console.error('Erro ao adicionar grupo ao projeto:', err);
-      toast.error('Erro ao cadastrar grupo.');
+      toast.error(tr('Erro ao cadastrar grupo.'));
     }
   };
 
@@ -390,17 +391,17 @@ const ProjectDetailView = ({ onBack }: Props) => {
               }
             : p
         );
-        toast.success(`Grupo "${group.display_name}" aprovado!`);
+        toast.success(tr('Grupo "{0}" aprovado!', group.display_name));
       } else {
         await removeGroup(group.id);
         setProject((p) =>
           p ? { ...p, groups: p.groups.filter((g) => g.id !== group.id) } : p
         );
-        toast.success(`Grupo "${group.display_name}" recusado!`);
+        toast.success(tr('Grupo "{0}" recusado!', group.display_name));
       }
     } catch (err) {
       console.error('Erro ao gerenciar grupo pendente:', err);
-      toast.error('Erro ao atualizar grupo.');
+      toast.error(tr('Erro ao atualizar grupo.'));
     } finally {
       setPendingGroupAction(null);
     }
@@ -413,10 +414,10 @@ const ProjectDetailView = ({ onBack }: Props) => {
       await removeGroup(id);
       setProject((p) => (p ? { ...p, groups: p.groups.filter((g) => g.id !== id) } : p));
       setSavedProject((p) => (p ? { ...p, groups: p.groups.filter((g) => g.id !== id) } : p));
-      toast.success('Grupo excluído');
+      toast.success(tr('Grupo excluído'));
     } catch (err) {
       console.error('Erro ao excluir grupo:', err);
-      toast.error('Erro ao excluir grupo.');
+      toast.error(tr('Erro ao excluir grupo.'));
     } finally {
       setGroupToRemove(null);
     }
@@ -427,7 +428,7 @@ const ProjectDetailView = ({ onBack }: Props) => {
     const selected = e.target.files;
     if (!selected || selected.length === 0) return;
     setFiles((prev) => [...prev, ...Array.from(selected)]);
-    toast.info('Foto selecionada! Lembre-se de clicar em "Salvar" no topo da página.');
+    toast.info(tr('Foto selecionada! Lembre-se de clicar em "Salvar" no topo da página.'));
   };
 
   const handleRemoveLocalFile = (index: number) => {
@@ -624,7 +625,7 @@ const ProjectDetailView = ({ onBack }: Props) => {
     return (
       <div className="flex flex-col items-center justify-center py-24 gap-3">
         <Loader2 className="w-8 h-8 text-primary animate-spin" />
-        <p className="text-sm text-muted-foreground font-semibold">Carregando dados do projeto...</p>
+        <p className="text-sm text-muted-foreground font-semibold">{tr('Carregando dados do projeto...')}</p>
       </div>
     );
   }
@@ -632,12 +633,12 @@ const ProjectDetailView = ({ onBack }: Props) => {
   if (!project) {
     return (
       <div className="glass-card p-12 text-center rounded-2xl border border-border bg-card space-y-4">
-        <p className="text-muted-foreground font-semibold">Projeto não encontrado.</p>
+        <p className="text-muted-foreground font-semibold">{tr('Projeto não encontrado.')}</p>
         <button
           onClick={handleBack}
           className="px-5 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-bold shadow-md hover:brightness-105"
         >
-          Voltar
+          {tr('Voltar')}
         </button>
       </div>
     );
@@ -668,7 +669,7 @@ const ProjectDetailView = ({ onBack }: Props) => {
           <button
             onClick={handleBack}
             className="p-2.5 rounded-xl border border-border/70 bg-card hover:bg-accent text-foreground transition-colors shrink-0"
-            title="Voltar"
+            title={tr('Voltar')}
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
@@ -677,8 +678,8 @@ const ProjectDetailView = ({ onBack }: Props) => {
               {project.title}
             </h1>
             <p className="text-xs text-muted-foreground mt-0.5">
-              {project.hub_class?.display_name || 'Turma'} • Criado em{' '}
-              {project.created_at ? new Date(project.created_at).toLocaleDateString('pt-BR') : '—'}
+              {project.hub_class?.display_name || tr('Turma')} {tr('• Criado em')}{' '}
+              {project.created_at ? new Date(project.created_at).toLocaleDateString(locale) : '—'}
             </p>
           </div>
         </div>
@@ -697,12 +698,12 @@ const ProjectDetailView = ({ onBack }: Props) => {
             {isSaving ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
-                <span>Salvando...</span>
+                <span>{tr('Salvando...')}</span>
               </>
             ) : (
               <>
                 <Save className="w-4 h-4" />
-                <span>Salvar Projeto</span>
+                <span>{tr('Salvar Projeto')}</span>
               </>
             )}
           </button>
@@ -719,18 +720,18 @@ const ProjectDetailView = ({ onBack }: Props) => {
                 <div className="w-8 h-8 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
                   <FileText className="w-4 h-4" />
                 </div>
-                <h3 className="font-bold text-foreground text-base">Sobre o Projeto</h3>
+                <h3 className="font-bold text-foreground text-base">{tr('Sobre o Projeto')}</h3>
               </div>
               {isFactoryProject && (
                 <span className="text-[11px] font-semibold text-muted-foreground bg-muted/50 px-2.5 py-1 rounded-full">
-                  Projeto PiCode (Bloqueado para edição de título)
+                  {tr('Projeto PiCode (Bloqueado para edição de título)')}
                 </span>
               )}
             </div>
 
             <div className="space-y-3">
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-foreground">Título do Projeto</label>
+                <label className="text-xs font-bold text-foreground">{tr('Título do Projeto')}</label>
                 <Input
                   disabled={!canEdit || isFactoryProject}
                   value={project.title}
@@ -740,7 +741,7 @@ const ProjectDetailView = ({ onBack }: Props) => {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-foreground">Objetivo Pedagógico / Descrição</label>
+                <label className="text-xs font-bold text-foreground">{tr('Objetivo Pedagógico / Descrição')}</label>
                 <Textarea
                   disabled={!canEdit || isFactoryProject}
                   value={project.description || ''}
@@ -760,21 +761,21 @@ const ProjectDetailView = ({ onBack }: Props) => {
                   <Wrench className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-foreground text-base">Materiais e Ferramentas</h3>
+                  <h3 className="font-bold text-foreground text-base">{tr('Materiais e Ferramentas')}</h3>
                   <p className="text-xs text-muted-foreground">
-                    Recursos e componentes necessários para a execução deste projeto
+                    {tr('Recursos e componentes necessários para a execução deste projeto')}
                   </p>
                 </div>
               </div>
               <span className="text-xs font-semibold text-muted-foreground bg-muted/40 px-2.5 py-1 rounded-full">
-                {(project.metadata?.tools || []).length} {(project.metadata?.tools || []).length === 1 ? 'item' : 'itens'}
+                {(project.metadata?.tools || []).length} {(project.metadata?.tools || []).length === 1 ? tr('item') : tr('itens')}
               </span>
             </div>
 
             {canEdit && (
               <div className="flex items-center gap-2">
                 <Input
-                  placeholder="Adicionar novo material ou ferramenta..."
+                  placeholder={tr('Adicionar novo material ou ferramenta...')}
                   value={newTool}
                   onChange={(e) => setNewTool(e.target.value)}
                   onKeyDown={(e) => {
@@ -790,7 +791,7 @@ const ProjectDetailView = ({ onBack }: Props) => {
                   onClick={handleAddTool}
                   disabled={!newTool.trim()}
                   className="w-10 h-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center shadow-md hover:brightness-105 transition-all disabled:opacity-50 shrink-0"
-                  title="Adicionar material"
+                  title={tr('Adicionar material')}
                 >
                   <Plus className="w-4 h-4" />
                 </button>
@@ -809,7 +810,7 @@ const ProjectDetailView = ({ onBack }: Props) => {
                       type="button"
                       onClick={() => handleRemoveTool(tool)}
                       className="text-muted-foreground/50 hover:text-destructive p-1 rounded-lg transition-colors"
-                      title="Remover material"
+                      title={tr('Remover material')}
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -819,7 +820,7 @@ const ProjectDetailView = ({ onBack }: Props) => {
 
               {(project.metadata?.tools || []).length === 0 && (
                 <p className="text-xs text-muted-foreground italic text-center py-6">
-                  Nenhum material cadastrado para este projeto.
+                  {tr('Nenhum material cadastrado para este projeto.')}
                 </p>
               )}
             </div>
@@ -834,9 +835,9 @@ const ProjectDetailView = ({ onBack }: Props) => {
                     <CheckSquare className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-foreground text-base">Atividades do Livro</h3>
+                    <h3 className="font-bold text-foreground text-base">{tr('Atividades do Livro')}</h3>
                     <p className="text-xs text-muted-foreground">
-                      Conclua as atividades e recompense os alunos com moedas digitais
+                      {tr('Conclua as atividades e recompense os alunos com moedas digitais')}
                     </p>
                   </div>
                 </div>
@@ -852,7 +853,7 @@ const ProjectDetailView = ({ onBack }: Props) => {
                   }`}
                 >
                   <Coins className="w-4 h-4" />
-                  Concluir Atividades ({targetRewards.length})
+                  {tr('Concluir Atividades (')}{targetRewards.length})
                 </button>
               </div>
 
@@ -878,11 +879,11 @@ const ProjectDetailView = ({ onBack }: Props) => {
                             className="w-2 h-6 rounded-full"
                             style={{ backgroundColor: firstColor }}
                           />
-                          <span className="font-bold text-sm text-foreground">{parent}</span>
+                          <span className="font-bold text-sm text-foreground">{parent === 'Geral' ? tr('Geral') : parent}</span>
                         </div>
                         <div className="flex items-center gap-3">
                           <span className="text-xs font-semibold text-muted-foreground">
-                            {finishedCount}/{parentSteps.length} concluídas
+                            {finishedCount}/{parentSteps.length} {tr('concluídas')}
                           </span>
                           {isExpanded ? (
                             <ChevronUp className="w-4 h-4 text-muted-foreground" />
@@ -971,8 +972,8 @@ const ProjectDetailView = ({ onBack }: Props) => {
                   <Users className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-foreground text-base">Grupos do Projeto</h3>
-                  <p className="text-xs text-muted-foreground">Equipes formadas para este projeto</p>
+                  <h3 className="font-bold text-foreground text-base">{tr('Grupos do Projeto')}</h3>
+                  <p className="text-xs text-muted-foreground">{tr('Equipes formadas para este projeto')}</p>
                 </div>
               </div>
 
@@ -983,7 +984,7 @@ const ProjectDetailView = ({ onBack }: Props) => {
                   className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-bold shadow-md hover:brightness-105 transition-all"
                 >
                   <Plus className="w-3.5 h-3.5" />
-                  Cadastrar grupo
+                  {tr('Cadastrar grupo')}
                 </button>
               )}
             </div>
@@ -1020,7 +1021,7 @@ const ProjectDetailView = ({ onBack }: Props) => {
                         </h4>
                         {isPending && (
                           <span className="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300">
-                            Pendente
+                            {tr('Pendente')}
                           </span>
                         )}
                       </div>
@@ -1045,7 +1046,7 @@ const ProjectDetailView = ({ onBack }: Props) => {
                           </div>
                         )}
                         <p className="text-xs text-muted-foreground whitespace-nowrap">
-                          {group.students?.length || 0} membros
+                          {group.students?.length || 0} {tr('membros')}
                         </p>
                       </div>
                     </div>
@@ -1058,14 +1059,14 @@ const ProjectDetailView = ({ onBack }: Props) => {
                           onClick={() => setPendingGroupAction({ group, accept: true })}
                           className="flex-1 min-h-10 px-3.5 rounded-xl bg-emerald-500 text-white font-bold text-xs hover:brightness-105"
                         >
-                          Aprovar
+                          {tr('Aprovar')}
                         </button>
                         <button
                           type="button"
                           onClick={() => setPendingGroupAction({ group, accept: false })}
                           className="flex-1 min-h-10 px-3.5 rounded-xl bg-destructive text-destructive-foreground font-bold text-xs hover:brightness-105"
                         >
-                          Recusar
+                          {tr('Recusar')}
                         </button>
                       </div>
                     )}
@@ -1073,8 +1074,8 @@ const ProjectDetailView = ({ onBack }: Props) => {
                     {!isPending && canEdit && (
                       <button
                         type="button"
-                        title="Excluir grupo"
-                        aria-label={`Excluir grupo ${group.display_name}`}
+                        title={tr('Excluir grupo')}
+                        aria-label={tr('Excluir grupo {0}', group.display_name)}
                         onClick={(e) => {
                           e.stopPropagation();
                           setGroupToRemove(group);
@@ -1094,7 +1095,7 @@ const ProjectDetailView = ({ onBack }: Props) => {
 
               {(project.groups || []).length === 0 && (
                 <p className="text-xs text-muted-foreground italic text-center py-6">
-                  Nenhum grupo cadastrado neste projeto ainda.
+                  {tr('Nenhum grupo cadastrado neste projeto ainda.')}
                 </p>
               )}
             </div>
@@ -1110,7 +1111,7 @@ const ProjectDetailView = ({ onBack }: Props) => {
                 <div className="w-8 h-8 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-500">
                   <BookOpen className="w-4 h-4" />
                 </div>
-                <h3 className="font-bold text-foreground text-base">Habilidades BNCC</h3>
+                <h3 className="font-bold text-foreground text-base">{tr('Habilidades BNCC')}</h3>
               </div>
 
               {canEdit && !isFactoryProject && (
@@ -1118,7 +1119,7 @@ const ProjectDetailView = ({ onBack }: Props) => {
                   type="button"
                   onClick={() => setShowBnccModal(true)}
                   className="p-2 rounded-lg bg-accent/60 hover:bg-accent text-foreground transition-colors"
-                  title="Editar habilidades BNCC"
+                  title={tr('Editar habilidades BNCC')}
                 >
                   <Edit2 className="w-4 h-4" />
                 </button>
@@ -1138,7 +1139,7 @@ const ProjectDetailView = ({ onBack }: Props) => {
                       {bnccTag}
                     </span>
                     <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2">
-                      {skill ? `${skill.title} - ${skill.description}` : 'Habilidade BNCC'}
+                      {skill ? `${skill.title} - ${skill.description}` : tr('Habilidade BNCC')}
                     </p>
                   </div>
                 );
@@ -1146,7 +1147,7 @@ const ProjectDetailView = ({ onBack }: Props) => {
 
               {(project.metadata?.bncc || []).length === 0 && (
                 <p className="text-xs text-muted-foreground italic text-center py-6">
-                  Nenhuma habilidade BNCC selecionada.
+                  {tr('Nenhuma habilidade BNCC selecionada.')}
                 </p>
               )}
             </div>
@@ -1159,7 +1160,7 @@ const ProjectDetailView = ({ onBack }: Props) => {
                 <div className="w-8 h-8 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-500">
                   <ImagePlus className="w-4 h-4" />
                 </div>
-                <h3 className="font-bold text-foreground text-base">Fotos do Projeto</h3>
+                <h3 className="font-bold text-foreground text-base">{tr('Fotos do Projeto')}</h3>
               </div>
 
               {canEdit && (
@@ -1176,7 +1177,7 @@ const ProjectDetailView = ({ onBack }: Props) => {
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
                     className="p-2 rounded-lg bg-accent/60 hover:bg-accent text-foreground transition-colors"
-                    title="Adicionar fotos"
+                    title={tr('Adicionar fotos')}
                   >
                     <Plus className="w-4 h-4" />
                   </button>
@@ -1186,7 +1187,7 @@ const ProjectDetailView = ({ onBack }: Props) => {
 
             {files.length > 0 && (
               <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-700 dark:text-amber-300 font-medium">
-                {files.length} nova(s) foto(s) pendente(s). Lembre-se de clicar em <strong>Salvar Projeto</strong> no topo da página.
+                {files.length} {tr('nova(s) foto(s) pendente(s). Lembre-se de clicar em')} <strong>{tr('Salvar Projeto')}</strong> {tr('no topo da página.')}
               </div>
             )}
 
@@ -1200,7 +1201,7 @@ const ProjectDetailView = ({ onBack }: Props) => {
                 >
                   <img
                     src={`https://hub-files-hml.s3.amazonaws.com/${path}`}
-                    alt="Foto do projeto"
+                    alt={tr('Foto do projeto')}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                     onError={(e) => {
                       (e.target as HTMLElement).style.display = 'none';
@@ -1250,7 +1251,7 @@ const ProjectDetailView = ({ onBack }: Props) => {
 
               {(project.metadata?.attachments || []).length === 0 && files.length === 0 && (
                 <div className="col-span-3 text-xs text-muted-foreground italic text-center py-8">
-                  Nenhuma foto anexada ao projeto.
+                  {tr('Nenhuma foto anexada ao projeto.')}
                 </div>
               )}
             </div>
@@ -1262,13 +1263,13 @@ const ProjectDetailView = ({ onBack }: Props) => {
               <div className="w-8 h-8 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-500">
                 <MessageSquare className="w-4 h-4" />
               </div>
-              <h3 className="font-bold text-foreground text-base">Anotações do Professor</h3>
+              <h3 className="font-bold text-foreground text-base">{tr('Anotações do Professor')}</h3>
             </div>
 
             {canEdit && (
               <div className="space-y-2">
                 <Textarea
-                  placeholder="Escreva uma anotação pedagógica sobre o projeto..."
+                  placeholder={tr('Escreva uma anotação pedagógica sobre o projeto...')}
                   value={noteText}
                   onChange={(e) => setNoteText(e.target.value)}
                   rows={2}
@@ -1286,7 +1287,7 @@ const ProjectDetailView = ({ onBack }: Props) => {
                     ) : (
                       <Send className="w-3.5 h-3.5" />
                     )}
-                    <span>Enviar</span>
+                    <span>{tr('Enviar')}</span>
                   </button>
                 </div>
               </div>
@@ -1305,10 +1306,10 @@ const ProjectDetailView = ({ onBack }: Props) => {
                       </div>
                       <div>
                         <span className="text-xs font-bold text-foreground block">
-                          {ann.user?.name || 'Professor'}
+                          {ann.user?.name || tr('Professor')}
                         </span>
                         <span className="text-[10px] text-muted-foreground">
-                          @{ann.user?.username || 'educador'}
+                          @{ann.user?.username || tr('educador')}
                         </span>
                       </div>
                     </div>
@@ -1316,7 +1317,7 @@ const ProjectDetailView = ({ onBack }: Props) => {
                     <div className="flex items-center gap-2">
                       <span className="text-[10px] text-muted-foreground font-mono">
                         {ann.created_at
-                          ? new Date(ann.created_at).toLocaleDateString('pt-BR', {
+                          ? new Date(ann.created_at).toLocaleDateString(locale, {
                               day: '2-digit',
                               month: '2-digit',
                               hour: '2-digit',
@@ -1344,7 +1345,7 @@ const ProjectDetailView = ({ onBack }: Props) => {
 
               {(project.annotations || []).length === 0 && (
                 <p className="text-xs text-muted-foreground italic text-center py-6">
-                  Nenhuma anotação registrada ainda.
+                  {tr('Nenhuma anotação registrada ainda.')}
                 </p>
               )}
             </div>
@@ -1356,16 +1357,16 @@ const ProjectDetailView = ({ onBack }: Props) => {
       <Dialog open={showBnccModal} onOpenChange={setShowBnccModal}>
         <DialogContent className="sm:max-w-3xl max-h-[85vh] flex flex-col p-6">
           <DialogHeader>
-            <DialogTitle>Habilidades BNCC</DialogTitle>
+            <DialogTitle>{tr('Habilidades BNCC')}</DialogTitle>
             <DialogDescription>
-              Selecione as habilidades que o projeto desenvolve
+              {tr('Selecione as habilidades que o projeto desenvolve')}
             </DialogDescription>
           </DialogHeader>
 
           <div className="relative my-3">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <Input
-              placeholder="Buscar por código (ex: EF06CI01) ou palavras-chave..."
+              placeholder={tr('Buscar por código (ex: EF06CI01) ou palavras-chave...')}
               value={bnccSearch}
               onChange={(e) => setBnccSearch(e.target.value)}
               className="pl-9 rounded-xl"
@@ -1423,7 +1424,7 @@ const ProjectDetailView = ({ onBack }: Props) => {
               onClick={() => setShowBnccModal(false)}
               className="px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-bold text-sm shadow-md"
             >
-              Confirmar
+              {tr('Confirmar')}
             </button>
           </DialogFooter>
         </DialogContent>
@@ -1436,9 +1437,9 @@ const ProjectDetailView = ({ onBack }: Props) => {
       >
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Alunos Ausentes</DialogTitle>
+            <DialogTitle>{tr('Alunos Ausentes')}</DialogTitle>
             <DialogDescription>
-              Marque os alunos que faltaram. Eles não receberão cashback desta atividade.
+              {tr('Marque os alunos que faltaram. Eles não receberão cashback desta atividade.')}
             </DialogDescription>
           </DialogHeader>
 
@@ -1480,14 +1481,14 @@ const ProjectDetailView = ({ onBack }: Props) => {
               onClick={() => setActivityModalStep('hidden')}
               className="px-4 py-2 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-accent"
             >
-              Cancelar
+              {tr('Cancelar')}
             </button>
             <button
               type="button"
               onClick={() => setActivityModalStep('taxed_students')}
               className="px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-bold text-sm shadow-md"
             >
-              Avançar
+              {tr('Avançar')}
             </button>
           </DialogFooter>
         </DialogContent>
@@ -1500,9 +1501,9 @@ const ProjectDetailView = ({ onBack }: Props) => {
       >
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Imposto de Comportamento</DialogTitle>
+            <DialogTitle>{tr('Imposto de Comportamento')}</DialogTitle>
             <DialogDescription>
-              Defina o desconto (%) no cashback por mau comportamento (0 a 100%).
+              {tr('Defina o desconto (%) no cashback por mau comportamento (0 a 100%).')}
             </DialogDescription>
           </DialogHeader>
 
@@ -1540,14 +1541,14 @@ const ProjectDetailView = ({ onBack }: Props) => {
               onClick={() => setActivityModalStep('missing_students')}
               className="px-4 py-2 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-accent"
             >
-              Voltar
+              {tr('Voltar')}
             </button>
             <button
               type="button"
               onClick={() => setActivityModalStep('students_rewarded')}
               className="px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-bold text-sm shadow-md"
             >
-              Avançar
+              {tr('Avançar')}
             </button>
           </DialogFooter>
         </DialogContent>
@@ -1560,9 +1561,9 @@ const ProjectDetailView = ({ onBack }: Props) => {
       >
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Resumo Cashback</DialogTitle>
+            <DialogTitle>{tr('Resumo Cashback')}</DialogTitle>
             <DialogDescription>
-              Revise os valores e clique em "Concluir" para distribuir as moedas.
+              {tr('Revise os valores e clique em "Concluir" para distribuir as moedas.')}
             </DialogDescription>
           </DialogHeader>
 
@@ -1584,7 +1585,7 @@ const ProjectDetailView = ({ onBack }: Props) => {
                         {formatShortName(student.name, true)}
                       </span>
                       {tax > 0 && (
-                        <span className="text-[10px] text-muted-foreground">Desconto: {tax}%</span>
+                        <span className="text-[10px] text-muted-foreground">{tr('Desconto:')} {tax}%</span>
                       )}
                     </div>
                     <span className="text-sm font-extrabold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
@@ -1602,14 +1603,14 @@ const ProjectDetailView = ({ onBack }: Props) => {
               onClick={() => setActivityModalStep('taxed_students')}
               className="px-4 py-2 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-accent"
             >
-              Voltar
+              {tr('Voltar')}
             </button>
             <button
               type="button"
               onClick={handleConfirmFinishActivities}
               className="px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm shadow-md hover:brightness-105"
             >
-              Concluir e Salvar
+              {tr('Concluir e Salvar')}
             </button>
           </DialogFooter>
         </DialogContent>
@@ -1622,15 +1623,15 @@ const ProjectDetailView = ({ onBack }: Props) => {
       >
         <DialogContent className="sm:max-w-lg">
           <DialogHeader>
-            <DialogTitle>Editar: {editingActivity?.title}</DialogTitle>
+            <DialogTitle>{tr('Editar:')} {editingActivity?.title}</DialogTitle>
             <DialogDescription>
-              Ajuste ausentes e taxas desta atividade concluída retroativamente.
+              {tr('Ajuste ausentes e taxas desta atividade concluída retroativamente.')}
             </DialogDescription>
           </DialogHeader>
 
           <div className="space-y-4 max-h-[60vh] overflow-y-auto pr-1">
             <div>
-              <h4 className="text-xs font-bold text-foreground mb-2">Ausentes</h4>
+              <h4 className="text-xs font-bold text-foreground mb-2">{tr('Ausentes')}</h4>
               <div className="space-y-1.5 max-h-40 overflow-y-auto pr-1">
                 {project.hub_class?.students?.map((s) => {
                   const isMissing = editingMissingStudents.includes(s.id);
@@ -1649,7 +1650,7 @@ const ProjectDetailView = ({ onBack }: Props) => {
                       }`}
                     >
                       <span>{formatShortName(s.name, true)}</span>
-                      {isMissing && <span className="text-[10px] text-rose-600">Ausente</span>}
+                      {isMissing && <span className="text-[10px] text-rose-600">{tr('Ausente')}</span>}
                     </div>
                   );
                 })}
@@ -1657,7 +1658,7 @@ const ProjectDetailView = ({ onBack }: Props) => {
             </div>
 
             <div>
-              <h4 className="text-xs font-bold text-foreground mb-2">Descontos (%)</h4>
+              <h4 className="text-xs font-bold text-foreground mb-2">{tr('Descontos (%)')}</h4>
               <div className="space-y-1.5 max-h-40 overflow-y-auto pr-1">
                 {project.hub_class?.students
                   ?.filter((s) => !editingMissingStudents.includes(s.id))
@@ -1692,14 +1693,14 @@ const ProjectDetailView = ({ onBack }: Props) => {
               onClick={() => setActivityModalStep('hidden')}
               className="px-4 py-2 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-accent"
             >
-              Cancelar
+              {tr('Cancelar')}
             </button>
             <button
               type="button"
               onClick={handleConfirmEditActivity}
               className="px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-bold text-sm shadow-md"
             >
-              Salvar Alterações
+              {tr('Salvar Alterações')}
             </button>
           </DialogFooter>
         </DialogContent>
@@ -1712,9 +1713,9 @@ const ProjectDetailView = ({ onBack }: Props) => {
       >
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Excluir anotação</DialogTitle>
+            <DialogTitle>{tr('Excluir anotação')}</DialogTitle>
             <DialogDescription>
-              Tem certeza que deseja excluir essa anotação pedagógica?
+              {tr('Tem certeza que deseja excluir essa anotação pedagógica?')}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="gap-2 sm:gap-0">
@@ -1723,14 +1724,14 @@ const ProjectDetailView = ({ onBack }: Props) => {
               onClick={() => setAnnotationToDelete(null)}
               className="px-4 py-2 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-accent"
             >
-              Cancelar
+              {tr('Cancelar')}
             </button>
             <button
               type="button"
               onClick={handleConfirmDeleteAnnotation}
               className="px-4 py-2 rounded-xl bg-destructive text-destructive-foreground font-bold text-sm shadow-sm"
             >
-              Excluir
+              {tr('Excluir')}
             </button>
           </DialogFooter>
         </DialogContent>
@@ -1744,12 +1745,12 @@ const ProjectDetailView = ({ onBack }: Props) => {
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle>
-              {pendingGroupAction?.accept ? 'Aprovar grupo' : 'Recusar grupo'}
+              {pendingGroupAction?.accept ? tr('Aprovar grupo') : tr('Recusar grupo')}
             </DialogTitle>
             <DialogDescription>
               {pendingGroupAction?.accept
-                ? `Deseja aprovar o grupo "${pendingGroupAction?.group.display_name}" para este projeto?`
-                : `Tem certeza que deseja recusar o grupo "${pendingGroupAction?.group.display_name}"?`}
+                ? tr('Deseja aprovar o grupo "{0}" para este projeto?', pendingGroupAction?.group.display_name)
+                : tr('Tem certeza que deseja recusar o grupo "{0}"?', pendingGroupAction?.group.display_name)}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="gap-2 sm:gap-0">
@@ -1758,7 +1759,7 @@ const ProjectDetailView = ({ onBack }: Props) => {
               onClick={() => setPendingGroupAction(null)}
               className="px-4 py-2 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-accent"
             >
-              Cancelar
+              {tr('Cancelar')}
             </button>
             <button
               type="button"
@@ -1769,7 +1770,7 @@ const ProjectDetailView = ({ onBack }: Props) => {
                   : 'bg-destructive text-destructive-foreground'
               }`}
             >
-              {pendingGroupAction?.accept ? 'Sim, aprovar' : 'Sim, recusar'}
+              {pendingGroupAction?.accept ? tr('Sim, aprovar') : tr('Sim, recusar')}
             </button>
           </DialogFooter>
         </DialogContent>
@@ -1779,9 +1780,9 @@ const ProjectDetailView = ({ onBack }: Props) => {
       <Dialog open={!!groupToRemove} onOpenChange={(open) => !open && setGroupToRemove(null)}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Excluir grupo</DialogTitle>
+            <DialogTitle>{tr('Excluir grupo')}</DialogTitle>
             <DialogDescription>
-              {`Excluir o grupo "${groupToRemove?.display_name}"? Essa ação não pode ser desfeita.`}
+              {tr('Excluir o grupo "{0}"? Essa ação não pode ser desfeita.', groupToRemove?.display_name)}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="gap-2 sm:gap-0">
@@ -1790,14 +1791,14 @@ const ProjectDetailView = ({ onBack }: Props) => {
               onClick={() => setGroupToRemove(null)}
               className="px-4 py-2 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-accent"
             >
-              Cancelar
+              {tr('Cancelar')}
             </button>
             <button
               type="button"
               onClick={handleConfirmRemoveGroup}
               className="px-4 py-2 rounded-xl text-sm font-bold shadow-sm bg-destructive text-destructive-foreground"
             >
-              Sim, excluir
+              {tr('Sim, excluir')}
             </button>
           </DialogFooter>
         </DialogContent>

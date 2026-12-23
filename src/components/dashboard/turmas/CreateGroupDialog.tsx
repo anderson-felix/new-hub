@@ -8,6 +8,7 @@ import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Student } from './turmasData';
 import { cn } from '@/lib/utils';
+import { t } from '@/i18n';
 
 export type GroupRole = 'lider' | 'gestor' | 'social' | 'construtor' | null;
 
@@ -24,10 +25,10 @@ interface Props {
 }
 
 const ROLE_OPTIONS: { value: Exclude<GroupRole, null>; label: string; shortLabel: string; icon: typeof Crown; color: string; max: number }[] = [
-  { value: 'lider', label: 'Líder de Grupo', shortLabel: 'Líder', icon: Crown, color: 'hsl(45 93% 47%)', max: 1 },
-  { value: 'gestor', label: 'Gestor de Projetos', shortLabel: 'Gestor', icon: Briefcase, color: 'hsl(217 91% 60%)', max: 1 },
+  { value: 'lider', label: t('Líder de Grupo'), shortLabel: t('Líder'), icon: Crown, color: 'hsl(45 93% 47%)', max: 1 },
+  { value: 'gestor', label: t('Gestor de Projetos'), shortLabel: t('Gestor'), icon: Briefcase, color: 'hsl(217 91% 60%)', max: 1 },
   { value: 'social', label: 'Social Media', shortLabel: 'Social', icon: Megaphone, color: 'hsl(330 81% 60%)', max: 1 },
-  { value: 'construtor', label: 'Construtor', shortLabel: 'Construtor', icon: Hammer, color: 'hsl(142 71% 45%)', max: 5 },
+  { value: 'construtor', label: t('Construtor'), shortLabel: t('Construtor'), icon: Hammer, color: 'hsl(142 71% 45%)', max: 5 },
 ];
 
 const MAX_MEMBERS = 8;
@@ -126,8 +127,8 @@ const CreateGroupDialog = ({ open, onOpenChange, availableStudents, onCreate }: 
             <CheckCircle2 className="w-5 h-5 text-emerald-500" />
           </div>
           <div className="min-w-0 flex-1">
-            <h2 className="text-base font-bold text-foreground truncate">Cadastrar Grupo</h2>
-            <p className="text-[11px] text-muted-foreground truncate">Monte a equipe e atribua os cargos</p>
+            <h2 className="text-base font-bold text-foreground truncate">{t('Cadastrar Grupo')}</h2>
+            <p className="text-[11px] text-muted-foreground truncate">{t('Monte a equipe e atribua os cargos')}</p>
           </div>
         </div>
 
@@ -136,12 +137,12 @@ const CreateGroupDialog = ({ open, onOpenChange, availableStudents, onCreate }: 
           <div className="space-y-2">
             <label className="text-xs font-semibold text-foreground/80 flex items-center gap-1.5">
               <Sparkles className="w-3 h-3 text-primary" />
-              Nome do grupo
+              {t('Nome do grupo')}
             </label>
             <Input
               value={name}
               onChange={e => setName(e.target.value)}
-              placeholder="Ex: Equipe Inovação"
+              placeholder={t('Ex: Equipe Inovação')}
               className="h-11 rounded-xl bg-accent/30 border-border/60 hover:border-primary/50 focus-visible:border-primary/50 focus-visible:ring-0 focus-visible:ring-offset-0 transition-colors"
               maxLength={50}
             />
@@ -152,7 +153,7 @@ const CreateGroupDialog = ({ open, onOpenChange, availableStudents, onCreate }: 
             <div className="flex items-center justify-between">
               <label className="text-xs font-semibold text-foreground/80 flex items-center gap-1.5">
                 <UserPlus className="w-3 h-3 text-primary" />
-                Adicionar membros
+                {t('Adicionar membros')}
               </label>
               <span className={cn("px-2 py-0.5 rounded-full text-[10px] font-bold tabular-nums transition-colors", counterColor)}>
                 {members.length} / {MAX_MEMBERS}
@@ -171,7 +172,7 @@ const CreateGroupDialog = ({ open, onOpenChange, availableStudents, onCreate }: 
               )}
             >
               <span className="truncate text-foreground/70">
-                {canAddMore ? 'Selecione os membros do grupo' : `Limite de ${MAX_MEMBERS} membros atingido`}
+                {canAddMore ? t('Selecione os membros do grupo') : t('Limite de {0} membros atingido', MAX_MEMBERS)}
               </span>
               <ChevronDown className={cn("w-4 h-4 transition-transform flex-shrink-0", pickerOpen && "rotate-180")} />
             </button>
@@ -208,7 +209,7 @@ const CreateGroupDialog = ({ open, onOpenChange, availableStudents, onCreate }: 
 
                           value={search}
                           onChange={e => setSearch(e.target.value)}
-                          placeholder="Buscar aluno..."
+                          placeholder={t('Buscar aluno...')}
                           className="w-full h-9 pl-9 pr-3 rounded-lg bg-accent/40 border border-border/60 text-sm outline-none placeholder:text-muted-foreground hover:border-primary/50 focus:border-primary/50 transition-colors"
                         />
                       </div>
@@ -221,7 +222,7 @@ const CreateGroupDialog = ({ open, onOpenChange, availableStudents, onCreate }: 
                       {filteredStudents.length === 0 ? (
                         <div className="flex flex-col items-center justify-center py-6">
                           <Users className="w-5 h-5 text-muted-foreground/50 mb-1.5" />
-                          <p className="text-xs text-muted-foreground">Nenhum aluno disponível</p>
+                          <p className="text-xs text-muted-foreground">{t('Nenhum aluno disponível')}</p>
                         </div>
                       ) : filteredStudents.map(s => (
                         <button
@@ -250,17 +251,17 @@ const CreateGroupDialog = ({ open, onOpenChange, availableStudents, onCreate }: 
           {/* Members list */}
           <div className="space-y-2">
             <h3 className="text-xs font-semibold text-foreground/80">
-              Membros e cargos
+              {t('Membros e cargos')}
             </h3>
 
             {members.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-6 px-4 rounded-xl border border-dashed border-border/60 bg-accent/20">
                 <Users className="w-6 h-6 text-muted-foreground/60 mb-2" />
                 <p className="text-xs text-muted-foreground text-center">
-                  Nenhum membro adicionado
+                  {t('Nenhum membro adicionado')}
                 </p>
                 <p className="text-[10px] text-muted-foreground/70 text-center mt-1">
-                  Mín. {MIN_MEMBERS} · Recomendado {RECOMMENDED} · Máx. {MAX_MEMBERS}
+                  {t('Mín.')} {MIN_MEMBERS} {t('· Recomendado')} {RECOMMENDED} {t('· Máx.')} {MAX_MEMBERS}
                 </p>
               </div>
             ) : (
@@ -305,7 +306,7 @@ const CreateGroupDialog = ({ open, onOpenChange, availableStudents, onCreate }: 
                               style={m.role && roleOpt ? { backgroundColor: roleOpt.color } : undefined}
                             >
                               {RoleIcon ? <RoleIcon className="w-2.5 h-2.5" /> : <Crown className="w-2.5 h-2.5" />}
-                              <span>{roleOpt?.shortLabel ?? 'Cargo'}</span>
+                              <span>{roleOpt?.shortLabel ?? t('Cargo')}</span>
                               <ChevronDown className={cn("w-2.5 h-2.5 transition-transform", isOpen && "rotate-180")} />
                             </button>
 
@@ -362,7 +363,7 @@ const CreateGroupDialog = ({ open, onOpenChange, availableStudents, onCreate }: 
                             type="button"
                             onClick={() => removeMember(m.student.id)}
                             className="w-7 h-7 rounded-lg flex items-center justify-center text-destructive hover:bg-destructive/10 transition-colors flex-shrink-0"
-                            aria-label="Remover"
+                            aria-label={t('Remover')}
                           >
                             <X className="w-3.5 h-3.5" />
                           </button>
@@ -379,14 +380,14 @@ const CreateGroupDialog = ({ open, onOpenChange, availableStudents, onCreate }: 
               <div className="flex items-start gap-2 p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/20">
                 <AlertCircle className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 mt-0.5 flex-shrink-0" />
                 <p className="text-[11px] text-amber-700 dark:text-amber-300">
-                  Atribua um cargo para cada membro do grupo.
+                  {t('Atribua um cargo para cada membro do grupo.')}
                 </p>
               </div>
             )}
             {members.length > 0 && members.length < MIN_MEMBERS && (
               <p className="text-[11px] text-muted-foreground flex items-center gap-1.5">
                 <Users className="w-3 h-3 flex-shrink-0" />
-                Adicione pelo menos {MIN_MEMBERS - members.length} membro(s) para criar o grupo.
+                {t('Adicione pelo menos {0} membro(s) para criar o grupo.', MIN_MEMBERS - members.length)}
               </p>
             )}
           </div>
@@ -399,7 +400,7 @@ const CreateGroupDialog = ({ open, onOpenChange, availableStudents, onCreate }: 
             onClick={() => handleClose(false)}
             className="h-10 px-4 sm:px-5 rounded-xl border border-border/60 bg-background text-sm font-medium text-foreground hover:bg-accent transition-colors"
           >
-            Cancelar
+            {t('Cancelar')}
           </button>
           <button
             type="button"
@@ -412,7 +413,7 @@ const CreateGroupDialog = ({ open, onOpenChange, availableStudents, onCreate }: 
                 : "bg-muted text-muted-foreground cursor-not-allowed"
             )}
           >
-            Criar grupo
+            {t('Criar grupo')}
           </button>
         </div>
       </DialogContent>

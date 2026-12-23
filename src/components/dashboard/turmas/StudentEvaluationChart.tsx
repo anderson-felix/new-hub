@@ -1,6 +1,7 @@
 import React, { useMemo, useState, useEffect } from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { IHubFormClassUser } from '@/_base/interfaces/form/IHubFormClassUser';
+import { locale, t } from '@/i18n';
 
 interface StudentEvaluationChartProps {
   forms: IHubFormClassUser[];
@@ -62,7 +63,7 @@ export const StudentEvaluationChart: React.FC<StudentEvaluationChartProps> = ({ 
 
     const data = forms.map((form) => {
       const dataPoint: any = {
-        date: new Date(form.created_at).toLocaleDateString('pt-BR', {
+        date: new Date(form.created_at).toLocaleDateString(locale, {
           day: '2-digit',
           month: '2-digit',
           year: '2-digit',
@@ -109,9 +110,9 @@ export const StudentEvaluationChart: React.FC<StudentEvaluationChartProps> = ({ 
   if (chartData.data.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[300px] bg-card rounded-2xl border border-border/60 p-8 text-center">
-        <p className="text-base font-semibold text-muted-foreground">Sem avaliações disponíveis</p>
+        <p className="text-base font-semibold text-muted-foreground">{t('Sem avaliações disponíveis')}</p>
         <p className="text-sm text-muted-foreground/80 mt-1">
-          As avaliações aparecerão aqui quando forem registradas
+          {t('As avaliações aparecerão aqui quando forem registradas')}
         </p>
       </div>
     );
@@ -120,22 +121,22 @@ export const StudentEvaluationChart: React.FC<StudentEvaluationChartProps> = ({ 
   return (
     <div className="bg-card rounded-2xl border border-border/60 p-6 shadow-sm space-y-5">
       <div>
-        <h3 className="text-lg font-bold text-foreground">Desempenho em Avaliações</h3>
+        <h3 className="text-lg font-bold text-foreground">{t('Desempenho em Avaliações')}</h3>
         <p className="text-xs text-muted-foreground mt-0.5">
-          Evolução das notas por questão ao longo do tempo
+          {t('Evolução das notas por questão ao longo do tempo')}
         </p>
       </div>
 
       {/* Filter categories */}
       <div className="bg-muted/40 border border-border/50 rounded-xl p-4 space-y-3">
         <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold text-foreground">Filtrar Categorias</span>
+          <span className="text-xs font-semibold text-foreground">{t('Filtrar Categorias')}</span>
           <button
             type="button"
             onClick={toggleAllQuestions}
             className="text-xs font-semibold text-primary hover:underline"
           >
-            {selectedQuestions.size === chartData.questionsMap.size ? 'Limpar' : 'Todas'}
+            {selectedQuestions.size === chartData.questionsMap.size ? t('Limpar') : t('Todas')}
           </button>
         </div>
 

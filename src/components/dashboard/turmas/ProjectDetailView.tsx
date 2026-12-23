@@ -11,6 +11,7 @@ import {
   Trash2,
   ChevronDown,
   ChevronUp,
+  ChevronRight,
   CheckSquare,
   Square,
   Coins,
@@ -84,6 +85,14 @@ const sumCashbacks = (data: IHubProjectStep[]): number =>
 
 const stepIsFinished = (project: IProject, step: IHubProjectStep): boolean =>
   !!project.metadata?.finished_activities?.includes(`${step?.parent || '-'}.${step?.title}`);
+
+const GROUP_AVATAR_COLORS = [
+  'hsl(211 100% 50%)',
+  'hsl(280 60% 45%)',
+  'hsl(25 60% 40%)',
+  'hsl(160 70% 36%)',
+  'hsl(340 75% 50%)',
+];
 
 const ProjectDetailView = ({ onBack }: Props) => {
   const { projectId: routeProjectId } = useParams<{ projectId?: string }>();
@@ -958,7 +967,7 @@ const ProjectDetailView = ({ onBack }: Props) => {
           <div className="p-5 rounded-2xl border border-border/70 bg-card shadow-sm space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-500">
+                <div className="w-8 h-8 shrink-0 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-500">
                   <Users className="w-4 h-4" />
                 </div>
                 <div>
@@ -979,92 +988,106 @@ const ProjectDetailView = ({ onBack }: Props) => {
               )}
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               {(project.groups || []).map((group) => {
                 const isPending = !group.approved_at;
+                const members = group.students || [];
 
                 return (
                   <div
                     key={group.id}
-                    className={`p-4 rounded-xl border transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 ${
+                    className={`group relative flex flex-wrap items-center gap-3 overflow-hidden rounded-2xl border px-3 py-3 transition-all duration-300 ${
                       isPending
                         ? 'bg-amber-500/5 border-amber-500/30'
-                        : 'bg-muted/10 border-border/60 hover:border-primary/40 cursor-pointer'
+                        : 'bg-card/60 border-border/40 hover:border-border hover:bg-card hover:shadow-[0_8px_24px_-12px_rgba(0,0,0,0.12)] cursor-pointer'
                     }`}
                     onClick={() => {
                       if (!isPending) navigate(`/groups/${group.id}`);
                     }}
                   >
-                    <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary font-bold text-xs flex items-center justify-center shrink-0">
-                        <Users className="w-4 h-4" />
+                    <span
+                      className={`absolute left-0 top-1/2 h-8 w-[3px] -translate-y-1/2 rounded-r-full opacity-60 transition-all duration-300 group-hover:h-12 group-hover:opacity-100 ${
+                        isPending ? 'bg-amber-500' : 'bg-purple-500'
+                      }`}
+                    />
+                    <div className="w-10 h-10 shrink-0 rounded-xl bg-purple-500/10 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                      <Users className="w-5 h-5 text-purple-500" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2">
+                        <h4 className="text-sm font-semibold text-foreground tracking-tight truncate">
+                          {group.display_name || (group as any).name}
+                        </h4>
+                        {isPending && (
+                          <span className="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300">
+                            Pendente
+                          </span>
+                        )}
                       </div>
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <h4 className="font-bold text-foreground text-sm">
-                            {group.display_name || (group as any).name}
-                          </h4>
-                          {isPending && (
-                            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300">
-                              Pendente
-                            </span>
-                          )}
-                        </div>
-                        <p className="text-xs text-muted-foreground mt-0.5">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1.5">
+                        {members.length > 0 && (
+                          <div className="flex -space-x-1.5">
+                            {members.slice(0, 5).map((s, i) => (
+                              <div
+                                key={s.id}
+                                className="w-6 h-6 rounded-full flex items-center justify-center text-[9px] font-bold text-white border-2 border-background"
+                                style={{ backgroundColor: GROUP_AVATAR_COLORS[i] }}
+                                title={s.name}
+                              >
+                                {(s.name || 'AL').slice(0, 2).toUpperCase()}
+                              </div>
+                            ))}
+                            {members.length > 5 && (
+                              <div className="w-6 h-6 rounded-full bg-muted flex items-center justify-center text-[9px] font-bold text-muted-foreground border-2 border-background">
+                                +{members.length - 5}
+                              </div>
+                            )}
+                          </div>
+                        )}
+                        <p className="text-xs text-muted-foreground whitespace-nowrap">
                           {group.students?.length || 0} membros
                         </p>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
-                      {/* Avatars */}
-                      <div className="flex -space-x-1.5 mr-2">
-                        {(group.students || []).slice(0, 4).map((s) => (
-                          <div
-                            key={s.id}
-                            className="w-6 h-6 rounded-full bg-primary text-primary-foreground font-bold text-[9px] flex items-center justify-center ring-2 ring-card"
-                            title={s.name}
-                          >
-                            {(s.name || 'AL').slice(0, 2).toUpperCase()}
-                          </div>
-                        ))}
-                      </div>
-
-                      {/* Approval buttons for pending groups */}
-                      {isPending && canEdit && (
-                        <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
-                          <button
-                            type="button"
-                            onClick={() => setPendingGroupAction({ group, accept: true })}
-                            className="px-3 py-1.5 rounded-lg bg-emerald-500 text-white font-bold text-xs hover:brightness-105"
-                          >
-                            Aprovar
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setPendingGroupAction({ group, accept: false })}
-                            className="px-3 py-1.5 rounded-lg bg-destructive text-destructive-foreground font-bold text-xs hover:brightness-105"
-                          >
-                            Recusar
-                          </button>
-                        </div>
-                      )}
-
-                      {!isPending && canEdit && (
+                    {/* Approval buttons for pending groups */}
+                    {isPending && canEdit && (
+                      <div className="flex w-full items-center gap-2 sm:w-auto" onClick={(e) => e.stopPropagation()}>
                         <button
                           type="button"
-                          title="Excluir grupo"
-                          aria-label={`Excluir grupo ${group.display_name}`}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setGroupToRemove(group);
-                          }}
-                          className="shrink-0 p-1.5 rounded-lg text-muted-foreground/60 hover:text-destructive hover:bg-destructive/10 transition-colors"
+                          onClick={() => setPendingGroupAction({ group, accept: true })}
+                          className="flex-1 min-h-10 px-3.5 rounded-xl bg-emerald-500 text-white font-bold text-xs hover:brightness-105"
                         >
-                          <Trash2 className="w-4 h-4" />
+                          Aprovar
                         </button>
-                      )}
-                    </div>
+                        <button
+                          type="button"
+                          onClick={() => setPendingGroupAction({ group, accept: false })}
+                          className="flex-1 min-h-10 px-3.5 rounded-xl bg-destructive text-destructive-foreground font-bold text-xs hover:brightness-105"
+                        >
+                          Recusar
+                        </button>
+                      </div>
+                    )}
+
+                    {!isPending && canEdit && (
+                      <button
+                        type="button"
+                        title="Excluir grupo"
+                        aria-label={`Excluir grupo ${group.display_name}`}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setGroupToRemove(group);
+                        }}
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-muted-foreground/60 hover:text-destructive hover:bg-destructive/10 transition-colors"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    )}
+
+                    {!isPending && (
+                      <ChevronRight className="w-4 h-4 shrink-0 text-muted-foreground/40 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-foreground" />
+                    )}
                   </div>
                 );
               })}

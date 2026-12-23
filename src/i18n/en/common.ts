@@ -87,6 +87,14 @@ const common: Record<string, string> = {
   'Finalizado': 'Finished',
   'Não Iniciado': 'Not Started',
 
+  // Calendar
+  'Mês anterior': 'Previous month',
+  'Próximo mês': 'Next month',
+  'Mês': 'Month',
+  'Ano': 'Year',
+  'Selecione uma data': 'Select a date',
+  'Data de nascimento': 'Date of birth',
+
   // Date formats
   'dd/MM/yyyy': 'MM/dd/yyyy',
   'dd/MM/yy': 'MM/dd/yy',

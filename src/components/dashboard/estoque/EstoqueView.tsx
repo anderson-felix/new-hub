@@ -26,6 +26,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import AddItemDialog, { NewItemPayload } from './AddItemDialog';
+import { DatePicker } from '@/components/ui/date-picker';
 import { useUser } from '@/hooks/useUser';
 import {
   getStockMaker,
@@ -1194,12 +1195,7 @@ const EstoqueView = () => {
                   <label className="text-xs font-medium text-muted-foreground mb-1 block">
                     {t('Data de consumo')}
                   </label>
-                  <input
-                    type="date"
-                    value={serviceConsumedDate}
-                    onChange={(e) => setServiceConsumedDate(e.target.value)}
-                    className="w-full h-10 px-3 rounded-xl bg-card border border-border/60 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
-                  />
+                  <DatePicker label={t('Data de consumo')} value={serviceConsumedDate} onChange={setServiceConsumedDate} clearable />
                 </div>
 
                 <div className="flex justify-end gap-2 pt-2">

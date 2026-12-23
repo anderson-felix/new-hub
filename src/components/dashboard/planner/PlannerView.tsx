@@ -35,6 +35,7 @@ import { updateProfile } from '@/_base/services/user';
 import { toast } from 'sonner';
 import { useSearchParams } from 'react-router-dom';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
+import { DatePicker } from '@/components/ui/date-picker';
 import { t } from '@/i18n';
 
 export type KanbanColumnType = 'todo' | 'doing' | 'finished';
@@ -541,12 +542,7 @@ export const PlannerView: React.FC = () => {
               <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block mb-1.5">
                 {t('Data de Entrega / Prazo')}
               </label>
-              <input
-                type="date"
-                value={formDate}
-                onChange={(e) => setFormDate(e.target.value)}
-                className="w-full px-3.5 py-2 rounded-xl bg-card border border-border/50 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
-              />
+              <DatePicker label={t('Data de Entrega / Prazo')} value={formDate} onChange={setFormDate} clearable />
             </div>
 
             <div>

@@ -20,6 +20,7 @@ import { CSS } from '@dnd-kit/utilities';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Calendar } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { DatePicker } from '@/components/ui/date-picker';
 import { cn } from '@/lib/utils';
 import { useParams, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
@@ -1690,12 +1691,7 @@ const UpdateServiceModal = ({
 
           <div>
             <label className="text-xs font-semibold text-foreground mb-1 block">{t('Data do consumo')}</label>
-            <input
-              type="date"
-              value={consumedAt}
-              onChange={(e) => setConsumedAt(e.target.value)}
-              className="w-full px-3 py-2 text-sm rounded-xl border border-border/60 bg-accent/30 font-semibold focus:outline-none focus:ring-2 focus:ring-primary/40"
-            />
+            <DatePicker label={t('Data do consumo')} value={consumedAt} onChange={setConsumedAt} />
           </div>
 
           <div>

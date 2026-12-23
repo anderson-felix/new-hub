@@ -130,19 +130,19 @@ export class UploadFirmwareUseCase {
       // Aqui, mapeamos essas mensagens para algo que faça sentido ao usuário
       // leigo (ex: cabo solto ou porta ocupada por outro app).
       if (msg.includes('device was disconnected') || msg.includes('NetworkError')) {
-        msg = 'Cabo USB desconectado ou Placa Perdida!';
+        msg = t('Cabo USB desconectado ou Placa Perdida!');
         isHardwareError = true;
       } else if (msg.includes('Access denied') || msg.includes('is already open')) {
-        msg = 'Acesso à porta negado. Tente fechar outros programas (Arduino IDE, etc).';
+        msg = t('Acesso à porta negado. Tente fechar outros programas (Arduino IDE, etc).');
         isHardwareError = true;
       } else if (msg.includes('Port not found') || msg.includes('no port')) {
-        msg = 'Placa não encontrada. Reconecte o USB.';
+        msg = t('Placa não encontrada. Reconecte o USB.');
         isHardwareError = true;
       } else if (msg.includes("Failed to execute 'open'")) {
-        msg = 'Erro ao abrir a porta USB. Tente novamente.';
+        msg = t('Erro ao abrir a porta USB. Tente novamente.');
         isHardwareError = true;
       } else if (msg.includes('An unknown system error has occurred')) {
-        msg = 'Erro de sistema desconhecido. Por favor, desconecte e reconecte o cabo USB da placa.';
+        msg = t('Erro de sistema desconhecido. Por favor, desconecte e reconecte o cabo USB da placa.');
         isHardwareError = true;
       }
 
@@ -209,9 +209,9 @@ export class UploadFirmwareUseCase {
     try {
       const response = await restoreCode();
 
-      if (!response.ok) throw new Error('Erro ao baixar firmware.');
+      if (!response.ok) throw new Error(t('Erro ao baixar firmware.'));
       const data = await response.data;
-      if (!data || !data.hex) throw new Error(data.logs || 'Erro ao baixar arquivo do firmware da placa.');
+      if (!data || !data.hex) throw new Error(data.logs || t('Erro ao baixar arquivo do firmware da placa.'));
 
       // 3. Parse do HEX e gravação na placa via STK500
       const firmData = parseHexFile(data.hex);

@@ -505,6 +505,17 @@ const editor: Record<string, string> = {
   'Busque sempre o progresso, não a perfeição.': 'Always strive for progress, not perfection.',
   'Ops! Página não encontrada': 'Oops! Page not found',
   'Voltar para o início': 'Return to Home',
+
+  // Board and project errors
+  'Erro ao baixar firmware.': 'Error downloading the firmware.',
+  'Erro ao baixar arquivo do firmware da placa.': 'Error downloading the board firmware file.',
+  'O projeto deve ter um nome para ser salvo.': 'The project needs a name to be saved.',
+  'Erro serial do React Native': 'React Native serial error',
+  'Erro ao escrever na porta serial via React Native': 'Error writing to the serial port via React Native',
+  'WebGL2 não suportado ou limite de contextos atingido. Tente fechar outras abas do navegador ou reiniciar a aplicação.': 'WebGL2 is not supported or the context limit was reached. Try closing other browser tabs or restarting the application.',
+  'Falha ao extrair a imagem processada do canvas.': 'Failed to extract the processed image from the canvas.',
+  'Nenhum método de conexão serial disponível. Verifique se está em um navegador moderno ou em React Native com suporte serial.': 'No serial connection method available. Check that you are using a modern browser or React Native with serial support.',
+  'Erro ao enviar: {0}': 'Error sending: {0}',
 };
 
 export default editor;

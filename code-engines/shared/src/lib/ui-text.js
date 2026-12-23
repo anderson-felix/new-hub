@@ -62,6 +62,15 @@ const english = {
     'Não foi possível preparar a placa': 'The board could not be prepared',
 
     // Block menus
+    'e': 'and',
+    'ou': 'or',
+    'verdadeiro': 'true',
+    'falso': 'false',
+    'alto': 'high',
+    'baixo': 'low',
+    'A e B': 'A and B',
+    'pol': 'in',
+    'Olá': 'Hello',
     'C (Dó)': 'C',
     'C# (Dó#)': 'C#',
     'D (Ré)': 'D',

@@ -88,7 +88,7 @@ const router = createBrowserRouter(createRoutesFromElements(
         element={
           <MeusCodigosView
             title="Vision Lab"
-            subtitle="Organize seus modelos de inteligência artificial"
+            subtitle={t('Organize seus modelos de inteligência artificial')}
             icon={BrainCircuit}
           />
         }

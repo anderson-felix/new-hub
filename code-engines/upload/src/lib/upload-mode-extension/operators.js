@@ -7,6 +7,7 @@
 import formatMessage from 'format-message';
 import BlockType from 'scratch-vm/src/extension-support/block-type';
 import ArgumentType from 'scratch-vm/src/extension-support/argument-type';
+import uiText from '../ui-text';
 
 const EXTENSION_ID = 'uploadOperators';
 
@@ -190,15 +191,15 @@ class UploadOperatorsExtension {
                 logicOp: {
                     acceptReporters: false,
                     items: [
-                        {text: 'e', value: 'AND'},
-                        {text: 'ou', value: 'OR'}
+                        {text: uiText('e'), value: 'AND'},
+                        {text: uiText('ou'), value: 'OR'}
                     ]
                 },
                 boolMenu: {
                     acceptReporters: false,
                     items: [
-                        {text: 'verdadeiro', value: 'TRUE'},
-                        {text: 'falso', value: 'FALSE'}
+                        {text: uiText('verdadeiro'), value: 'TRUE'},
+                        {text: uiText('falso'), value: 'FALSE'}
                     ]
                 }
             }

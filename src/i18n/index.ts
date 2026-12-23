@@ -19,6 +19,13 @@ const readLanguage = (): Language => {
 // labels declared outside React components are translated as well.
 export const language: Language = readLanguage();
 
+// The choice made in the header also applies to the Code editor.
+try {
+  if (localStorage.getItem(STORAGE_KEY)) localStorage.setItem(ENGINE_STORAGE_KEY, language === 'en' ? 'en' : 'pt-br');
+} catch {
+  // Without storage, the editor uses its default language.
+}
+
 if (typeof document !== 'undefined') {
   document.documentElement.lang = language === 'en' ? 'en' : 'pt-BR';
 }
@@ -27,7 +34,6 @@ export const setLanguage = (next: Language) => {
   if (next === language) return;
   try {
     localStorage.setItem(STORAGE_KEY, next);
-    localStorage.setItem(ENGINE_STORAGE_KEY, next === 'en' ? 'en' : 'pt-br');
   } catch {
     return;
   }

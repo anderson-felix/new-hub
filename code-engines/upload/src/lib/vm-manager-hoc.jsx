@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import React from 'react';
 import {connect} from 'react-redux';
 
+import formatMessage from 'format-message';
 import VM from 'scratch-vm';
 import AudioEngine from 'scratch-audio';
 
@@ -54,6 +55,12 @@ const vmManagerHOC = function (WrappedComponent) {
                     this.props.vm.runtime.fontManager.restrictFont(font);
                 }
                 this.props.vm.initialized = true;
+                // vm.setLocale() ignores the default locale of format-message, which is "en", so the
+                // messages whose default text is in Portuguese would never be translated to English.
+                formatMessage.setup({
+                    locale: this.props.locale,
+                    translations: {[this.props.locale]: this.props.messages}
+                });
                 this.props.vm.setLocale(this.props.locale, this.props.messages);
 
                 // Upload Mode: auto-load das 9 extensões de hardware.

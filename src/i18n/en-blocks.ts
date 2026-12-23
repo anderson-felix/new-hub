@@ -32,6 +32,7 @@ const blocks: Record<string, string> = {
   'Olá': 'Hello',
   'Olá!': 'Hello!',
   'alguém ': 'apple ',
+  'curtiu': 'banana',
   'maçã': 'apple',
   'Como você se chama?': "What's your name?",
 

@@ -116,7 +116,7 @@ const AddTurmaDialog = ({
                 <button
                   disabled={isSubmitting}
                   onClick={() => onOpenChange(false)}
-                  aria-label="Fechar"
+                  aria-label={tr('Fechar')}
                   className="flex h-8 w-8 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11 shrink-0 items-center justify-center rounded-xl hover:bg-accent text-muted-foreground hover:text-foreground transition-colors disabled:opacity-50"
                 >
                   <X className="w-4 h-4" />

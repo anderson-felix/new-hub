@@ -78,7 +78,7 @@ export class BrowserFileSystem {
             canvas.toBlob(
               async (blob) => {
                 if (!blob) {
-                  reject(new Error('Falha ao extrair a imagem processada do canvas.'));
+                  reject(new Error(t('Falha ao extrair a imagem processada do canvas.')));
                   return;
                 }
 

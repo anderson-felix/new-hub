@@ -1,5 +1,6 @@
 // Code Lab and Vision Lab folders, project creation and sharing.
 const code: Record<string, string> = {
+  'Organize seus modelos de inteligência artificial': 'Organize your artificial intelligence models',
   'Organize seus projetos em pastas': 'Organize your projects in folders',
   'Pasta': 'Folder',
   'Pasta de Modelos': 'Model Folder',

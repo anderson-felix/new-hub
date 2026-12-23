@@ -89,7 +89,7 @@ export class WebSerialAdapter implements ISerialPortAdapter {
             this.handleDisconnect();
           } else if (data.type === 'SERIAL_ERROR') {
             // Erro na porta serial
-            const error = new Error(data.message || 'Erro serial do React Native');
+            const error = new Error(data.message || t('Erro serial do React Native'));
             this.errorCallbacks.forEach((cb) => cb(error));
           }
         } catch (e) {
@@ -128,7 +128,7 @@ export class WebSerialAdapter implements ISerialPortAdapter {
 
     // PRIORIDADE 3: Se nada funciona, erro
     throw new Error(
-      'Nenhum método de conexão serial disponível. ' + 'Verifique se está em um navegador moderno ou em React Native com suporte serial.',
+      t('Nenhum método de conexão serial disponível. Verifique se está em um navegador moderno ou em React Native com suporte serial.'),
     );
   }
 
@@ -364,7 +364,7 @@ export class WebSerialAdapter implements ISerialPortAdapter {
         );
         return;
       } catch (err) {
-        const error = new Error('Erro ao escrever na porta serial via React Native');
+        const error = new Error(t('Erro ao escrever na porta serial via React Native'));
         this.errorCallbacks.forEach((cb) => cb(error));
         throw error;
       }

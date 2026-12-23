@@ -1,3 +1,4 @@
+import { t } from '@/i18n';
 import { Math3D } from './Math3D';
 import { VERTEX_SHADER_SOURCE, FRAGMENT_SHADER_SOURCE, ShaderManager } from './Shaders';
 import { TextureManager } from './TextureManager';
@@ -49,7 +50,7 @@ export class WebGLRenderer {
     });
 
     if (!gl) {
-      const msg = 'WebGL2 não suportado ou limite de contextos atingido. Tente fechar outras abas do navegador ou reiniciar a aplicação.';
+      const msg = t('WebGL2 não suportado ou limite de contextos atingido. Tente fechar outras abas do navegador ou reiniciar a aplicação.');
       console.error('[WebGLRenderer]', msg);
       this.isReady = false;
       return;

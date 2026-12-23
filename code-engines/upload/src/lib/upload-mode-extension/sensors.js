@@ -11,6 +11,7 @@ import formatMessage from 'format-message';
 import BlockType from 'scratch-vm/src/extension-support/block-type';
 import ArgumentType from 'scratch-vm/src/extension-support/argument-type';
 import {getActivePins, getActiveFeatures} from './active-board';
+import uiText from '../ui-text';
 
 const EXTENSION_ID = 'uploadSensors';
 
@@ -97,7 +98,7 @@ class UploadSensorsExtension {
                     acceptReporters: false,
                     items: [
                         {text: 'cm', value: 'CM'},
-                        {text: 'pol', value: 'IN'}
+                        {text: uiText('pol'), value: 'IN'}
                     ]
                 }
             }

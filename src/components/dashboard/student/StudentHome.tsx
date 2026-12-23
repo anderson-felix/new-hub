@@ -136,7 +136,7 @@ const ProfileHero = ({ avatar, onEdit, balance, streak, certsCount, coursesCount
             <StatPill
               icon={<Flame className="h-4 w-4" />}
               label={tr('Sequência')}
-              value={`${streak} dias`}
+              value={tr('{0} dias', streak)}
               tone="rose"
             />
           </div>

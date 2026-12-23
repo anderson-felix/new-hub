@@ -173,7 +173,7 @@ export default function SerialMonitor({ isOpen, onClose, onBack }: SerialMonitor
       setInputValue('');
     } catch (err) {
       console.error('Erro ao enviar:', err);
-      setOutput((prev) => (prev + `\n[Erro ao enviar: ${String(err)}]\n`).slice(-5000));
+      setOutput((prev) => (prev + `\n[${t('Erro ao enviar: {0}', String(err))}]\n`).slice(-5000));
     }
   };
 

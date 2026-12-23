@@ -1,6 +1,7 @@
 // Home of teachers and students: profile, certificates, quick guide, avatar and guided tours.
 const home: Record<string, string> = {
   // Account
+  '{0} dias': '{0} days',
   'Robótica': 'Robotics',
   'Programação': 'Programming',
   'Matemática': 'Mathematics',

@@ -7,6 +7,7 @@ import { useUser } from '@/hooks/useUser';
 import { listStudentGroups, listTeacherGroups, createGroup } from '@/_base/services/group';
 import { listAvailableProjectsForStudent } from '@/_base/services/project';
 import { toast } from 'sonner';
+import { locale, t } from '@/i18n';
 
 interface StudentGroup {
   id: string;
@@ -62,9 +63,9 @@ const StudentGroupsView = () => {
         setAvailableProjects(projects || []);
         const mapped: StudentGroup[] = (remoteGroups || []).map((g: any) => ({
           id: g.id,
-          name: g.display_name || g.name || 'Grupo',
-          projectName: g.project?.title || 'Projeto',
-          turmaName: g.project?.hub_class?.display_name || g.project?.hub_class?.name || (g.project?.hub_class?.grade ? `Turma ${g.project.hub_class.grade}` : 'Turma'),
+          name: g.display_name || g.name || t('Grupo'),
+          projectName: g.project?.title || t('Projeto'),
+          turmaName: g.project?.hub_class?.display_name || g.project?.hub_class?.name || (g.project?.hub_class?.grade ? t('Turma {0}', g.project.hub_class.grade) : t('Turma')),
           membersCount: g.students?.length || g.student_links?.length || 0,
           isPending: !g.approved_at,
           members: (g.students || []).map((s: any) => ({
@@ -78,9 +79,9 @@ const StudentGroupsView = () => {
         const remoteGroups = await listTeacherGroups(activeSchoolId).catch(() => []);
         const mapped: StudentGroup[] = (remoteGroups || []).map((g: any) => ({
           id: g.id,
-          name: g.display_name || g.name || 'Grupo',
-          projectName: g.project?.title || 'Projeto',
-          turmaName: g.project?.hub_class?.display_name || g.project?.hub_class?.name || (g.project?.hub_class?.grade ? `Turma ${g.project.hub_class.grade}` : 'Turma'),
+          name: g.display_name || g.name || t('Grupo'),
+          projectName: g.project?.title || t('Projeto'),
+          turmaName: g.project?.hub_class?.display_name || g.project?.hub_class?.name || (g.project?.hub_class?.grade ? t('Turma {0}', g.project.hub_class.grade) : t('Turma')),
           membersCount: g.students?.length || 0,
           isPending: !g.approved_at,
           members: (g.students || []).map((s: any) => ({
@@ -124,14 +125,14 @@ const StudentGroupsView = () => {
         user_roles,
       });
 
-      toast.success(isStudent ? 'Solicitação de criação de grupo enviada para o professor' : 'Grupo criado com sucesso!');
+      toast.success(isStudent ? t('Solicitação de criação de grupo enviada para o professor') : t('Grupo criado com sucesso!'));
       await loadData();
       if (created?.id) {
         navigate(`/groups/${created.id}`);
       }
     } catch (err: any) {
       console.warn('Erro ao criar grupo na API:', err);
-      toast.error(err?.response?.data?.message || 'Erro ao criar grupo');
+      toast.error(err?.response?.data?.message || t('Erro ao criar grupo'));
     }
   };
 
@@ -139,7 +140,7 @@ const StudentGroupsView = () => {
     return (
       <div className="flex flex-col items-center justify-center py-24 gap-3">
         <Loader2 className="w-8 h-8 text-primary animate-spin" />
-        <p className="text-sm text-muted-foreground font-medium">Carregando grupos...</p>
+        <p className="text-sm text-muted-foreground font-medium">{t('Carregando grupos...')}</p>
       </div>
     );
   }
@@ -159,9 +160,9 @@ const StudentGroupsView = () => {
               <Users className="w-5 h-5 text-primary" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-foreground tracking-tight">Meus Grupos</h1>
+              <h1 className="text-2xl font-bold text-foreground tracking-tight">{t('Meus Grupos')}</h1>
               <p className="text-sm text-muted-foreground mt-1">
-                Grupos dos quais você faz parte
+                {t('Grupos dos quais você faz parte')}
               </p>
             </div>
           </div>
@@ -170,7 +171,7 @@ const StudentGroupsView = () => {
             className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-primary-foreground font-medium text-sm hover:brightness-110 transition-all shadow-sm"
           >
             <Plus className="w-4 h-4" />
-            Adicionar Grupo
+            {t('Adicionar Grupo')}
           </button>
         </div>
 
@@ -180,16 +181,16 @@ const StudentGroupsView = () => {
             <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10">
               <Users className="h-7 w-7 text-primary" />
             </div>
-            <h3 className="text-base font-semibold text-foreground">Você ainda não está em nenhum grupo</h3>
+            <h3 className="text-base font-semibold text-foreground">{t('Você ainda não está em nenhum grupo')}</h3>
             <p className="mt-1 text-sm text-muted-foreground">
-              Crie um grupo para um dos projetos da sua turma e convide seus colegas.
+              {t('Crie um grupo para um dos projetos da sua turma e convide seus colegas.')}
             </p>
             <button
               onClick={() => setShowCreate(true)}
               className="mt-5 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-primary-foreground font-medium text-sm hover:brightness-110 transition-all"
             >
               <Plus className="w-4 h-4" />
-              Adicionar Grupo
+              {t('Adicionar Grupo')}
             </button>
           </div>
         ) : (
@@ -243,7 +244,7 @@ const StudentGroupsView = () => {
                         </span>
                         {g.isPending && (
                           <span className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
-                            Pendente de aprovação
+                            {t('Pendente de aprovação')}
                           </span>
                         )}
                       </div>
@@ -257,7 +258,7 @@ const StudentGroupsView = () => {
                     <div className="flex items-center justify-between mt-3">
                       <div className="flex items-center gap-2 min-w-0">
                         <span className="text-xs text-muted-foreground tabular-nums">
-                          {g.membersCount} {g.membersCount === 1 ? 'Membro' : 'Membros'}
+                          {g.membersCount} {g.membersCount === 1 ? t('Membro') : t('Membros')}
                         </span>
                         <div className="flex -space-x-1.5">
                           {g.members.slice(0, 3).map(m => (
@@ -291,16 +292,16 @@ const StudentGroupsView = () => {
         onOpenChange={setShowCreate}
         currentStudent={{
           id: user?.id || 'curr-student',
-          name: user?.display_name || user?.name || 'Eu',
+          name: user?.display_name || user?.name || t('Eu'),
           status: 'Presente',
           avatar: user?.avatar || '',
         } as any}
         availableStudents={[]}
         availableProjects={classProjects.map((p: any) => ({
           id: p.id || 'p-1',
-          name: p.title || p.name || 'Projeto',
+          name: p.title || p.name || t('Projeto'),
           status: p.status || 'Em Execução',
-          date: p.created_at ? new Date(p.created_at).toLocaleDateString('pt-BR') : 'Hoje',
+          date: p.created_at ? new Date(p.created_at).toLocaleDateString(locale) : t('Hoje'),
           hasCover: false,
           educator: p.educator || p.user || null,
         })) as any}

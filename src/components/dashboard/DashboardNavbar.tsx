@@ -37,6 +37,8 @@ import { IHubSchoolGroup, IHubUserSchool } from '@/_base/interfaces/school';
 import { IHubNotification } from '@/_base/interfaces/notification';
 import { IStoreMakerSchool } from '@/_base/interfaces/storeMaker';
 import { toast } from 'sonner';
+import LanguageToggle from '@/components/dashboard/LanguageToggle';
+import { locale, t } from '@/i18n';
 
 interface UINotification {
   id: string;
@@ -50,7 +52,7 @@ interface UINotification {
 }
 
 const initialMockNotifications: UINotification[] = [
-  { id: '1', category: 'ESTOQUE MAKER', icon: 'warning', title: 'Item em falta no estoque', description: 'Abraçadeira de nylon preta - 0 un', time: '2 min', read: false },
+  { id: '1', category: 'ESTOQUE MAKER', icon: 'warning', title: t('Item em falta no estoque'), description: 'Abraçadeira de nylon preta - 0 un', time: '2 min', read: false },
   { id: '2', category: 'TURMAS', icon: 'info', title: 'Novo aluno adicionado', description: 'João Silva entrou na turma Robótica A', time: '10 min', read: false },
   { id: '3', category: 'CURSOS', icon: 'success', title: 'Módulo concluído', description: 'Você completou o módulo "Introdução ao Arduino"', time: '1h', read: false },
   { id: '4', category: 'COMUNIDADE', icon: 'info', title: 'Nova postagem', description: 'Novo projeto compartilhado na comunidade', time: '3h', read: true },
@@ -113,9 +115,9 @@ const DashboardNavbar = ({ onToggleSidebar, isDark, onToggleTheme }: Props) => {
             id: `stock-${st.id || i}`,
             category: 'ESTOQUE MAKER',
             icon: 'warning',
-            title: 'Item em falta no estoque',
-            description: `${st.name || st.title || st.store_maker?.name || 'Componente'} - ${st.amount ?? st.quantity ?? 0} un`,
-            time: 'Hoje',
+            title: t('Item em falta no estoque'),
+            description: t('{0} - {1} un', st.name || st.title || st.store_maker?.name || t('Componente'), st.amount ?? st.quantity ?? 0),
+            time: t('Hoje'),
             read: false,
             raw: st,
           });
@@ -144,9 +146,9 @@ const DashboardNavbar = ({ onToggleSidebar, isDark, onToggleTheme }: Props) => {
             id: n.id,
             category: cat,
             icon: ic,
-            title: n.message || 'Nova notificação',
+            title: n.message || t('Nova notificação'),
             description: n.message || '',
-            time: new Date(n.created_at).toLocaleDateString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+            time: new Date(n.created_at).toLocaleDateString(locale, { hour: '2-digit', minute: '2-digit' }),
             read: isRead,
             raw: n,
           });
@@ -241,7 +243,7 @@ const DashboardNavbar = ({ onToggleSidebar, isDark, onToggleTheme }: Props) => {
       if (activeSchoolId && activeSchoolId !== 'default') {
         await deleteAllNotifications(activeSchoolId);
       }
-      toast.success('Todas as notificações foram limpas');
+      toast.success(t('Todas as notificações foram limpas'));
     } catch (err) {
       console.warn('Erro ao limpar notificações:', err);
     }
@@ -251,9 +253,9 @@ const DashboardNavbar = ({ onToggleSidebar, isDark, onToggleTheme }: Props) => {
     setOpenNetwork(false);
     try {
       await changeSchoolGroup(group.id);
-      toast.success(`Rede alterada para: ${group.display_name}`);
+      toast.success(t('Rede alterada para: {0}', group.display_name));
     } catch {
-      toast.error('Erro ao alterar rede');
+      toast.error(t('Erro ao alterar rede'));
     }
   };
 
@@ -261,9 +263,9 @@ const DashboardNavbar = ({ onToggleSidebar, isDark, onToggleTheme }: Props) => {
     setOpenSchool(false);
     try {
       await changeSchool(s.hub_school_id);
-      toast.success(`Escola ativa: ${s.display_name}`);
+      toast.success(t('Escola ativa: {0}', s.display_name));
     } catch {
-      toast.error('Erro ao alterar escola');
+      toast.error(t('Erro ao alterar escola'));
     }
   };
 
@@ -277,12 +279,12 @@ const DashboardNavbar = ({ onToggleSidebar, isDark, onToggleTheme }: Props) => {
     selectedSchoolGroup?.display_name ||
     user?.school_group?.display_name ||
     schoolGroups[0]?.display_name ||
-    'Instituição PiCode';
+    t('Instituição PiCode');
 
   const currentSchoolName =
     school?.display_name ||
     schools[0]?.display_name ||
-    'Selecione uma escola';
+    t('Selecione uma escola');
 
   return (
     <motion.nav
@@ -329,7 +331,7 @@ const DashboardNavbar = ({ onToggleSidebar, isDark, onToggleTheme }: Props) => {
                   }`}
                 >
                   <Network className="w-3.5 h-3.5 text-muted-foreground" />
-                  <span className="text-muted-foreground text-xs">Rede:</span>
+                  <span className="text-muted-foreground text-xs">{t('Rede:')}</span>
                   <span className="font-medium max-w-[140px] truncate">{currentGroupName}</span>
                   <ChevronDown className={`w-3.5 h-3.5 text-muted-foreground transition-transform ${openNetwork ? 'rotate-180' : ''}`} />
                 </button>
@@ -347,8 +349,8 @@ const DashboardNavbar = ({ onToggleSidebar, isDark, onToggleTheme }: Props) => {
                         <Building2 className="w-4 h-4 text-primary" />
                       </div>
                       <div>
-                        <p className="text-xs font-semibold text-foreground leading-tight">Selecionar Rede</p>
-                        <p className="text-[11px] text-muted-foreground leading-tight">Mude para outra instituição</p>
+                        <p className="text-xs font-semibold text-foreground leading-tight">{t('Selecionar Rede')}</p>
+                        <p className="text-[11px] text-muted-foreground leading-tight">{t('Mude para outra instituição')}</p>
                       </div>
                     </div>
                     <div className="p-1.5 max-h-72 overflow-y-auto">
@@ -412,8 +414,8 @@ const DashboardNavbar = ({ onToggleSidebar, isDark, onToggleTheme }: Props) => {
                         <School className="w-4 h-4 text-primary" />
                       </div>
                       <div>
-                        <p className="text-xs font-semibold text-foreground leading-tight">Selecionar Escola</p>
-                        <p className="text-[11px] text-muted-foreground leading-tight">Em {currentGroupName}</p>
+                        <p className="text-xs font-semibold text-foreground leading-tight">{t('Selecionar Escola')}</p>
+                        <p className="text-[11px] text-muted-foreground leading-tight">{t('Em')} {currentGroupName}</p>
                       </div>
                     </div>
                     <div className="p-1.5 max-h-72 overflow-y-auto">
@@ -477,9 +479,9 @@ const DashboardNavbar = ({ onToggleSidebar, isDark, onToggleTheme }: Props) => {
                         <Bell className="w-4 h-4 text-primary" />
                       </div>
                       <div>
-                        <h3 className="text-sm font-semibold text-foreground leading-tight">Notificações</h3>
+                        <h3 className="text-sm font-semibold text-foreground leading-tight">{t('Notificações')}</h3>
                         <p className="text-[11px] text-muted-foreground leading-tight">
-                          {unreadCount > 0 ? `${unreadCount} não ${unreadCount === 1 ? 'lida' : 'lidas'}` : 'Tudo em dia'}
+                          {unreadCount > 0 ? unreadCount === 1 ? t('{0} não lida', unreadCount) : t('{0} não lidas', unreadCount) : t('Tudo em dia')}
                         </p>
                       </div>
                     </div>
@@ -489,7 +491,7 @@ const DashboardNavbar = ({ onToggleSidebar, isDark, onToggleTheme }: Props) => {
                         className="flex items-center gap-1.5 text-[11px] font-medium text-primary px-2.5 py-1.5 rounded-xl hover:bg-primary/10 transition-colors"
                       >
                         <CheckCheck className="w-3.5 h-3.5" />
-                        Marcar todas
+                        {t('Marcar todas')}
                       </button>
                     )}
                   </div>
@@ -503,8 +505,8 @@ const DashboardNavbar = ({ onToggleSidebar, isDark, onToggleTheme }: Props) => {
                         <div className="w-14 h-14 rounded-2xl bg-accent/50 flex items-center justify-center mb-3">
                           <BellOff className="w-6 h-6 text-muted-foreground" />
                         </div>
-                        <p className="text-sm font-medium text-foreground">Nenhuma notificação</p>
-                        <p className="text-xs text-muted-foreground mt-1">Você está em dia com tudo</p>
+                        <p className="text-sm font-medium text-foreground">{t('Nenhuma notificação')}</p>
+                        <p className="text-xs text-muted-foreground mt-1">{t('Você está em dia com tudo')}</p>
                       </div>
                     ) : (
                       Object.entries(grouped).map(([category, items]) => {
@@ -515,7 +517,7 @@ const DashboardNavbar = ({ onToggleSidebar, isDark, onToggleTheme }: Props) => {
                             <div className="flex items-center gap-2 px-3 pt-1 pb-1.5">
                               <CatIcon className={`w-3.5 h-3.5 ${cat.color}`} />
                               <span className="text-[10px] font-bold text-muted-foreground tracking-[0.12em] uppercase">
-                                {category}
+                                {t(category)}
                               </span>
                               <div className="flex-1 h-px bg-border/40" />
                               <span className="text-[10px] font-medium text-muted-foreground/70">
@@ -559,7 +561,7 @@ const DashboardNavbar = ({ onToggleSidebar, isDark, onToggleTheme }: Props) => {
                                       dismissNotification(n.id);
                                     }}
                                     className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 p-1 rounded-lg bg-background/80 backdrop-blur-sm border border-border/40 hover:bg-destructive/10 hover:border-destructive/30 hover:text-destructive transition-all"
-                                    aria-label="Dispensar"
+                                    aria-label={t('Dispensar')}
                                   >
                                     <X className="w-3 h-3" />
                                   </button>
@@ -579,13 +581,13 @@ const DashboardNavbar = ({ onToggleSidebar, isDark, onToggleTheme }: Props) => {
                         onClick={clearAllNotifications}
                         className="px-3 py-1.5 text-xs text-muted-foreground hover:text-destructive transition-colors"
                       >
-                        Limpar todas
+                        {t('Limpar todas')}
                       </button>
                       <button
                         onClick={markAllRead}
                         className="px-3 py-1.5 text-xs text-primary font-medium hover:underline"
                       >
-                        Marcar como lidas
+                        {t('Marcar como lidas')}
                       </button>
                     </div>
                   )}
@@ -594,13 +596,15 @@ const DashboardNavbar = ({ onToggleSidebar, isDark, onToggleTheme }: Props) => {
             </AnimatePresence>
           </div>
 
+          <LanguageToggle />
+
           <button
             onClick={() => {
               logout();
               navigate('/');
             }}
             className="p-2 rounded-xl hover:bg-accent transition-colors"
-            title="Sair"
+            title={t('Sair')}
           >
             <LogOut className="w-5 h-5 text-foreground" />
           </button>

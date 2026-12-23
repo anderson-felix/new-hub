@@ -14,6 +14,7 @@ import { useIsMobile } from '@/hooks/use-mobile';
 import { useUser } from '@/hooks/useUser';
 import { useNavigate, useLocation, Outlet } from 'react-router-dom';
 import ErrorBoundary from '@/components/ErrorBoundary';
+import { t } from '@/i18n';
 
 
 export const DashboardHome = () => {
@@ -101,7 +102,7 @@ const Dashboard: React.FC<DashboardProps> = () => {
           <Rocket className="w-8 h-8 text-primary animate-bounce" />
         </div>
         <p className="text-sm font-semibold text-muted-foreground animate-pulse">
-          Carregando plataforma PiCode...
+          {t('Carregando plataforma PiCode...')}
         </p>
       </div>
     );
@@ -120,7 +121,7 @@ const Dashboard: React.FC<DashboardProps> = () => {
           <SchoolIcon className="w-8 h-8 text-primary animate-pulse" />
         </div>
         <p className="text-sm font-semibold text-muted-foreground">
-          Carregando dados da escola ativa...
+          {t('Carregando dados da escola ativa...')}
         </p>
       </div>
     );
@@ -164,7 +165,7 @@ const Dashboard: React.FC<DashboardProps> = () => {
 
         <main className={`flex-1 min-w-0 overflow-x-hidden transition-all duration-300 ${sidebarOpen && !isMobile ? 'xl:ml-64' : 'ml-0'}`}>
           <div className="p-3 sm:p-4 md:p-6 lg:p-8 max-w-7xl mx-auto overflow-x-hidden">
-            <ErrorBoundary fallbackTitle="Erro ao carregar esta tela">
+            <ErrorBoundary fallbackTitle={t('Erro ao carregar esta tela')}>
               <Outlet />
             </ErrorBoundary>
           </div>

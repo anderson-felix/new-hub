@@ -307,7 +307,7 @@ const DashboardNavbar = ({ onToggleSidebar, isDark, onToggleTheme }: Props) => {
             <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
               <Rocket className="w-4 h-4 text-primary-foreground" />
             </div>
-            <span className="text-base font-bold text-foreground tracking-tight hidden sm:block">
+            <span className={`text-base font-bold text-foreground tracking-tight hidden sm:block ${isMaster ? 'md:hidden lg:block' : ''}`}>
               PiCode Education
             </span>
           </div>
@@ -332,7 +332,7 @@ const DashboardNavbar = ({ onToggleSidebar, isDark, onToggleTheme }: Props) => {
                 >
                   <Network className="w-3.5 h-3.5 text-muted-foreground" />
                   <span className="text-muted-foreground text-xs">{t('Rede:')}</span>
-                  <span className="font-medium max-w-[140px] truncate">{currentGroupName}</span>
+                  <span className="font-medium max-w-[90px] lg:max-w-[140px] truncate">{currentGroupName}</span>
                   <ChevronDown className={`w-3.5 h-3.5 text-muted-foreground transition-transform ${openNetwork ? 'rotate-180' : ''}`} />
                 </button>
               <AnimatePresence>
@@ -393,7 +393,7 @@ const DashboardNavbar = ({ onToggleSidebar, isDark, onToggleTheme }: Props) => {
                 }`}
               >
                 <School className="w-3.5 h-3.5 text-muted-foreground" />
-                <span className="font-medium max-w-[160px] truncate">{currentSchoolName}</span>
+                <span className={`font-medium truncate ${isMaster ? 'max-w-[90px] lg:max-w-[160px]' : 'max-w-[160px]'}`}>{currentSchoolName}</span>
                 {isLoadingSchool ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin text-primary" />
                 ) : (
@@ -446,7 +446,9 @@ const DashboardNavbar = ({ onToggleSidebar, isDark, onToggleTheme }: Props) => {
         )}
 
         {/* Right */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-2">
+          <LanguageToggle />
+
           <div className="relative" ref={panelRef} data-tour="notifications">
             <button
               onClick={() => setShowNotifications(!showNotifications)}
@@ -595,8 +597,6 @@ const DashboardNavbar = ({ onToggleSidebar, isDark, onToggleTheme }: Props) => {
               )}
             </AnimatePresence>
           </div>
-
-          <LanguageToggle />
 
           <button
             onClick={() => {

@@ -774,7 +774,7 @@ const ActivitiesTab = ({
               <CheckSquare className="w-4 h-4 text-primary" />
             </div>
             <h2 className="text-base font-semibold text-foreground">{t('Etapas do Projeto')}</h2>
-            <span className="text-xs text-muted-foreground">({projectSteps.length} {t('etapas)')}</span>
+            <span className="text-xs text-muted-foreground">({projectSteps.length} {projectSteps.length === 1 ? t('etapa)') : t('etapas)')}</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -815,7 +815,7 @@ const ActivitiesTab = ({
               <Sparkles className="w-4 h-4 text-purple-500" />
             </div>
             <h2 className="text-base font-semibold text-foreground">{t('Entregas e Atividades do Grupo')}</h2>
-            <span className="text-xs text-muted-foreground">({deliveries.length} {t('anexos)')}</span>
+            <span className="text-xs text-muted-foreground">({deliveries.length} {deliveries.length === 1 ? t('anexo)') : t('anexos)')}</span>
           </div>
           {!isStudent && (
             <button
@@ -2156,7 +2156,7 @@ const OrderDetailsModal = ({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md p-6 bg-card border-border/60 max-h-[85vh] overflow-y-auto">
-        <div className="flex items-start justify-between gap-2">
+        <div className="flex items-start justify-between gap-2 pr-6">
           <div>
             <DialogTitle className="text-base font-bold text-foreground">
               {t('Pedido #')}{order.readable_id || order.id.slice(0, 6)}

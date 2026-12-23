@@ -68,8 +68,10 @@ const groups: Record<string, string> = {
 
   // Activities
   'Etapas do Projeto': 'Project Steps',
+  'etapa)': 'step)',
   'etapas)': 'steps)',
   'Entregas e Atividades do Grupo': 'Group Submissions and Activities',
+  'anexo)': 'attachment)',
   'anexos)': 'attachments)',
   'Nova Categoria': 'New Category',
   'Adicionar Categoria de Atividade': 'Add Activity Category',

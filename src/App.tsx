@@ -29,6 +29,7 @@ import ReportDetailView from "@/components/dashboard/reports/ReportDetailView";
 import SupportAppointmentsView from "@/components/dashboard/support/SupportAppointmentsView";
 import { BrainCircuit } from "lucide-react";
 import ErrorBoundary from "@/components/ErrorBoundary";
+import BootstrapStyles from "@/components/BootstrapStyles";
 import { lazy, Suspense } from "react";
 
 const CodeProjectPage = lazy(() => import("./pages/CodeProjectPage"));
@@ -123,15 +124,15 @@ const router = createBrowserRouter(createRoutesFromElements(
 
     {/* Fullscreen IDE Routes */}
     {import.meta.env.MODE === "code-poc" && <Route path="/experimentos/code/:modo?" element={
-      <Suspense fallback={null}><CodeProjectPage /></Suspense>
+      <BootstrapStyles><Suspense fallback={null}><CodeProjectPage /></Suspense></BootstrapStyles>
     } />}
     <Route path="/code/:folderId/:projectId" element={
-      <Suspense fallback={<p role="status">Carregando editor…</p>}><CodeProjectPage /></Suspense>
+      <BootstrapStyles><Suspense fallback={<p role="status">Carregando editor…</p>}><CodeProjectPage /></Suspense></BootstrapStyles>
     } />
-    <Route path="/vision-lab/:folderId/:projectId" element={<VisionLabPage />} />
+    <Route path="/vision-lab/:folderId/:projectId" element={<BootstrapStyles><VisionLabPage /></BootstrapStyles>} />
 
     {/* PDF Export Route */}
-    <Route path="/export-pdf/class-forms" element={<ExportPdfClassForms />} />
+    <Route path="/export-pdf/class-forms" element={<BootstrapStyles><ExportPdfClassForms /></BootstrapStyles>} />
 
     {/* Catch-all */}
     <Route path="*" element={<NotFound />} />

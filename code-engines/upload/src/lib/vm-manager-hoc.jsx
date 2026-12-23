@@ -59,7 +59,7 @@ const vmManagerHOC = function (WrappedComponent) {
                 // messages whose default text is in Portuguese would never be translated to English.
                 formatMessage.setup({
                     locale: this.props.locale,
-                    translations: {[this.props.locale]: this.props.messages}
+                    translations: {[this.props.locale]: {...this.props.messages}}
                 });
                 this.props.vm.setLocale(this.props.locale, this.props.messages);
 

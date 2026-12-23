@@ -1,7 +1,21 @@
+import auth from './auth';
 import classes from './classes';
+import code from './code';
 import common from './common';
+import courses from './courses';
 import groups from './groups';
+import home from './home';
+import school from './school';
 
-const en: Record<string, string> = { ...common, ...groups, ...classes };
+const en: Record<string, string> = {
+  ...auth,
+  ...classes,
+  ...code,
+  ...common,
+  ...courses,
+  ...groups,
+  ...home,
+  ...school,
+};
 
 export default en;

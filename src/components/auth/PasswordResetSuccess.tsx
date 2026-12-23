@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import AuthLogo from './AuthLogo';
+import { t } from '@/i18n';
 
 interface PasswordResetSuccessProps {
   onGoToLogin: () => void;
@@ -47,7 +48,7 @@ const PasswordResetSuccess = ({ onGoToLogin }: PasswordResetSuccessProps) => {
         transition={{ delay: 0.35 }}
         className="text-[22px] font-semibold text-foreground mb-2"
       >
-        Senha redefinida!
+        {t('Senha redefinida!')}
       </motion.h1>
       <motion.p
         initial={{ opacity: 0, y: 8 }}
@@ -55,7 +56,7 @@ const PasswordResetSuccess = ({ onGoToLogin }: PasswordResetSuccessProps) => {
         transition={{ delay: 0.45 }}
         className="text-sm text-muted-foreground mb-6"
       >
-        Você será redirecionado para o login
+        {t('Você será redirecionado para o login')}
       </motion.p>
 
       <motion.button
@@ -65,7 +66,7 @@ const PasswordResetSuccess = ({ onGoToLogin }: PasswordResetSuccessProps) => {
         onClick={onGoToLogin}
         className="apple-btn-secondary"
       >
-        Ir para o login
+        {t('Ir para o login')}
       </motion.button>
     </motion.div>
   );

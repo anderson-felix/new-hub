@@ -46,9 +46,6 @@ const classes: Record<string, string> = {
   'alunos': 'students',
   'projeto': 'project',
   'projetos': 'projects',
-  'Pausado': 'Paused',
-  'Finalizado': 'Finished',
-  'Não Iniciado': 'Not Started',
   'Nenhum aluno cadastrado nesta turma': 'No students in this class yet',
 
   // Attendance

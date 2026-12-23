@@ -4,6 +4,7 @@ import { ArrowLeft, Loader2 } from 'lucide-react';
 import { checkRecoveryToken } from '@/_base/services/user';
 import { toast } from 'sonner';
 import AuthLogo from './AuthLogo';
+import { t } from '@/i18n';
 
 interface ResetCodeInputProps {
   email: string; // Identifier (email or username)
@@ -59,15 +60,15 @@ const ResetCodeInput = ({ email, onBack, onVerified }: ResetCodeInputProps) => {
     try {
       const res = await checkRecoveryToken({ identifier: email, token: fullCode });
       if (res?.is_valid) {
-        toast.success('Código verificado com sucesso!');
+        toast.success(t('Código verificado com sucesso!'));
         onVerified(fullCode);
       } else {
-        setError(res?.message || 'Código inválido. Verifique e tente novamente.');
+        setError(res?.message || t('Código inválido. Verifique e tente novamente.'));
         setShake(true);
         setTimeout(() => setShake(false), 500);
       }
     } catch (err: any) {
-      const msg = err?.response?.data?.message || err?.message || 'Código inválido. Verifique e tente novamente.';
+      const msg = err?.response?.data?.message || err?.message || t('Código inválido. Verifique e tente novamente.');
       setError(msg);
       setShake(true);
       setTimeout(() => setShake(false), 500);
@@ -88,16 +89,16 @@ const ResetCodeInput = ({ email, onBack, onVerified }: ResetCodeInputProps) => {
         onClick={onBack}
         className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors mb-4"
       >
-        <ArrowLeft className="w-4 h-4" /> Voltar
+        <ArrowLeft className="w-4 h-4" /> {t('Voltar')}
       </button>
 
       <AuthLogo />
 
       <h1 className="text-[22px] font-semibold text-center text-foreground mb-1">
-        Digite o código
+        {t('Digite o código')}
       </h1>
       <p className="text-sm text-center text-muted-foreground mb-2">
-        Enviamos um código de 6 dígitos para
+        {t('Enviamos um código de 6 dígitos para')}
       </p>
       <p className="text-xs font-semibold text-center text-primary mb-6 break-all">
         {email}
@@ -137,7 +138,7 @@ const ResetCodeInput = ({ email, onBack, onVerified }: ResetCodeInputProps) => {
         disabled={!isFilled || loading}
         className="apple-btn mt-6"
       >
-        {loading ? <Loader2 className="w-5 h-5 animate-spin mx-auto" /> : 'Verificar código'}
+        {loading ? <Loader2 className="w-5 h-5 animate-spin mx-auto" /> : t('Verificar código')}
       </button>
     </motion.div>
   );

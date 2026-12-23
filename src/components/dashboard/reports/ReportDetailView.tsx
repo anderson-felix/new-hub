@@ -18,6 +18,7 @@ import { IHubReport } from '@/_base/interfaces/report';
 import { showReport } from '@/_base/services/report';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { useUser } from '@/hooks/useUser';
+import { locale, t } from '@/i18n';
 
 export const ReportDetailView: React.FC = () => {
   const { reportId } = useParams<{ reportId: string }>();
@@ -47,7 +48,7 @@ export const ReportDetailView: React.FC = () => {
     return (
       <div className="flex items-center justify-center py-20 text-muted-foreground gap-2">
         <Loader2 className="w-5 h-5 animate-spin text-primary" />
-        <span>Carregando detalhes do chamado...</span>
+        <span>{t('Carregando detalhes do chamado...')}</span>
       </div>
     );
   }
@@ -55,12 +56,12 @@ export const ReportDetailView: React.FC = () => {
   if (!report) {
     return (
       <div className="glass-card !rounded-2xl p-8 text-center space-y-4">
-        <p className="text-muted-foreground">Chamado não encontrado ou indisponível.</p>
+        <p className="text-muted-foreground">{t('Chamado não encontrado ou indisponível.')}</p>
         <button
           onClick={() => navigate('/reports')}
           className="px-4 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-semibold"
         >
-          Voltar para a lista
+          {t('Voltar para a lista')}
         </button>
       </div>
     );
@@ -82,7 +83,7 @@ export const ReportDetailView: React.FC = () => {
           className="flex items-center gap-2 px-3.5 py-2 rounded-xl border border-border text-xs font-semibold text-muted-foreground hover:bg-accent transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>Voltar para Relatórios</span>
+          <span>{t('Voltar para Relatórios')}</span>
         </button>
 
         <span
@@ -94,11 +95,11 @@ export const ReportDetailView: React.FC = () => {
         >
           {isResolved ? (
             <>
-              <CheckCircle2 className="w-3.5 h-3.5" /> Resolvido
+              <CheckCircle2 className="w-3.5 h-3.5" /> {t('Resolvido')}
             </>
           ) : (
             <>
-              <Clock className="w-3.5 h-3.5" /> Em andamento
+              <Clock className="w-3.5 h-3.5" /> {t('Em andamento')}
             </>
           )}
         </span>
@@ -108,17 +109,17 @@ export const ReportDetailView: React.FC = () => {
       <div className="glass-card !rounded-2xl p-6 sm:p-8 space-y-6">
         <div>
           <span className="text-xs font-mono font-bold text-primary">
-            Chamado #{report.readable_id || report.id.substring(0, 8)}
+            {t('Chamado #')}{report.readable_id || report.id.substring(0, 8)}
           </span>
           <h1 className="text-2xl font-bold text-foreground mt-1">
-            {report.subject || 'Sem assunto especificado'}
+            {report.subject || t('Sem assunto especificado')}
           </h1>
           <div className="flex flex-wrap items-center gap-4 mt-3 text-xs text-muted-foreground">
             <div className="flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5 text-primary" />
               <span>
-                Solicitado em {new Date(report.created_at).toLocaleDateString('pt-BR')} às{' '}
-                {new Date(report.created_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
+                {t('Solicitado em')} {new Date(report.created_at).toLocaleDateString(locale)} {t('às')}{' '}
+                {new Date(report.created_at).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })}
               </span>
             </div>
             <div className="flex items-center gap-1.5">
@@ -142,7 +143,7 @@ export const ReportDetailView: React.FC = () => {
 
         <div className="border-t border-border/40 pt-6">
           <h3 className="text-xs uppercase tracking-wider font-semibold text-muted-foreground mb-2">
-            Descrição do Problema
+            {t('Descrição do Problema')}
           </h3>
           <div className="p-4 rounded-xl bg-accent/20 border border-border/30 text-sm text-foreground whitespace-pre-wrap leading-relaxed">
             {report.text || (report as any).description}
@@ -153,7 +154,7 @@ export const ReportDetailView: React.FC = () => {
           <div className="border-t border-border/40 pt-6">
             <h3 className="text-xs uppercase tracking-wider font-semibold text-muted-foreground mb-3 flex items-center gap-1.5">
               <Paperclip className="w-3.5 h-3.5 text-primary" />
-              Anexos ({report.files.length})
+              {t('Anexos (')}{report.files.length})
             </h3>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
               {report.files.map((fileUrl, index) => {
@@ -168,7 +169,7 @@ export const ReportDetailView: React.FC = () => {
                       <div className="aspect-video rounded-lg overflow-hidden bg-muted">
                         <img
                           src={fileUrl}
-                          alt={`Anexo ${index + 1}`}
+                          alt={t('Anexo {0}', index + 1)}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                         />
                       </div>
@@ -180,7 +181,7 @@ export const ReportDetailView: React.FC = () => {
                         className="flex items-center gap-2 text-xs text-primary p-2"
                       >
                         <FileText className="w-4 h-4 shrink-0" />
-                        <span className="truncate">Arquivo {index + 1}</span>
+                        <span className="truncate">{t('Arquivo')} {index + 1}</span>
                         <ExternalLink className="w-3 h-3 shrink-0 ml-auto" />
                       </a>
                     )}
@@ -195,7 +196,7 @@ export const ReportDetailView: React.FC = () => {
       <Dialog open={!!previewImage} onOpenChange={() => setPreviewImage(null)}>
         <DialogContent className="max-w-3xl glass-card p-2 bg-black/95 border-none">
           {previewImage && (
-            <img src={previewImage} alt="Preview do anexo" className="w-full h-auto rounded-xl max-h-[85vh] object-contain" />
+            <img src={previewImage} alt={t('Preview do anexo')} className="w-full h-auto rounded-xl max-h-[85vh] object-contain" />
           )}
         </DialogContent>
       </Dialog>

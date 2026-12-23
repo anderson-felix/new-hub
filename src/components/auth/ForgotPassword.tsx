@@ -4,6 +4,7 @@ import { ArrowLeft, Mail, User, Check, Loader2, LifeBuoy } from 'lucide-react';
 import { sendRecoveryToken } from '@/_base/services/user';
 import { toast } from 'sonner';
 import AuthLogo from './AuthLogo';
+import { t } from '@/i18n';
 
 interface ForgotPasswordProps {
   onBack: () => void;
@@ -37,11 +38,11 @@ const ForgotPassword = ({ onBack, onCodeSent, onSupport }: ForgotPasswordProps) 
     setLoading(true);
     try {
       await sendRecoveryToken(identifier);
-      toast.success('Código de recuperação enviado!');
+      toast.success(t('Código de recuperação enviado!'));
       onCodeSent(identifier);
     } catch (err: any) {
       console.error('Erro ao enviar token de recuperação:', err);
-      const msg = err?.response?.data?.message || err?.message || 'Erro ao enviar código de recuperação.';
+      const msg = err?.response?.data?.message || err?.message || t('Erro ao enviar código de recuperação.');
       toast.error(msg);
     } finally {
       setLoading(false);
@@ -51,7 +52,7 @@ const ForgotPassword = ({ onBack, onCodeSent, onSupport }: ForgotPasswordProps) 
   const handleSubmitUsername = (e: React.FormEvent) => {
     e.preventDefault();
     if (!username.trim()) {
-      toast.error('Informe seu nome de usuário');
+      toast.error(t('Informe seu nome de usuário'));
       return;
     }
     setStep('TEACHER_SENT');
@@ -73,9 +74,9 @@ const ForgotPassword = ({ onBack, onCodeSent, onSupport }: ForgotPasswordProps) 
         </div>
 
         <div className="space-y-2">
-          <h2 className="text-xl font-bold text-foreground">Enviado com sucesso!</h2>
+          <h2 className="text-xl font-bold text-foreground">{t('Enviado com sucesso!')}</h2>
           <p className="text-sm text-muted-foreground leading-relaxed max-w-xs mx-auto">
-            Enviamos para o seu professor a solicitação de redefinição de senha. O professor poderá redefini-la diretamente na aba Alunos da sua turma.
+            {t('Enviamos para o seu professor a solicitação de redefinição de senha. O professor poderá redefini-la diretamente na aba Alunos da sua turma.')}
           </p>
         </div>
 
@@ -84,7 +85,7 @@ const ForgotPassword = ({ onBack, onCodeSent, onSupport }: ForgotPasswordProps) 
           onClick={onBack}
           className="apple-btn mt-6"
         >
-          Voltar para o Login
+          {t('Voltar para o Login')}
         </button>
       </motion.div>
     );
@@ -103,16 +104,16 @@ const ForgotPassword = ({ onBack, onCodeSent, onSupport }: ForgotPasswordProps) 
           onClick={() => setStep('RECOVER_BY_EMAIL')}
           className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors mb-4"
         >
-          <ArrowLeft className="w-4 h-4" /> Voltar
+          <ArrowLeft className="w-4 h-4" /> {t('Voltar')}
         </button>
 
         <AuthLogo />
 
         <h1 className="text-[22px] font-semibold text-center text-foreground mb-1">
-          Recuperação por Usuário
+          {t('Recuperação por Usuário')}
         </h1>
         <p className="text-sm text-center text-muted-foreground mb-6">
-          Informe seu nome de usuário cadastrado para solicitar a recuperação ao professor
+          {t('Informe seu nome de usuário cadastrado para solicitar a recuperação ao professor')}
         </p>
 
         <form onSubmit={handleSubmitUsername} className="space-y-4">
@@ -121,7 +122,7 @@ const ForgotPassword = ({ onBack, onCodeSent, onSupport }: ForgotPasswordProps) 
             <input
               ref={usernameInputRef}
               type="text"
-              placeholder="Seu nome de usuário"
+              placeholder={t('Seu nome de usuário')}
               className="apple-input pl-10"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
@@ -135,12 +136,12 @@ const ForgotPassword = ({ onBack, onCodeSent, onSupport }: ForgotPasswordProps) 
               onClick={() => setStep('RECOVER_BY_EMAIL')}
               className="text-xs text-primary hover:underline font-medium cursor-pointer"
             >
-              Vou informar um e-mail
+              {t('Vou informar um e-mail')}
             </button>
           </div>
 
           <button type="submit" className="apple-btn mt-2" disabled={!username.trim()}>
-            Solicitar ao Professor
+            {t('Solicitar ao Professor')}
           </button>
         </form>
 
@@ -151,7 +152,7 @@ const ForgotPassword = ({ onBack, onCodeSent, onSupport }: ForgotPasswordProps) 
               onClick={onSupport}
               className="text-xs text-muted-foreground hover:text-primary transition-colors inline-flex items-center gap-1.5"
             >
-              <LifeBuoy className="w-3.5 h-3.5" /> Precisa de ajuda? Suporte PiCode
+              <LifeBuoy className="w-3.5 h-3.5" /> {t('Precisa de ajuda? Suporte PiCode')}
             </button>
           </div>
         )}
@@ -171,16 +172,16 @@ const ForgotPassword = ({ onBack, onCodeSent, onSupport }: ForgotPasswordProps) 
         onClick={onBack}
         className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors mb-4"
       >
-        <ArrowLeft className="w-4 h-4" /> Voltar
+        <ArrowLeft className="w-4 h-4" /> {t('Voltar')}
       </button>
 
       <AuthLogo />
 
       <h1 className="text-[22px] font-semibold text-center text-foreground mb-1">
-        Recuperar acesso
+        {t('Recuperar acesso')}
       </h1>
       <p className="text-sm text-center text-muted-foreground mb-6">
-        Digite seu e-mail cadastrado para receber o código de recuperação
+        {t('Digite seu e-mail cadastrado para receber o código de recuperação')}
       </p>
 
       <form onSubmit={handleSubmitEmail} className="space-y-4">
@@ -189,7 +190,7 @@ const ForgotPassword = ({ onBack, onCodeSent, onSupport }: ForgotPasswordProps) 
           <input
             ref={inputRef}
             type="text"
-            placeholder="Seu e-mail cadastrado"
+            placeholder={t('Seu e-mail cadastrado')}
             className="apple-input pl-10"
             value={value}
             onChange={(e) => setValue(e.target.value)}
@@ -203,12 +204,12 @@ const ForgotPassword = ({ onBack, onCodeSent, onSupport }: ForgotPasswordProps) 
             onClick={() => setStep('RECOVER_BY_USERNAME')}
             className="text-xs text-primary hover:underline font-medium cursor-pointer"
           >
-            Não tenho um e-mail cadastrado
+            {t('Não tenho um e-mail cadastrado')}
           </button>
         </div>
 
         <button type="submit" className="apple-btn mt-2" disabled={loading || !value.trim()}>
-          {loading ? <Loader2 className="w-5 h-5 animate-spin mx-auto" /> : 'Enviar código'}
+          {loading ? <Loader2 className="w-5 h-5 animate-spin mx-auto" /> : t('Enviar código')}
         </button>
       </form>
 
@@ -219,7 +220,7 @@ const ForgotPassword = ({ onBack, onCodeSent, onSupport }: ForgotPasswordProps) 
             onClick={onSupport}
             className="text-xs text-muted-foreground hover:text-primary transition-colors inline-flex items-center gap-1.5"
           >
-            <LifeBuoy className="w-3.5 h-3.5" /> Precisa de ajuda? Suporte PiCode
+            <LifeBuoy className="w-3.5 h-3.5" /> {t('Precisa de ajuda? Suporte PiCode')}
           </button>
         </div>
       )}

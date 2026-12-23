@@ -1,0 +1,143 @@
+// Courses, lessons and challenges.
+const courses: Record<string, string> = {
+  'Meus Cursos e Trilhas': 'My Courses and Tracks',
+  'cursos disponíveis': 'courses available',
+  'CONCLUÍDO': 'COMPLETED',
+  'NÃO INICIADO': 'NOT STARTED',
+  'NOVO': 'NEW',
+  'BLOQUEADA': 'LOCKED',
+  'VISTO': 'WATCHED',
+  '{0} módulo': '{0} module',
+  '{0} módulos': '{0} modules',
+  '{0} aula': '{0} lesson',
+  '{0} aulas': '{0} lessons',
+  'módulos ·': 'modules ·',
+  'aulas ·': 'lessons ·',
+  '% concluído': '% complete',
+  'aulas concluídas': 'lessons completed',
+  'Curso PiCode': 'PiCode Course',
+  'Aprenda robótica e programação na prática.': 'Learn robotics and programming hands-on.',
+  'Desafio {0} de {1} registrado!': 'Challenge {0} of {1} recorded!',
+  'Desafio {0} de {1}': 'Challenge {0} of {1}',
+  'Carregando aula do curso...': 'Loading lesson...',
+  'Pergunta': 'Question',
+  'Aula': 'Lesson',
+  'Anterior': 'Previous',
+  'Aula Concluída com Sucesso!': 'Lesson Complete!',
+  'Você finalizou todos os desafios propostos para esta etapa.': 'You finished all the challenges in this step.',
+  'Acertos': 'Correct answers',
+  'Tempo': 'Time',
+  'Continuar Jornada': 'Continue Journey',
+  'Algoritmo': 'Algorithm',
+  'Labirinto': 'Maze',
+  'Vídeo': 'Video',
+
+  // Algorithm challenge
+  'Conectar o sensor ultrassônico aos pinos digitais': 'Connect the ultrasonic sensor to the digital pins',
+  'Configurar pino Trig como SAÍDA e Echo como ENTRADA': 'Set the Trig pin as OUTPUT and Echo as INPUT',
+  'Disparar pulso de 10 microssegundos no pino Trig': 'Send a 10-microsecond pulse on the Trig pin',
+  'Medir o tempo de resposta retornado no pino Echo': 'Measure the response time on the Echo pin',
+  'Calcular a distância em centímetros: (tempo / 2) / 29.1': 'Calculate the distance in centimeters: (time / 2) / 29.1',
+  'Adicione todos os blocos na sequência de resposta antes de verificar!':
+    'Add all the blocks to the answer sequence before checking!',
+  'Algoritmo correto! Parabéns por ordenar a lógica com precisão.':
+    'Correct algorithm! Well done putting the logic in the right order.',
+  'A ordem dos passos não está correta. Analise o fluxo e tente novamente!':
+    'The steps are not in the right order. Review the flow and try again!',
+  'Desafio de Algoritmo': 'Algorithm Challenge',
+  'Instrução': 'Instruction',
+  'Ordene os passos abaixo para construir o algoritmo correto em ordem cronológica de execução.':
+    'Put the steps below in the order they should run to build the correct algorithm.',
+  'Blocos Disponíveis (': 'Available Blocks (',
+  'Todos os blocos foram adicionados à sequência.': 'All the blocks were added to the sequence.',
+  'Adicionar à sequência': 'Add to sequence',
+  'Sequência de Execução (': 'Execution Sequence (',
+  'Reiniciar': 'Restart',
+  'Clique nos blocos da esquerda para montar a ordem de execução do algoritmo.':
+    'Click the blocks on the left to build the execution order of the algorithm.',
+  'Mover para cima': 'Move up',
+  'Mover para baixo': 'Move down',
+  'Remover da sequência': 'Remove from sequence',
+  'Excelente! Algoritmo executado com sucesso e ordem perfeita.': 'Excellent! The algorithm ran in the perfect order.',
+  'A ordem dos blocos ainda contém divergências. Experimente inverter os passos com as setas.':
+    'Some blocks are still out of order. Try moving the steps with the arrows.',
+  'Verificando...': 'Checking...',
+  'Testar e Validar Algoritmo': 'Test and Check Algorithm',
+  'Concluir e Voltar às Aulas': 'Finish and Back to Lessons',
+
+  // Maze challenge
+  'Avançar 1 casa': 'Move forward 1 square',
+  'Girar 90° à Esquerda': 'Turn 90° left',
+  'Girar 90° à Direita': 'Turn 90° right',
+  'Colisão detectada fora do percurso seguro!': 'Collision detected outside the safe path!',
+  'Parabéns! O robô alcançou o destino com sucesso!': 'Congratulations! The robot reached its destination!',
+  'O robô parou antes de atingir o alvo. Ajuste a sequência e tente novamente.':
+    'The robot stopped before reaching the target. Adjust the sequence and try again.',
+  'Desafio de Labirinto': 'Maze Challenge',
+  'Missão': 'Mission',
+  'Programe as instruções de movimentação e rotação para levar o robô até o ponto de chegada.':
+    'Program the movement and turning instructions to take the robot to the finish.',
+  'Início': 'Start',
+  'Caminho Seguro': 'Safe Path',
+  'Alvo de Chegada': 'Finish Target',
+  'Robô': 'Robot',
+  'Adicionar Comandos': 'Add Commands',
+  'Girar Esq.': 'Turn Left',
+  'Girar Dir.': 'Turn Right',
+  'Fila de Comandos (': 'Command Queue (',
+  'Adicione comandos acima para construir a trajetória do robô.': "Add commands above to build the robot's path.",
+  'Resetar': 'Reset',
+  'Executando...': 'Running...',
+  'Iniciar Simulação': 'Start Simulation',
+  'Desafio Concluído com Êxito!': 'Challenge Complete!',
+  'O algoritmo de navegação guiou o veículo até o objetivo final sem colisões.':
+    'The navigation algorithm guided the vehicle to the goal without collisions.',
+  'Atenção ao Trajeto': 'Check the Path',
+  'O robô desviou do trajeto seguro ou não alcançou a coordenada final. Experimente ajustar as ordens de virada.':
+    'The robot left the safe path or did not reach the final position. Try adjusting the turns.',
+
+  // Certificate
+  'Verificando certificado...': 'Checking certificate...',
+  'Certificado aberto!': 'Certificate opened!',
+  'Template de certificado não encontrado para este curso.': 'No certificate template was found for this course.',
+  'Gerando certificado em PDF...': 'Creating the PDF certificate...',
+  'Certificado gerado com sucesso!': 'Certificate created!',
+  'Erro ao emitir certificado: {0}': 'Could not issue the certificate: {0}',
+  'Falha no processamento.': 'Processing failed.',
+  'Emitindo...': 'Issuing...',
+  'Emitir Certificado': 'Get Certificate',
+  'Conclua todos os módulos para emitir seu certificado': 'Complete all the modules to get your certificate',
+
+  // Quiz
+  'Qual é o componente responsável pelo processamento principal no microcontrolador?':
+    'Which component does the main processing in a microcontroller?',
+  'Processador / CPU': 'Processor / CPU',
+  'Diodo': 'Diode',
+  'A CPU executa as instruções do programa compilado.': 'The CPU runs the instructions of the compiled program.',
+  'Resposta correta! Aula marcada como concluída.': 'Correct answer! Lesson marked as complete.',
+  'Resposta incorreta. Tente novamente!': 'Wrong answer. Try again!',
+  'Desafio Quiz': 'Quiz Challenge',
+  'Excelente! Você acertou!': 'Excellent! You got it right!',
+  'Quase lá! Tente novamente.': 'Almost there! Try again.',
+  'Verificar Resposta': 'Check Answer',
+  'Tentar Novamente': 'Try Again',
+
+  // Video
+  'Aula concluída com sucesso!': 'Lesson complete!',
+  'Aula marcada como concluída!': 'Lesson marked as complete!',
+  'Concluído': 'Done',
+  'Marcar como Concluída': 'Mark as Complete',
+  'Carregando arquivo de vídeo...': 'Loading video...',
+  'Seu navegador não suporta a tag de vídeo HTML5.': 'Your browser does not support HTML5 video.',
+  'Nenhum arquivo de vídeo anexado a esta aula.': 'This lesson has no video.',
+  'Materiais de Apoio e Anexos': 'Support Materials and Attachments',
+  'Faça o download do esquemático de ligação e do código-fonte para acompanhar as etapas práticas da aula.':
+    'Download the wiring diagram and the source code to follow the hands-on steps of the lesson.',
+  'Iniciando download do material complementar...': 'Downloading the extra material...',
+  'Baixar material': 'Download material',
+  'Diagrama de Conexão no Tinkercad': 'Tinkercad Wiring Diagram',
+  'Link externo interativo': 'Interactive external link',
+  'Abrir no Tinkercad': 'Open in Tinkercad',
+};
+
+export default courses;

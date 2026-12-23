@@ -17,6 +17,7 @@ import {
 import { signup, checkUsername, checkEmail } from '@/_base/services/user';
 import { toast } from 'sonner';
 import AuthLogo from './AuthLogo';
+import { t } from '@/i18n';
 
 interface RegistrationFormProps {
   profile?: 'student' | 'teacher';
@@ -133,11 +134,11 @@ const RegistrationForm = ({
         primary_code: primaryCode,
         school_codes: schoolCodes,
       });
-      toast.success('Conta criada com sucesso!');
+      toast.success(t('Conta criada com sucesso!'));
       onSubmit();
     } catch (err: any) {
       console.warn('Erro ao criar conta via API:', err);
-      const msg = err?.response?.data?.message || err?.message || 'Erro ao realizar cadastro';
+      const msg = err?.response?.data?.message || err?.message || t('Erro ao realizar cadastro');
       toast.error(msg);
     } finally {
       setLoading(false);
@@ -165,16 +166,16 @@ const RegistrationForm = ({
         onClick={onBack}
         className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors mb-4"
       >
-        <ArrowLeft className="w-4 h-4" /> Voltar
+        <ArrowLeft className="w-4 h-4" /> {t('Voltar')}
       </button>
 
       <AuthLogo />
 
       <h1 className="text-[22px] font-semibold text-center text-foreground mb-1">
-        Crie sua conta
+        {t('Crie sua conta')}
       </h1>
       <p className="text-sm text-center text-muted-foreground mb-6">
-        Preencha os campos abaixo para concluir seu cadastro
+        {t('Preencha os campos abaixo para concluir seu cadastro')}
       </p>
 
       <form onSubmit={handleSubmit} className="space-y-3">
@@ -184,7 +185,7 @@ const RegistrationForm = ({
           <input
             ref={nameRef}
             type="text"
-            placeholder="Nome completo"
+            placeholder={t('Nome completo')}
             className="apple-input pl-10"
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -198,7 +199,7 @@ const RegistrationForm = ({
             <AtSign className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <input
               type="text"
-              placeholder="Nome de usuário"
+              placeholder={t('Nome de usuário')}
               className="apple-input pl-10 pr-10"
               value={username}
               onChange={(e) => handleUsernameChange(e.target.value)}
@@ -215,7 +216,7 @@ const RegistrationForm = ({
             )}
           </div>
           {usernameAvailable === false && (
-            <p className="text-xs text-destructive mt-1 ml-1">Este nome de usuário já está em uso</p>
+            <p className="text-xs text-destructive mt-1 ml-1">{t('Este nome de usuário já está em uso')}</p>
           )}
         </motion.div>
 
@@ -225,7 +226,7 @@ const RegistrationForm = ({
             <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <input
               type="email"
-              placeholder="E-mail"
+              placeholder={t('E-mail')}
               className="apple-input pl-10 pr-10"
               value={email}
               onChange={(e) => handleEmailChange(e.target.value)}
@@ -242,7 +243,7 @@ const RegistrationForm = ({
             )}
           </div>
           {email && !emailValid && (
-            <p className="text-xs text-destructive mt-1 ml-1">Formato de e-mail inválido</p>
+            <p className="text-xs text-destructive mt-1 ml-1">{t('Formato de e-mail inválido')}</p>
           )}
         </motion.div>
 
@@ -263,7 +264,7 @@ const RegistrationForm = ({
           <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <input
             type={showPassword ? 'text' : 'password'}
-            placeholder="Crie uma senha"
+            placeholder={t('Crie uma senha')}
             className="apple-input pl-10 pr-16"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -294,10 +295,10 @@ const RegistrationForm = ({
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   className="absolute right-0 bottom-full mb-2 w-56 p-3 bg-card rounded-xl shadow-lg border border-border text-xs z-20"
                 >
-                  <p className="font-semibold text-foreground mb-1.5">Use uma senha segura!</p>
+                  <p className="font-semibold text-foreground mb-1.5">{t('Use uma senha segura!')}</p>
                   <ul className="space-y-0.5 text-muted-foreground">
-                    <li>• Pelo menos 6 caracteres</li>
-                    <li>• Letras e números</li>
+                    <li>{t('• Pelo menos 6 caracteres')}</li>
+                    <li>{t('• Letras e números')}</li>
                   </ul>
                 </motion.div>
               )}
@@ -310,7 +311,7 @@ const RegistrationForm = ({
           <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <input
             type={showConfirm ? 'text' : 'password'}
-            placeholder="Confirme sua senha"
+            placeholder={t('Confirme sua senha')}
             className={`apple-input pl-10 pr-10 ${
               confirmPassword && !passwordsMatch ? 'input-error border-destructive' : ''
             }`}
@@ -326,12 +327,12 @@ const RegistrationForm = ({
             {showConfirm ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
           </button>
           {confirmPassword && !passwordsMatch && (
-            <p className="text-xs text-destructive mt-1 ml-1">As senhas não coincidem</p>
+            <p className="text-xs text-destructive mt-1 ml-1">{t('As senhas não coincidem')}</p>
           )}
         </motion.div>
 
         <button type="submit" className="apple-btn mt-4" disabled={!formValid || loading}>
-          {loading ? <Loader2 className="w-5 h-5 animate-spin mx-auto" /> : 'Criar conta'}
+          {loading ? <Loader2 className="w-5 h-5 animate-spin mx-auto" /> : t('Criar conta')}
         </button>
       </form>
     </motion.div>

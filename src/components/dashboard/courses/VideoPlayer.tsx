@@ -13,6 +13,7 @@ import { Lesson, Module, Course } from './coursesData';
 import { sendModuleLesson, getModuleLesson } from '@/_base/services/course';
 import { IHubModuleLesson } from '@/_base/interfaces/module';
 import { toast } from 'sonner';
+import { t } from '@/i18n';
 
 interface Props {
   course: Course;
@@ -94,10 +95,10 @@ const VideoPlayer = ({
         lesson_id: lesson.id,
         answers: [],
       });
-      toast.success('Aula concluída com sucesso!');
+      toast.success(t('Aula concluída com sucesso!'));
     } catch (err) {
       console.warn('Erro ao registrar conclusão do vídeo na API:', err);
-      toast.success('Aula marcada como concluída!');
+      toast.success(t('Aula marcada como concluída!'));
     } finally {
       setIsSubmitting(false);
       setMarkedComplete(true);
@@ -136,7 +137,7 @@ const VideoPlayer = ({
             className="flex items-center gap-1.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-3 py-1.5 rounded-full flex-shrink-0"
           >
             <CheckCircle2 className="w-4 h-4" />
-            <span className="text-xs font-semibold">Concluído</span>
+            <span className="text-xs font-semibold">{t('Concluído')}</span>
           </motion.div>
         ) : (
           <button
@@ -146,7 +147,7 @@ const VideoPlayer = ({
             className="apple-btn text-xs py-2 px-3 flex items-center gap-1.5"
           >
             <CheckCircle2 className="w-4 h-4" />
-            <span>{isSubmitting ? 'Salvando...' : 'Marcar como Concluída'}</span>
+            <span>{isSubmitting ? t('Salvando...') : t('Marcar como Concluída')}</span>
           </button>
         )}
       </div>
@@ -157,7 +158,7 @@ const VideoPlayer = ({
           {isLoadingVideo ? (
             <div className="flex flex-col items-center justify-center gap-3 p-8 text-center text-muted-foreground">
               <Loader2 className="w-8 h-8 text-primary animate-spin" />
-              <p className="text-sm font-medium">Carregando arquivo de vídeo...</p>
+              <p className="text-sm font-medium">{t('Carregando arquivo de vídeo...')}</p>
             </div>
           ) : videoUrl ? (
             <video
@@ -191,14 +192,14 @@ const VideoPlayer = ({
               }}
             >
               <source src={videoUrl} type="video/mp4" />
-              Seu navegador não suporta a tag de vídeo HTML5.
+              {t('Seu navegador não suporta a tag de vídeo HTML5.')}
             </video>
           ) : (
             <div className="flex flex-col items-center justify-center gap-3 p-8 text-center text-muted-foreground">
               <div className="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center">
                 <Play className="w-8 h-8 text-white/50 ml-1" />
               </div>
-              <p className="text-sm font-medium">Nenhum arquivo de vídeo anexado a esta aula.</p>
+              <p className="text-sm font-medium">{t('Nenhum arquivo de vídeo anexado a esta aula.')}</p>
             </div>
           )}
         </div>
@@ -208,10 +209,10 @@ const VideoPlayer = ({
       <div className="glass-card rounded-2xl p-5 border border-border/50 space-y-3">
         <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
           <FileText className="w-4 h-4 text-primary" />
-          <span>Materiais de Apoio e Anexos</span>
+          <span>{t('Materiais de Apoio e Anexos')}</span>
         </h3>
         <p className="text-xs text-muted-foreground">
-          Faça o download do esquemático de ligação e do código-fonte para acompanhar as etapas práticas da aula.
+          {t('Faça o download do esquemático de ligação e do código-fonte para acompanhar as etapas práticas da aula.')}
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
@@ -227,9 +228,9 @@ const VideoPlayer = ({
             </div>
             <button
               type="button"
-              onClick={() => toast.success('Iniciando download do material complementar...')}
+              onClick={() => toast.success(t('Iniciando download do material complementar...'))}
               className="p-1.5 rounded-lg hover:bg-accent text-muted-foreground hover:text-foreground transition-colors"
-              title="Baixar material"
+              title={t('Baixar material')}
             >
               <Download className="w-4 h-4" />
             </button>
@@ -241,8 +242,8 @@ const VideoPlayer = ({
                 <ExternalLink className="w-4 h-4" />
               </div>
               <div>
-                <p className="text-xs font-semibold text-foreground">Diagrama de Conexão no Tinkercad</p>
-                <p className="text-[10px] text-muted-foreground">Link externo interativo</p>
+                <p className="text-xs font-semibold text-foreground">{t('Diagrama de Conexão no Tinkercad')}</p>
+                <p className="text-[10px] text-muted-foreground">{t('Link externo interativo')}</p>
               </div>
             </div>
             <a
@@ -250,7 +251,7 @@ const VideoPlayer = ({
               target="_blank"
               rel="noreferrer"
               className="p-1.5 rounded-lg hover:bg-accent text-muted-foreground hover:text-foreground transition-colors"
-              title="Abrir no Tinkercad"
+              title={t('Abrir no Tinkercad')}
             >
               <ExternalLink className="w-4 h-4" />
             </a>

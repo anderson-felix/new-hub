@@ -4,6 +4,7 @@ import { ArrowLeft, Loader2 } from 'lucide-react';
 import { checkPrimaryCode } from '@/_base/services/user';
 import AuthLogo from './AuthLogo';
 import { toast } from 'sonner';
+import { t } from '@/i18n';
 
 interface CodeInputProps {
   profile: 'student' | 'teacher';
@@ -64,15 +65,15 @@ const CodeInput = ({ profile, onBack, onSubmit }: CodeInputProps) => {
     try {
       const res = await checkPrimaryCode(profile, fullCode);
       if (res?.is_valid) {
-        toast.success('Código validado com sucesso!');
+        toast.success(t('Código validado com sucesso!'));
         onSubmit(fullCode);
       } else {
-        setError('Código inválido ou não encontrado.');
+        setError(t('Código inválido ou não encontrado.'));
         setShake(true);
         setTimeout(() => setShake(false), 500);
       }
     } catch (err: any) {
-      const msg = err?.response?.data?.message || 'Código inválido ou não encontrado.';
+      const msg = err?.response?.data?.message || t('Código inválido ou não encontrado.');
       setError(msg);
       setShake(true);
       setTimeout(() => setShake(false), 500);
@@ -83,8 +84,8 @@ const CodeInput = ({ profile, onBack, onSubmit }: CodeInputProps) => {
 
   const subtitle =
     profile === 'student'
-      ? 'Informe o código da sua turma fornecido pelo professor.'
-      : 'Informe o código fornecido pela sua instituição.';
+      ? t('Informe o código da sua turma fornecido pelo professor.')
+      : t('Informe o código fornecido pela sua instituição.');
 
   return (
     <motion.div
@@ -98,13 +99,13 @@ const CodeInput = ({ profile, onBack, onSubmit }: CodeInputProps) => {
         onClick={onBack}
         className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors mb-4"
       >
-        <ArrowLeft className="w-4 h-4" /> Voltar
+        <ArrowLeft className="w-4 h-4" /> {t('Voltar')}
       </button>
 
       <AuthLogo />
 
       <h1 className="text-[22px] font-semibold text-center text-foreground mb-1">
-        Informe o código de acesso
+        {t('Informe o código de acesso')}
       </h1>
       <p className="text-sm text-center text-muted-foreground mb-8">{subtitle}</p>
 
@@ -146,7 +147,7 @@ const CodeInput = ({ profile, onBack, onSubmit }: CodeInputProps) => {
         disabled={!isFilled || loading}
         className="apple-btn mt-6"
       >
-        {loading ? <Loader2 className="w-5 h-5 animate-spin mx-auto" /> : 'Verificar código'}
+        {loading ? <Loader2 className="w-5 h-5 animate-spin mx-auto" /> : t('Verificar código')}
       </button>
     </motion.div>
   );

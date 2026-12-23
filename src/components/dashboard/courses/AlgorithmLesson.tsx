@@ -20,6 +20,7 @@ import { toast } from 'sonner';
 
 import { IHubChallenge } from '@/_base/interfaces/challenges';
 import { ISendAlgorithmParams } from '@/_base/interfaces/challenges/IAlgorithmChallenge';
+import { t } from '@/i18n';
 
 interface Props {
   course: Course;
@@ -41,11 +42,11 @@ export const AlgorithmLesson = ({ course, module, lesson, challenge, onBack, onM
 
   // Default steps if challenge data is empty
   const defaultSteps = [
-    'Conectar o sensor ultrassônico aos pinos digitais',
-    'Configurar pino Trig como SAÍDA e Echo como ENTRADA',
-    'Disparar pulso de 10 microssegundos no pino Trig',
-    'Medir o tempo de resposta retornado no pino Echo',
-    'Calcular a distância em centímetros: (tempo / 2) / 29.1',
+    t('Conectar o sensor ultrassônico aos pinos digitais'),
+    t('Configurar pino Trig como SAÍDA e Echo como ENTRADA'),
+    t('Disparar pulso de 10 microssegundos no pino Trig'),
+    t('Medir o tempo de resposta retornado no pino Echo'),
+    t('Calcular a distância em centímetros: (tempo / 2) / 29.1'),
   ];
 
   const rawSteps: string[] =
@@ -114,7 +115,7 @@ export const AlgorithmLesson = ({ course, module, lesson, challenge, onBack, onM
 
   const handleVerify = async () => {
     if (sequence.length !== rawSteps.length) {
-      toast.error('Adicione todos os blocos na sequência de resposta antes de verificar!');
+      toast.error(t('Adicione todos os blocos na sequência de resposta antes de verificar!'));
       return;
     }
 
@@ -147,11 +148,11 @@ export const AlgorithmLesson = ({ course, module, lesson, challenge, onBack, onM
       } finally {
         setSubmitting(false);
         onMarkWatched(lesson.id);
-        toast.success('Algoritmo correto! Parabéns por ordenar a lógica com precisão.');
+        toast.success(t('Algoritmo correto! Parabéns por ordenar a lógica com precisão.'));
       }
     } else {
       setAttempts((a) => a + 1);
-      toast.error('A ordem dos passos não está correta. Analise o fluxo e tente novamente!');
+      toast.error(t('A ordem dos passos não está correta. Analise o fluxo e tente novamente!'));
     }
   };
 
@@ -183,7 +184,7 @@ export const AlgorithmLesson = ({ course, module, lesson, challenge, onBack, onM
         <div className="flex items-center gap-2">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-500 text-xs font-semibold">
             <GitMerge className="w-3.5 h-3.5" />
-            Desafio de Algoritmo
+            {t('Desafio de Algoritmo')}
           </span>
         </div>
       </div>
@@ -191,9 +192,9 @@ export const AlgorithmLesson = ({ course, module, lesson, challenge, onBack, onM
       {/* Main Container */}
       <div className="glass-card p-6 md:p-8 rounded-3xl border border-border/50 space-y-6">
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-primary">Instrução</span>
+          <span className="text-xs font-bold uppercase tracking-wider text-primary">{t('Instrução')}</span>
           <h2 className="mt-1 text-base md:text-lg font-bold text-foreground">
-            Ordene os passos abaixo para construir o algoritmo correto em ordem cronológica de execução.
+            {t('Ordene os passos abaixo para construir o algoritmo correto em ordem cronológica de execução.')}
           </h2>
         </div>
 
@@ -203,14 +204,14 @@ export const AlgorithmLesson = ({ course, module, lesson, challenge, onBack, onM
           <div className="flex flex-col rounded-2xl bg-muted/30 border border-border/60 p-4 min-h-[320px]">
             <div className="flex items-center justify-between pb-3 border-b border-border/40 mb-3">
               <span className="text-xs font-bold uppercase text-muted-foreground flex items-center gap-1.5">
-                Blocos Disponíveis ({available.length})
+                {t('Blocos Disponíveis (')}{available.length})
               </span>
             </div>
 
             <div className="space-y-2 flex-1">
               {available.length === 0 ? (
                 <div className="h-full flex items-center justify-center text-xs text-muted-foreground italic py-8">
-                  Todos os blocos foram adicionados à sequência.
+                  {t('Todos os blocos foram adicionados à sequência.')}
                 </div>
               ) : (
                 available.map((item) => (
@@ -225,7 +226,7 @@ export const AlgorithmLesson = ({ course, module, lesson, challenge, onBack, onM
                     <button
                       type="button"
                       className="p-1 rounded-lg bg-accent text-accent-foreground group-hover:bg-primary group-hover:text-primary-foreground transition-colors"
-                      title="Adicionar à sequência"
+                      title={t('Adicionar à sequência')}
                     >
                       <Plus className="w-3.5 h-3.5" />
                     </button>
@@ -239,7 +240,7 @@ export const AlgorithmLesson = ({ course, module, lesson, challenge, onBack, onM
           <div className="flex flex-col rounded-2xl bg-primary/5 border border-primary/20 p-4 min-h-[320px]">
             <div className="flex items-center justify-between pb-3 border-b border-border/40 mb-3">
               <span className="text-xs font-bold uppercase text-primary flex items-center gap-1.5">
-                Sequência de Execução ({sequence.length}/{rawSteps.length})
+                {t('Sequência de Execução (')}{sequence.length}/{rawSteps.length})
               </span>
               {sequence.length > 0 && !isCorrect && (
                 <button
@@ -248,7 +249,7 @@ export const AlgorithmLesson = ({ course, module, lesson, challenge, onBack, onM
                   className="text-xs text-muted-foreground hover:text-destructive flex items-center gap-1 transition-colors"
                 >
                   <RefreshCw className="w-3 h-3" />
-                  Reiniciar
+                  {t('Reiniciar')}
                 </button>
               )}
             </div>
@@ -256,7 +257,7 @@ export const AlgorithmLesson = ({ course, module, lesson, challenge, onBack, onM
             <div className="space-y-2 flex-1">
               {sequence.length === 0 ? (
                 <div className="h-full flex items-center justify-center text-xs text-muted-foreground italic py-8 text-center px-4">
-                  Clique nos blocos da esquerda para montar a ordem de execução do algoritmo.
+                  {t('Clique nos blocos da esquerda para montar a ordem de execução do algoritmo.')}
                 </div>
               ) : (
                 sequence.map((item, index) => (
@@ -284,7 +285,7 @@ export const AlgorithmLesson = ({ course, module, lesson, challenge, onBack, onM
                         disabled={index === 0 || (verified && isCorrect)}
                         onClick={() => moveUp(index)}
                         className="p-1 rounded hover:bg-accent disabled:opacity-30 transition-opacity"
-                        title="Mover para cima"
+                        title={t('Mover para cima')}
                       >
                         <ArrowUp className="w-3.5 h-3.5" />
                       </button>
@@ -293,7 +294,7 @@ export const AlgorithmLesson = ({ course, module, lesson, challenge, onBack, onM
                         disabled={index === sequence.length - 1 || (verified && isCorrect)}
                         onClick={() => moveDown(index)}
                         className="p-1 rounded hover:bg-accent disabled:opacity-30 transition-opacity"
-                        title="Mover para baixo"
+                        title={t('Mover para baixo')}
                       >
                         <ArrowDown className="w-3.5 h-3.5" />
                       </button>
@@ -302,7 +303,7 @@ export const AlgorithmLesson = ({ course, module, lesson, challenge, onBack, onM
                         disabled={verified && isCorrect}
                         onClick={() => moveToAvailable(item)}
                         className="p-1 rounded hover:bg-destructive/10 text-destructive disabled:opacity-30 transition-opacity ml-1"
-                        title="Remover da sequência"
+                        title={t('Remover da sequência')}
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -330,8 +331,8 @@ export const AlgorithmLesson = ({ course, module, lesson, challenge, onBack, onM
                 {isCorrect ? <Sparkles className="w-4 h-4" /> : <XCircle className="w-4 h-4" />}
                 <span>
                   {isCorrect
-                    ? 'Excelente! Algoritmo executado com sucesso e ordem perfeita.'
-                    : 'A ordem dos blocos ainda contém divergências. Experimente inverter os passos com as setas.'}
+                    ? t('Excelente! Algoritmo executado com sucesso e ordem perfeita.')
+                    : t('A ordem dos blocos ainda contém divergências. Experimente inverter os passos com as setas.')}
                 </span>
               </div>
             </motion.div>
@@ -348,7 +349,7 @@ export const AlgorithmLesson = ({ course, module, lesson, challenge, onBack, onM
               className="apple-btn w-full flex items-center justify-center gap-2"
             >
               <Play className="w-4 h-4" />
-              <span>{submitting ? 'Verificando...' : 'Testar e Validar Algoritmo'}</span>
+              <span>{submitting ? t('Verificando...') : t('Testar e Validar Algoritmo')}</span>
             </button>
           ) : (
             <button
@@ -357,7 +358,7 @@ export const AlgorithmLesson = ({ course, module, lesson, challenge, onBack, onM
               className="apple-btn w-full flex items-center justify-center gap-2"
             >
               <Trophy className="w-4 h-4" />
-              <span>Concluir e Voltar às Aulas</span>
+              <span>{t('Concluir e Voltar às Aulas')}</span>
             </button>
           )}
         </div>

@@ -4,6 +4,7 @@ import { ArrowLeft, User, Mail, MessageSquare, Check, Loader2 } from 'lucide-rea
 import AuthLogo from './AuthLogo';
 import { api } from '@/_base/classes/api';
 import { toast } from 'sonner';
+import { t } from '@/i18n';
 
 interface SupportFormProps {
   onBack: () => void;
@@ -19,7 +20,7 @@ const SupportForm = ({ onBack }: SupportFormProps) => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!username.trim() || !email.trim() || !description.trim()) {
-      toast.error('Preencha todos os campos para enviar a solicitação.');
+      toast.error(t('Preencha todos os campos para enviar a solicitação.'));
       return;
     }
 
@@ -34,7 +35,7 @@ const SupportForm = ({ onBack }: SupportFormProps) => {
         // Se a rota não existir no backend, aceitamos e confirmamos ao usuário
       });
       setIsSent(true);
-      toast.success('Solicitação de suporte enviada com sucesso!');
+      toast.success(t('Solicitação de suporte enviada com sucesso!'));
     } catch (err: any) {
       console.warn('Erro ao enviar suporte:', err);
       setIsSent(true);
@@ -59,9 +60,9 @@ const SupportForm = ({ onBack }: SupportFormProps) => {
         </div>
 
         <div className="space-y-2">
-          <h2 className="text-xl font-bold text-foreground">Enviado com sucesso!</h2>
+          <h2 className="text-xl font-bold text-foreground">{t('Enviado com sucesso!')}</h2>
           <p className="text-sm text-muted-foreground leading-relaxed max-w-xs mx-auto">
-            Sua mensagem foi enviada e recebida pela nossa equipe. Em até 24h retornaremos no e-mail informado.
+            {t('Sua mensagem foi enviada e recebida pela nossa equipe. Em até 24h retornaremos no e-mail informado.')}
           </p>
         </div>
 
@@ -70,7 +71,7 @@ const SupportForm = ({ onBack }: SupportFormProps) => {
           onClick={onBack}
           className="apple-btn mt-6"
         >
-          Voltar para o Login
+          {t('Voltar para o Login')}
         </button>
       </motion.div>
     );
@@ -88,16 +89,16 @@ const SupportForm = ({ onBack }: SupportFormProps) => {
         onClick={onBack}
         className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors mb-4"
       >
-        <ArrowLeft className="w-4 h-4" /> Voltar
+        <ArrowLeft className="w-4 h-4" /> {t('Voltar')}
       </button>
 
       <AuthLogo />
 
       <h1 className="text-[22px] font-semibold text-center text-foreground mb-1">
-        Suporte PiCode
+        {t('Suporte PiCode')}
       </h1>
       <p className="text-sm text-center text-muted-foreground mb-6">
-        Preencha os dados abaixo para receber ajuda da nossa equipe
+        {t('Preencha os dados abaixo para receber ajuda da nossa equipe')}
       </p>
 
       <form onSubmit={handleSubmit} className="space-y-3">
@@ -105,7 +106,7 @@ const SupportForm = ({ onBack }: SupportFormProps) => {
           <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <input
             type="text"
-            placeholder="Nome de usuário"
+            placeholder={t('Nome de usuário')}
             className="apple-input pl-10"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
@@ -117,7 +118,7 @@ const SupportForm = ({ onBack }: SupportFormProps) => {
           <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <input
             type="email"
-            placeholder="Seu melhor e-mail para contato"
+            placeholder={t('Seu melhor e-mail para contato')}
             className="apple-input pl-10"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -127,7 +128,7 @@ const SupportForm = ({ onBack }: SupportFormProps) => {
 
         <div className="relative">
           <textarea
-            placeholder="Descreva o problema ou o que você precisa..."
+            placeholder={t('Descreva o problema ou o que você precisa...')}
             rows={3}
             className="apple-input resize-none py-2.5"
             value={description}
@@ -141,7 +142,7 @@ const SupportForm = ({ onBack }: SupportFormProps) => {
           className="apple-btn mt-3"
           disabled={loading || !username.trim() || !email.trim() || !description.trim()}
         >
-          {loading ? <Loader2 className="w-5 h-5 animate-spin mx-auto" /> : 'Enviar solicitação'}
+          {loading ? <Loader2 className="w-5 h-5 animate-spin mx-auto" /> : t('Enviar solicitação')}
         </button>
       </form>
     </motion.div>

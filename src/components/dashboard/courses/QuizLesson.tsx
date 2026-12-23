@@ -7,6 +7,7 @@ import { toast } from 'sonner';
 
 import { IHubChallenge } from '@/_base/interfaces/challenges';
 import { ISendQuizParams } from '@/_base/interfaces/challenges/IQuizChallenge';
+import { t } from '@/i18n';
 
 interface Props {
   course: Course;
@@ -21,15 +22,15 @@ interface Props {
 const QuizLesson = ({ course, module, lesson, challenge, onBack, onMarkWatched, onAnswer }: Props) => {
   const challengeAnswers = challenge?.data?.quiz_answers;
   const quiz = challengeAnswers && challengeAnswers.length > 0 ? {
-    question: challenge.title || challenge.description || 'Pergunta',
+    question: challenge.title || challenge.description || t('Pergunta'),
     options: challengeAnswers.map((a) => a.text),
     correctIndex: challengeAnswers.findIndex((a) => a.is_correct) >= 0 ? challengeAnswers.findIndex((a) => a.is_correct) : 0,
     explanation: challenge.description || '',
   } : lesson.quiz_data || {
-    question: 'Qual é o componente responsável pelo processamento principal no microcontrolador?',
-    options: ['Processador / CPU', 'Resistor', 'Capacitor', 'Diodo'],
+    question: t('Qual é o componente responsável pelo processamento principal no microcontrolador?'),
+    options: [t('Processador / CPU'), 'Resistor', 'Capacitor', t('Diodo')],
     correctIndex: 0,
-    explanation: 'A CPU executa as instruções do programa compilado.',
+    explanation: t('A CPU executa as instruções do programa compilado.'),
   };
 
   const challengeId = challenge?.id || lesson.challenge_data?.id || lesson.id;
@@ -74,11 +75,11 @@ const QuizLesson = ({ course, module, lesson, challenge, onBack, onMarkWatched, 
       } finally {
         setSubmitting(false);
         onMarkWatched(lesson.id);
-        toast.success('Resposta correta! Aula marcada como concluída.');
+        toast.success(t('Resposta correta! Aula marcada como concluída.'));
       }
     } else {
       setAttempts((a) => a + 1);
-      toast.error('Resposta incorreta. Tente novamente!');
+      toast.error(t('Resposta incorreta. Tente novamente!'));
     }
   };
 
@@ -116,7 +117,7 @@ const QuizLesson = ({ course, module, lesson, challenge, onBack, onMarkWatched, 
         <div className="flex items-center gap-2">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold">
             <HelpCircle className="w-3.5 h-3.5" />
-            Desafio Quiz
+            {t('Desafio Quiz')}
           </span>
         </div>
       </div>
@@ -124,7 +125,7 @@ const QuizLesson = ({ course, module, lesson, challenge, onBack, onMarkWatched, 
       {/* Quiz Card */}
       <div className="glass-card max-w-2xl mx-auto p-6 md:p-8 rounded-3xl border border-border/50 space-y-6">
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-primary">Pergunta</span>
+          <span className="text-xs font-bold uppercase tracking-wider text-primary">{t('Pergunta')}</span>
           <h2 className="mt-2 text-lg md:text-xl font-bold text-foreground leading-snug">
             {quiz.question}
           </h2>
@@ -186,7 +187,7 @@ const QuizLesson = ({ course, module, lesson, challenge, onBack, onMarkWatched, 
             >
               <div className="flex items-center gap-2 font-bold text-sm">
                 {isCorrect ? <Sparkles className="w-4 h-4" /> : <XCircle className="w-4 h-4" />}
-                <span>{isCorrect ? 'Excelente! Você acertou!' : 'Quase lá! Tente novamente.'}</span>
+                <span>{isCorrect ? t('Excelente! Você acertou!') : t('Quase lá! Tente novamente.')}</span>
               </div>
               {quiz.explanation && isCorrect && (
                 <p className="mt-1 text-xs opacity-90">{quiz.explanation}</p>
@@ -204,7 +205,7 @@ const QuizLesson = ({ course, module, lesson, challenge, onBack, onMarkWatched, 
               onClick={handleCheck}
               className="apple-btn w-full"
             >
-              Verificar Resposta
+              {t('Verificar Resposta')}
             </button>
           ) : isCorrect ? (
             <button
@@ -213,7 +214,7 @@ const QuizLesson = ({ course, module, lesson, challenge, onBack, onMarkWatched, 
               className="apple-btn w-full flex items-center justify-center gap-2"
             >
               <Trophy className="w-4 h-4" />
-              <span>Concluir e Voltar às Aulas</span>
+              <span>{t('Concluir e Voltar às Aulas')}</span>
             </button>
           ) : (
             <button
@@ -222,7 +223,7 @@ const QuizLesson = ({ course, module, lesson, challenge, onBack, onMarkWatched, 
               className="apple-btn w-full flex items-center justify-center gap-2"
             >
               <RefreshCw className="w-4 h-4" />
-              <span>Tentar Novamente</span>
+              <span>{t('Tentar Novamente')}</span>
             </button>
           )}
         </div>

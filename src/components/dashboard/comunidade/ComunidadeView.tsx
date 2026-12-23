@@ -34,6 +34,7 @@ import {
 } from '@/_base/services/community';
 import { getPresignedUrl, uploadFile } from '@/_base/services/upload';
 import { toast } from 'sonner';
+import { language, t } from '@/i18n';
 
 interface RawReactionsMap {
   like: string[];
@@ -72,10 +73,10 @@ interface CommentDisplay {
 }
 
 const reactionIcons: Record<string, { icon: typeof ThumbsUp; color: string; label: string }> = {
-  like: { icon: ThumbsUp, color: 'text-blue-500', label: 'Curtir' },
-  heart: { icon: Heart, color: 'text-red-500', label: 'Amei' },
-  star: { icon: Star, color: 'text-yellow-500', label: 'Estrela' },
-  light: { icon: Sparkles, color: 'text-amber-500', label: 'Inspirador' },
+  like: { icon: ThumbsUp, color: 'text-blue-500', label: t('Curtir') },
+  heart: { icon: Heart, color: 'text-red-500', label: t('Amei') },
+  star: { icon: Star, color: 'text-yellow-500', label: t('Estrela') },
+  light: { icon: Sparkles, color: 'text-amber-500', label: t('Inspirador') },
 };
 
 const getInitials = (name: string) =>
@@ -97,14 +98,14 @@ const formatTimeAgo = (dateStr: string | Date) => {
   try {
     const diff = Date.now() - new Date(dateStr).getTime();
     const minutes = Math.floor(diff / 60000);
-    if (minutes < 1) return 'agora';
-    if (minutes < 60) return `há ${minutes}m`;
+    if (minutes < 1) return t('agora');
+    if (minutes < 60) return t('há {0}m', minutes);
     const hours = Math.floor(minutes / 60);
-    if (hours < 24) return `há ${hours}h`;
+    if (hours < 24) return t('há {0}h', hours);
     const days = Math.floor(hours / 24);
-    return `há ${days}d`;
+    return t('há {0}d', days);
   } catch {
-    return 'recentemente';
+    return t('recentemente');
   }
 };
 
@@ -178,7 +179,7 @@ const CommentItem = ({
                 <button
                   onClick={() => onDelete(comment.id)}
                   className="opacity-0 group-hover:opacity-100 transition-opacity p-1 text-muted-foreground hover:text-destructive"
-                  title="Excluir resposta"
+                  title={t('Excluir resposta')}
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
@@ -195,7 +196,7 @@ const CommentItem = ({
                 onClick={() => setShowReply(!showReply)}
                 className="flex items-center gap-1 text-[11px] font-medium text-primary hover:underline"
               >
-                <Reply className="h-3 w-3" /> Responder
+                <Reply className="h-3 w-3" /> {t('Responder')}
               </button>
             </div>
             <ReactionBar reactions={comment.reactions} onReact={(type) => onReact(comment.id, type)} />
@@ -210,7 +211,7 @@ const CommentItem = ({
               <input
                 value={replyText}
                 onChange={(e) => setReplyText(e.target.value)}
-                placeholder="Escreva uma resposta..."
+                placeholder={t('Escreva uma resposta...')}
                 className="min-w-0 flex-1 rounded-full border border-border/50 bg-accent/50 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-primary/30 sm:px-4 sm:text-sm"
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' && replyText.trim()) {
@@ -241,8 +242,7 @@ const CommentItem = ({
                 onClick={() => setShowReplies(!showReplies)}
                 className="text-xs text-muted-foreground hover:text-foreground"
               >
-                {showReplies ? '▾' : '▸'} {comment.replies.length} resposta
-                {comment.replies.length > 1 ? 's' : ''}
+                {showReplies ? '▾' : '▸'} {t(comment.replies.length > 1 ? '{0} respostas' : '{0} resposta', comment.replies.length)}
               </button>
               {showReplies &&
                 comment.replies.map((r) => (
@@ -310,7 +310,7 @@ const PostCard = ({
             <button
               onClick={() => onDeletePost(post.id)}
               className="p-1.5 text-muted-foreground hover:text-destructive rounded-lg hover:bg-destructive/10 transition-colors"
-              title="Excluir postagem"
+              title={t('Excluir postagem')}
             >
               <Trash2 className="w-4 h-4" />
             </button>
@@ -356,7 +356,7 @@ const PostCard = ({
           {expandedImage && (
             <img
               src={expandedImage.startsWith('http') ? expandedImage : `https://hub-files-hml.s3.amazonaws.com/${expandedImage}`}
-              alt="Visualização"
+              alt={t('Visualização')}
               className="w-full max-h-[85vh] object-contain"
             />
           )}
@@ -370,7 +370,7 @@ const PostCard = ({
           className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground"
         >
           <MessageCircle className="h-4 w-4" />
-          <span>{post.comments.length} comentários</span>
+          <span>{t(language === 'en' && post.comments.length === 1 ? '{0} comentário' : '{0} comentários', post.comments.length)}</span>
         </button>
       </div>
 
@@ -393,7 +393,7 @@ const PostCard = ({
             <input
               value={commentText}
               onChange={(e) => setCommentText(e.target.value)}
-              placeholder="Escreva um comentário..."
+              placeholder={t('Escreva um comentário...')}
               className="min-w-0 flex-1 rounded-full border border-border/50 bg-background/80 px-4 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-primary/30 sm:text-sm"
               onKeyDown={(e) => {
                 if (e.key === 'Enter' && commentText.trim()) {
@@ -476,7 +476,7 @@ export const ComunidadeView = () => {
 
         return {
           id: subReply.id,
-          author: (subReply.user as any)?.display_name || subReply.user?.name || 'Usuário PiCode',
+          author: (subReply.user as any)?.display_name || subReply.user?.name || t('Usuário PiCode'),
           avatar: subReply.user?.avatar || '',
           institution: subReply.user?.username || 'PiCode',
           text: subReply.content,
@@ -494,7 +494,7 @@ export const ComunidadeView = () => {
 
       return {
         id: reply.id,
-        author: (reply.user as any)?.display_name || reply.user?.name || 'Usuário PiCode',
+        author: (reply.user as any)?.display_name || reply.user?.name || t('Usuário PiCode'),
         avatar: reply.user?.avatar || '',
         institution: reply.user?.username || 'PiCode',
         text: reply.content,
@@ -509,7 +509,7 @@ export const ComunidadeView = () => {
     return {
       id: apiPost.id,
       title: apiPost.title,
-      author: (apiPost.user as any)?.display_name || apiPost.user?.name || 'Usuário PiCode',
+      author: (apiPost.user as any)?.display_name || apiPost.user?.name || t('Usuário PiCode'),
       avatar: apiPost.user?.avatar || '',
       institution: apiPost.user?.username || 'PiCode',
       text: apiPost.content,
@@ -591,12 +591,12 @@ export const ComunidadeView = () => {
         const localPost: PostDisplay = {
           id: Date.now().toString(),
           title: newPostTitle.trim() || undefined,
-          author: user?.name || 'Eu',
+          author: user?.name || t('Eu'),
           avatar: user?.avatar || '',
           institution: 'PiCode',
           text: newPostText,
           images: newPostPreviews,
-          timeAgo: 'agora',
+          timeAgo: t('agora'),
           rawReactions: { like: [], heart: [], star: [], light: [] },
           reactions: [
             { type: 'like', count: 0, reacted: false },
@@ -610,14 +610,14 @@ export const ComunidadeView = () => {
         setPosts((prev) => [localPost, ...prev]);
       }
 
-      toast.success('Publicação enviada com sucesso!');
+      toast.success(t('Publicação enviada com sucesso!'));
       setNewPostTitle('');
       setNewPostText('');
       setNewPostFiles([]);
       setNewPostPreviews([]);
     } catch (err) {
       console.error('Error creating post:', err);
-      toast.error('Erro ao enviar publicação');
+      toast.error(t('Erro ao enviar publicação'));
     } finally {
       setIsSending(false);
     }
@@ -674,11 +674,11 @@ export const ComunidadeView = () => {
 
       const c: CommentDisplay = {
         id: createdReply?.id || Date.now().toString(),
-        author: user?.name || 'Eu',
+        author: user?.name || t('Eu'),
         avatar: user?.avatar || '',
         institution: 'PiCode',
         text,
-        timeAgo: 'agora',
+        timeAgo: t('agora'),
         rawReactions: { like: [], heart: [], star: [], light: [] },
         reactions: [
           { type: 'like', count: 0, reacted: false },
@@ -691,9 +691,9 @@ export const ComunidadeView = () => {
       };
 
       setPosts((prev) => prev.map((p) => (p.id !== postId ? p : { ...p, comments: [...p.comments, c] })));
-      toast.success('Comentário enviado!');
+      toast.success(t('Comentário enviado!'));
     } catch (err) {
-      toast.error('Não foi possível enviar o comentário');
+      toast.error(t('Não foi possível enviar o comentário'));
     }
   };
 
@@ -706,11 +706,11 @@ export const ComunidadeView = () => {
 
       const reply: CommentDisplay = {
         id: createdReply?.id || Date.now().toString(),
-        author: user?.name || 'Eu',
+        author: user?.name || t('Eu'),
         avatar: user?.avatar || '',
         institution: 'PiCode',
         text,
-        timeAgo: 'agora',
+        timeAgo: t('agora'),
         rawReactions: { like: [], heart: [], star: [], light: [] },
         reactions: [
           { type: 'like', count: 0, reacted: false },
@@ -734,9 +734,9 @@ export const ComunidadeView = () => {
               }
         )
       );
-      toast.success('Resposta enviada!');
+      toast.success(t('Resposta enviada!'));
     } catch (err) {
-      toast.error('Não foi possível responder');
+      toast.error(t('Não foi possível responder'));
     }
   };
 
@@ -835,7 +835,7 @@ export const ComunidadeView = () => {
       await deleteCommunityPost(id);
       if (type === 'post') {
         setPosts((prev) => prev.filter((p) => p.id !== id));
-        toast.success('Publicação excluída com sucesso!');
+        toast.success(t('Publicação excluída com sucesso!'));
       } else {
         setPosts((prev) =>
           prev.map((p) => ({
@@ -848,10 +848,10 @@ export const ComunidadeView = () => {
               })),
           }))
         );
-        toast.success('Resposta excluída com sucesso!');
+        toast.success(t('Resposta excluída com sucesso!'));
       }
     } catch {
-      toast.error('Erro ao excluir item');
+      toast.error(t('Erro ao excluir item'));
     }
   };
 
@@ -868,14 +868,14 @@ export const ComunidadeView = () => {
           type="text"
           value={newPostTitle}
           onChange={(e) => setNewPostTitle(e.target.value)}
-          placeholder="Título da publicação (opcional)..."
+          placeholder={t('Título da publicação (opcional)...')}
           className="w-full text-sm font-semibold bg-transparent border-b border-border/40 pb-2 text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-primary/60 transition-colors"
         />
 
         <textarea
           value={newPostText}
           onChange={(e) => setNewPostText(e.target.value)}
-          placeholder="Compartilhe suas ideias, projetos ou dúvidas com a comunidade PiCode..."
+          placeholder={t('Compartilhe suas ideias, projetos ou dúvidas com a comunidade PiCode...')}
           className="min-h-[90px] w-full resize-none bg-transparent text-xs text-foreground placeholder:text-muted-foreground focus:outline-none sm:min-h-[110px] sm:text-sm"
         />
 
@@ -913,7 +913,7 @@ export const ComunidadeView = () => {
               className="flex items-center gap-1.5 rounded-full bg-accent/60 px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
             >
               <ImageIcon className="h-3.5 w-3.5 text-primary" />
-              <span>Fotos</span>
+              <span>{t('Fotos')}</span>
             </button>
           </div>
 
@@ -927,7 +927,7 @@ export const ComunidadeView = () => {
             ) : (
               <Send className="h-3.5 w-3.5" />
             )}
-            <span>Publicar</span>
+            <span>{t('Publicar')}</span>
           </button>
         </div>
       </div>
@@ -936,11 +936,11 @@ export const ComunidadeView = () => {
       {isLoading ? (
         <div className="glass-card !rounded-2xl p-12 text-center flex flex-col items-center justify-center gap-3">
           <Loader2 className="w-6 h-6 animate-spin text-primary" />
-          <p className="text-xs text-muted-foreground">Carregando postagens da comunidade...</p>
+          <p className="text-xs text-muted-foreground">{t('Carregando postagens da comunidade...')}</p>
         </div>
       ) : posts.length === 0 ? (
         <div className="glass-card !rounded-2xl p-12 text-center text-muted-foreground text-sm">
-          Nenhuma publicação encontrada. Seja o primeiro a compartilhar algo!
+          {t('Nenhuma publicação encontrada. Seja o primeiro a compartilhar algo!')}
         </div>
       ) : (
         posts.map((post) => (
@@ -969,10 +969,10 @@ export const ComunidadeView = () => {
               <AlertTriangle className="h-5 w-5" />
             </div>
             <DialogTitle className="text-base font-bold text-foreground">
-              Excluir {deleteConfirm?.type === 'post' ? 'publicação' : 'resposta'}?
+              {deleteConfirm?.type === 'post' ? t('Excluir publicação?') : t('Excluir resposta?')}
             </DialogTitle>
             <DialogDescription className="text-xs text-muted-foreground">
-              Esta ação não pode ser desfeita e removerá o item permanentemente da comunidade.
+              {t('Esta ação não pode ser desfeita e removerá o item permanentemente da comunidade.')}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="gap-2 sm:gap-0 mt-4">
@@ -981,14 +981,14 @@ export const ComunidadeView = () => {
               onClick={() => setDeleteConfirm(null)}
               className="rounded-2xl text-xs"
             >
-              Cancelar
+              {t('Cancelar')}
             </Button>
             <Button
               variant="destructive"
               onClick={handleConfirmDelete}
               className="rounded-2xl text-xs"
             >
-              Excluir
+              {t('Excluir')}
             </Button>
           </DialogFooter>
         </DialogContent>

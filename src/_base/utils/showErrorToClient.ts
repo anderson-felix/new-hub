@@ -1,4 +1,5 @@
 import { toast as sonnerToast } from 'sonner';
+import { t } from '@/i18n';
 
 export interface ToastErrorOptions {
   title?: string;
@@ -18,16 +19,16 @@ export const showErrorToClient = (
     error?.response?.data?.message ||
     error?.response?.message ||
     error?.message ||
-    'Ocorreu um erro';
+    t('Ocorreu um erro');
 
   if (typeof toast === 'function') {
     toast({
       status: 'error',
-      title: String(message) || 'Erro',
-      description: String(message) || 'Erro',
+      title: String(message) || t('Erro'),
+      description: String(message) || t('Erro'),
       variant: 'destructive',
     });
   } else {
-    sonnerToast.error(String(message) || 'Erro inesperado');
+    sonnerToast.error(String(message) || t('Erro inesperado'));
   }
 };

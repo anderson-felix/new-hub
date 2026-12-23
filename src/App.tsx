@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createBrowserRouter, createRoutesFromElements, Route, RouterProvider, useRouteError } from "react-router-dom";
+import { createBrowserRouter, createRoutesFromElements, Navigate, Route, RouterProvider, useRouteError } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -27,11 +27,9 @@ import PlannerView from "@/components/dashboard/planner/PlannerView";
 import ReportsView from "@/components/dashboard/reports/ReportsView";
 import ReportDetailView from "@/components/dashboard/reports/ReportDetailView";
 import SupportAppointmentsView from "@/components/dashboard/support/SupportAppointmentsView";
-import RankingView from "@/components/dashboard/ranking/RankingView";
-import EventsView from "@/components/dashboard/events/EventsView";
-import StoreView from "@/components/dashboard/store/StoreView";
 import { BrainCircuit } from "lucide-react";
 import ErrorBoundary from "@/components/ErrorBoundary";
+import BootstrapStyles from "@/components/BootstrapStyles";
 import { lazy, Suspense } from "react";
 
 const CodeProjectPage = lazy(() => import("./pages/CodeProjectPage"));
@@ -118,24 +116,23 @@ const router = createBrowserRouter(createRoutesFromElements(
       <Route path="/support" element={<SupportAppointmentsView />} />
       <Route path="/appointments" element={<SupportAppointmentsView />} />
 
-      {/* Gamificação & Eventos */}
-      <Route path="/ranking" element={<RankingView />} />
-      <Route path="/events" element={<EventsView />} />
-      <Route path="/store" element={<StoreView />} />
-      <Route path="/coinstore" element={<StoreView />} />
+      {/* Ranking, Eventos e Loja ficam ocultos até terem dados reais da API */}
+      {["/ranking", "/events", "/store", "/coinstore"].map((path) => (
+        <Route key={path} path={path} element={<Navigate to="/dashboard" replace />} />
+      ))}
     </Route>
 
     {/* Fullscreen IDE Routes */}
     {import.meta.env.MODE === "code-poc" && <Route path="/experimentos/code/:modo?" element={
-      <Suspense fallback={null}><CodeProjectPage /></Suspense>
+      <BootstrapStyles><Suspense fallback={null}><CodeProjectPage /></Suspense></BootstrapStyles>
     } />}
     <Route path="/code/:folderId/:projectId" element={
-      <Suspense fallback={<p role="status">Carregando editor…</p>}><CodeProjectPage /></Suspense>
+      <BootstrapStyles><Suspense fallback={<p role="status">Carregando editor…</p>}><CodeProjectPage /></Suspense></BootstrapStyles>
     } />
-    <Route path="/vision-lab/:folderId/:projectId" element={<VisionLabPage />} />
+    <Route path="/vision-lab/:folderId/:projectId" element={<BootstrapStyles><VisionLabPage /></BootstrapStyles>} />
 
     {/* PDF Export Route */}
-    <Route path="/export-pdf/class-forms" element={<ExportPdfClassForms />} />
+    <Route path="/export-pdf/class-forms" element={<BootstrapStyles><ExportPdfClassForms /></BootstrapStyles>} />
 
     {/* Catch-all */}
     <Route path="*" element={<NotFound />} />

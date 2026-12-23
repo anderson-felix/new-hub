@@ -134,7 +134,8 @@ export default function CodeNavbar({ project }: IProps) {
     try {
       setIsSaving(true);
       const workspace = runnerContext.blocklyWorkspaceRef?.current?.getWorkspace?.();
-      await SerializationService.saveProject(contextAdapter, project, 'meu_projeto.json', workspace || undefined);
+      const saved = await SerializationService.saveProject(contextAdapter, project, 'meu_projeto.json', workspace || undefined);
+      if (!saved) return;
       toast({ title: 'Projeto salvo com sucesso!', status: 'success' });
     } catch (err) {
       console.error('[Navbar] Erro ao salvar:', err);

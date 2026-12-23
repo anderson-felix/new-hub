@@ -71,10 +71,7 @@ const Dashboard: React.FC<DashboardProps> = () => {
     if (path.includes('/library') || path.includes('/biblioteca')) return 'Biblioteca';
     if (path.includes('/community') || path.includes('/comunidade')) return 'Comunidade';
     if (path.includes('/reports')) return 'Relatórios';
-    if (path.includes('/ranking')) return 'Ranking';
-    if (path.includes('/events')) return 'Eventos';
     if (path.includes('/support') || path.includes('/appointments')) return 'Suporte';
-    if (path.includes('/store') || path.includes('/coinstore')) return 'Loja';
     return 'Home';
   }, [location.pathname, user?.role]);
 
@@ -142,10 +139,7 @@ const Dashboard: React.FC<DashboardProps> = () => {
       'Biblioteca': '/library',
       'Comunidade': '/community',
       'Relatórios': '/reports',
-      'Ranking': '/ranking',
-      'Eventos': '/events',
       'Suporte': '/support',
-      'Loja': '/store',
     };
     const route = navRoutes[navLabel] || '/dashboard';
     navigate(route);

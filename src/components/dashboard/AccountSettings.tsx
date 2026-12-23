@@ -144,7 +144,7 @@ const AccountSettings = ({ isDark, onToggleTheme }: Props) => {
         </button>
       </div>
 
-      <div className="space-y-4">
+      <div className="space-y-3">
         {/* Foto de perfil */}
         <div>
           <label className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-muted-foreground">

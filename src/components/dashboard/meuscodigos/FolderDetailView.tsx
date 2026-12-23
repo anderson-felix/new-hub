@@ -113,7 +113,10 @@ const FolderDetailView = ({
           ]);
           if (mounted && projectFolder) {
             setFolderName(projectFolder.name || 'Pasta');
-            const mapped = (projectFolder.projects || []).map((p: any) => ({
+            const recentFirst = [...(projectFolder.projects || [])].sort(
+              (a, b) => new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime()
+            );
+            const mapped = recentFirst.map((p: any) => ({
               id: p.id,
               name: p.name,
               createdAt: p.created_at ? new Date(p.created_at).toLocaleDateString('pt-BR') : 'Recente',

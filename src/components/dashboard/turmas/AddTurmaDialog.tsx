@@ -115,7 +115,8 @@ const AddTurmaDialog = ({
                 <button
                   disabled={isSubmitting}
                   onClick={() => onOpenChange(false)}
-                  className="p-2 rounded-xl hover:bg-accent text-muted-foreground hover:text-foreground transition-colors disabled:opacity-50"
+                  aria-label="Fechar"
+                  className="flex h-8 w-8 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11 shrink-0 items-center justify-center rounded-xl hover:bg-accent text-muted-foreground hover:text-foreground transition-colors disabled:opacity-50"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -188,7 +189,7 @@ const AddTurmaDialog = ({
 
                       <div className="flex items-center gap-2">
                         {isAlreadyLinked && (
-                          <span className="text-[11px] font-medium text-muted-foreground bg-muted px-2 py-0.5 rounded-full">
+                          <span className="shrink-0 whitespace-nowrap text-[11px] font-medium text-muted-foreground bg-muted px-2 py-0.5 rounded-full">
                             Já vinculada
                           </span>
                         )}
@@ -214,7 +215,7 @@ const AddTurmaDialog = ({
               </div>
 
               {/* Footer */}
-              <div className="flex items-center justify-between p-4 border-t border-border/50 bg-muted/10">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-4 border-t border-border/50 bg-muted/10">
                 <span className="text-xs text-muted-foreground">
                   {selectedNewIds.length} {selectedNewIds.length === 1 ? 'turma selecionada' : 'turmas selecionadas'}
                 </span>
@@ -223,7 +224,7 @@ const AddTurmaDialog = ({
                     type="button"
                     disabled={isSubmitting}
                     onClick={() => onOpenChange(false)}
-                    className="px-4 py-2.5 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-accent transition-colors disabled:opacity-50"
+                    className="flex-1 sm:flex-initial [@media(pointer:coarse)]:min-h-11 px-4 py-2.5 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-accent transition-colors disabled:opacity-50"
                   >
                     Cancelar
                   </button>
@@ -231,7 +232,7 @@ const AddTurmaDialog = ({
                     type="button"
                     disabled={selectedNewIds.length === 0 || isSubmitting}
                     onClick={handleConfirmAdd}
-                    className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-bold shadow-md hover:brightness-105 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="flex flex-auto sm:flex-initial [@media(pointer:coarse)]:min-h-11 items-center justify-center gap-2 whitespace-nowrap px-5 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-bold shadow-md hover:brightness-105 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {isSubmitting ? (
                       <>

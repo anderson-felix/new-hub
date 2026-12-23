@@ -15,6 +15,9 @@ import { Loader2, ChevronLeft, ChevronRight, CheckCircle2, Clock, Trophy, Target
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { toast } from 'sonner';
 
+const sortByPosition = <T extends { position?: number }>(items: T[]): T[] =>
+  [...items].sort((a, b) => (a.position || 1) - (b.position || 1));
+
 const CoursesView = () => {
   const { courseId, moduleId, lessonId } = useParams<{
     courseId?: string;
@@ -75,7 +78,7 @@ const CoursesView = () => {
               lessonsCount: total || c.lessons_count || 12,
               progress,
               status: progress === 100 ? 'completed' : progress > 0 ? 'in_progress' : 'not_started',
-              modules: (c.modules || []).map((m: any) => ({
+              modules: sortByPosition<any>(c.modules || []).map((m) => ({
                 id: m.id,
                 title: m.name || m.title,
                 lessonsCount: (m.lessons || []).length || m.lessons_count || 0,
@@ -117,7 +120,7 @@ const CoursesView = () => {
       listModules(courseId).then((res) => {
         const modulesList = res?.results || (res as any)?.data || [];
         if (modulesList.length > 0) {
-          const fetchedModules: Module[] = modulesList.map((m: any) => ({
+          const fetchedModules: Module[] = sortByPosition<any>(modulesList).map((m) => ({
             id: m.id,
             title: m.name || m.title,
             lessonsCount: m.lessons_count || 0,

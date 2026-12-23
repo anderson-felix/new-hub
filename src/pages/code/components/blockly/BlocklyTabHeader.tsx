@@ -6,6 +6,7 @@
  * ou "Cenários" (Palco).
  */
 import React from 'react';
+import { t } from '@/i18n';
 
 interface BlocklyTabHeaderProps {
   activeTab: 'code' | 'costumes' | 'sounds';
@@ -46,7 +47,7 @@ export const BlocklyTabHeader: React.FC<BlocklyTabHeaderProps> = ({ activeTab, o
         }}
       >
         <i className="bi bi-stack me-2" style={{ fontSize: '1rem' }}></i>
-        <span className={activeTab === 'code' ? 'fw-bold fs-6' : 'fs-6'}>Código</span>
+        <span className={activeTab === 'code' ? 'fw-bold fs-6' : 'fs-6'}>{t('Código')}</span>
       </div>
       <div
         onClick={() => onTabChange('costumes')}
@@ -69,7 +70,7 @@ export const BlocklyTabHeader: React.FC<BlocklyTabHeaderProps> = ({ activeTab, o
         }}
       >
         <i className={`bi ${isStage ? 'bi-image' : 'bi-brush-fill'} me-2`} style={{ fontSize: '1rem' }}></i>
-        <span className={activeTab === 'costumes' ? 'fw-bold fs-6' : 'fs-6'}>{isStage ? 'Cenários' : 'Fantasias'}</span>
+        <span className={activeTab === 'costumes' ? 'fw-bold fs-6' : 'fs-6'}>{isStage ? t('Cenários') : t('Fantasias')}</span>
       </div>
       <div
         onClick={() => onTabChange('sounds')}
@@ -92,7 +93,7 @@ export const BlocklyTabHeader: React.FC<BlocklyTabHeaderProps> = ({ activeTab, o
         }}
       >
         <i className="bi bi-volume-up-fill me-2" style={{ fontSize: '1rem' }}></i>
-        <span className={activeTab === 'sounds' ? 'fw-bold fs-6' : 'fs-6'}>Sons</span>
+        <span className={activeTab === 'sounds' ? 'fw-bold fs-6' : 'fs-6'}>{t('Sons')}</span>
       </div>
     </div>
   );

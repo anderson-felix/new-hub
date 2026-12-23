@@ -29,6 +29,7 @@ import {
   removeVisionLabFolder,
 } from '@/_base/services/visionLab';
 import { toast } from 'sonner';
+import { locale, t } from '@/i18n';
 
 interface Folder {
   id: string;
@@ -80,7 +81,7 @@ interface MeusCodigosViewProps {
 
 const MeusCodigosView = ({
   title = 'Code Lab',
-  subtitle = 'Organize seus projetos em pastas',
+  subtitle = t('Organize seus projetos em pastas'),
   icon: HeaderIcon = Code2,
   showSharedInitially = false,
 }: MeusCodigosViewProps = {}) => {
@@ -110,7 +111,7 @@ const MeusCodigosView = ({
                 id: f.id,
                 name: f.name,
                 projectCount: f.projects_count || f.projects?.length || 0,
-                createdAt: f.created_at ? new Date(f.created_at).toLocaleDateString('pt-BR') : 'Recente',
+                createdAt: f.created_at ? new Date(f.created_at).toLocaleDateString(locale) : t('Recente'),
                 gradient: FOLDER_GRADIENTS[idx % FOLDER_GRADIENTS.length],
                 codePreview: ['// Vision Lab', `// ${f.name}`, 'void setup() {}'],
               }))
@@ -127,7 +128,7 @@ const MeusCodigosView = ({
                 id: f.id,
                 name: f.name,
                 projectCount: f.projects_count || f.projects?.length || 0,
-                createdAt: f.created_at ? new Date(f.created_at).toLocaleDateString('pt-BR') : 'Recente',
+                createdAt: f.created_at ? new Date(f.created_at).toLocaleDateString(locale) : t('Recente'),
                 gradient: FOLDER_GRADIENTS[idx % FOLDER_GRADIENTS.length],
                 codePreview: PLACEHOLDER_CODE,
               }))
@@ -145,9 +146,9 @@ const MeusCodigosView = ({
                     id: p.id,
                     folder_id: p.folder_id,
                     name: p.name,
-                    sharedBy: p.folder?.user?.name || p.user?.display_name || 'Usuário',
+                    sharedBy: p.folder?.user?.name || p.user?.display_name || t('Usuário'),
                     sharedByAvatar: p.folder?.user?.avatar,
-                    sharedAt: p.created_at ? new Date(p.created_at).toLocaleDateString('pt-BR') : 'Recente',
+                    sharedAt: p.created_at ? new Date(p.created_at).toLocaleDateString(locale) : t('Recente'),
                     mode: p.source_code?.mode,
                     snapshot: p.snapshot,
                     codePreview: PLACEHOLDER_CODE,
@@ -180,28 +181,28 @@ const MeusCodigosView = ({
     try {
       if (isVisionLab) {
         const created = await createVisionLabFolder(name);
-        toast.success('Pasta criada com sucesso!');
+        toast.success(t('Pasta criada com sucesso!'));
         setFolders(prev => [
           ...prev,
           {
             id: created?.id || Date.now().toString(),
             name,
             projectCount: 0,
-            createdAt: 'agora',
+            createdAt: t('agora'),
             gradient: FOLDER_GRADIENTS[prev.length % FOLDER_GRADIENTS.length],
             codePreview: PLACEHOLDER_CODE,
           },
         ]);
       } else {
         const created = await createCodeProjectFolder({ name } as any);
-        toast.success('Pasta criada com sucesso!');
+        toast.success(t('Pasta criada com sucesso!'));
         setFolders(prev => [
           ...prev,
           {
             id: created?.id || Date.now().toString(),
             name,
             projectCount: 0,
-            createdAt: 'agora',
+            createdAt: t('agora'),
             gradient: FOLDER_GRADIENTS[prev.length % FOLDER_GRADIENTS.length],
             codePreview: PLACEHOLDER_CODE,
           },
@@ -209,7 +210,7 @@ const MeusCodigosView = ({
       }
     } catch (err) {
       console.error('Erro ao sincronizar pasta remota:', err);
-      toast.error('Erro ao criar pasta no servidor');
+      toast.error(t('Erro ao criar pasta no servidor'));
     }
   };
 
@@ -221,10 +222,10 @@ const MeusCodigosView = ({
       } else {
         await removeCodeProjectFolder(id);
       }
-      toast.success('Pasta excluída com sucesso!');
+      toast.success(t('Pasta excluída com sucesso!'));
     } catch (err) {
       console.error('Erro ao excluir pasta remota:', err);
-      toast.error('Erro ao excluir pasta');
+      toast.error(t('Erro ao excluir pasta'));
     }
   };
 
@@ -244,10 +245,10 @@ const MeusCodigosView = ({
       } else {
         await updateCodeProjectFolder({ id, name } as any);
       }
-      toast.success('Pasta renomeada com sucesso!');
+      toast.success(t('Pasta renomeada com sucesso!'));
     } catch (err) {
       console.error('Erro ao renomear pasta remota:', err);
-      toast.error('Erro ao renomear pasta');
+      toast.error(t('Erro ao renomear pasta'));
     }
   };
 
@@ -286,9 +287,9 @@ const MeusCodigosView = ({
                   <ArrowLeft className="w-5 h-5" />
                 </Button>
                 <div>
-                  <h1 className="text-2xl font-bold text-foreground">Compartilhados Comigo</h1>
+                  <h1 className="text-2xl font-bold text-foreground">{t('Compartilhados Comigo')}</h1>
                   <p className="text-sm text-muted-foreground mt-0.5">
-                    Projetos que outros compartilharam com você
+                    {t('Projetos que outros compartilharam com você')}
                   </p>
                 </div>
               </div>
@@ -297,7 +298,7 @@ const MeusCodigosView = ({
             {/* Shared Projects Grid */}
             {sharedProjects.length === 0 ? (
               <div className="glass-card rounded-3xl p-12 text-center">
-                <p className="text-muted-foreground">Nenhum projeto compartilhado com você no momento.</p>
+                <p className="text-muted-foreground">{t('Nenhum projeto compartilhado com você no momento.')}</p>
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
@@ -355,7 +356,7 @@ const MeusCodigosView = ({
                     className="rounded-2xl gap-2 border-border/60 hover:bg-accent"
                   >
                     <Share2 className="w-4 h-4" />
-                    Compartilhados comigo
+                    {t('Compartilhados comigo')}
                   </Button>
                 )}
 
@@ -364,7 +365,7 @@ const MeusCodigosView = ({
                   className="rounded-2xl gap-2 bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/20"
                 >
                   <Plus className="w-4 h-4" />
-                  Nova Pasta
+                  {t('Nova Pasta')}
                 </Button>
               </div>
             </div>
@@ -373,17 +374,17 @@ const MeusCodigosView = ({
             {isLoading ? (
               <div className="flex items-center justify-center py-20 text-muted-foreground gap-2">
                 <Loader2 className="w-6 h-6 animate-spin text-primary" />
-                <span>Carregando pastas...</span>
+                <span>{t('Carregando pastas...')}</span>
               </div>
             ) : folders.length === 0 ? (
               <div className="glass-card rounded-3xl p-12 text-center">
                 <div className="w-16 h-16 rounded-3xl bg-muted/50 flex items-center justify-center mx-auto mb-4">
                   <FolderOpen className="w-8 h-8 text-muted-foreground/50" />
                 </div>
-                <p className="text-muted-foreground">Nenhuma pasta encontrada.</p>
+                <p className="text-muted-foreground">{t('Nenhuma pasta encontrada.')}</p>
                 <Button onClick={() => setShowNewFolder(true)} variant="outline" className="mt-4 rounded-2xl gap-2">
                   <Plus className="w-4 h-4" />
-                  Criar Primeira Pasta
+                  {t('Criar Primeira Pasta')}
                 </Button>
               </div>
             ) : (
@@ -427,7 +428,7 @@ const MeusCodigosView = ({
                               }}
                               className="gap-2 rounded-xl"
                             >
-                              <Pencil className="w-3.5 h-3.5" /> Renomear
+                              <Pencil className="w-3.5 h-3.5" /> {t('Renomear')}
                             </DropdownMenuItem>
                             <DropdownMenuItem
                               onClick={(e) => {
@@ -436,7 +437,7 @@ const MeusCodigosView = ({
                               }}
                               className="gap-2 rounded-xl text-destructive focus:text-destructive"
                             >
-                              <Trash2 className="w-3.5 h-3.5" /> Apagar
+                              <Trash2 className="w-3.5 h-3.5" /> {t('Apagar')}
                             </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
@@ -445,7 +446,7 @@ const MeusCodigosView = ({
                       <div className="flex items-center gap-3 mt-2 text-xs text-muted-foreground">
                         <span className="flex items-center gap-1">
                           <Layers className="w-3.5 h-3.5" />
-                          {folder.projectCount} {folder.projectCount === 1 ? 'projeto' : 'projetos'}
+                          {folder.projectCount} {folder.projectCount === 1 ? t('projeto') : t('projetos')}
                         </span>
                         <span>•</span>
                         <span className="flex items-center gap-1">
@@ -469,12 +470,12 @@ const MeusCodigosView = ({
             <div className="w-11 h-11 rounded-2xl bg-primary/10 flex items-center justify-center mb-2 ring-1 ring-primary/20">
               <Sparkles className="w-5 h-5 text-primary" />
             </div>
-            <DialogTitle>Nova Pasta</DialogTitle>
-            <DialogDescription>Dê um nome para a sua pasta de projetos</DialogDescription>
+            <DialogTitle>{t('Nova Pasta')}</DialogTitle>
+            <DialogDescription>{t('Dê um nome para a sua pasta de projetos')}</DialogDescription>
           </DialogHeader>
           <div className="py-2">
             <Input
-              placeholder="Ex: Projetos Robótica 2026"
+              placeholder={t('Ex: Projetos Robótica 2026')}
               value={newFolderName}
               onChange={e => setNewFolderName(e.target.value)}
               onKeyDown={e => e.key === 'Enter' && handleCreateFolder()}
@@ -483,10 +484,10 @@ const MeusCodigosView = ({
           </div>
           <DialogFooter className="gap-2 sm:gap-0">
             <Button variant="outline" onClick={() => setShowNewFolder(false)} className="rounded-2xl">
-              Cancelar
+              {t('Cancelar')}
             </Button>
             <Button onClick={handleCreateFolder} disabled={!newFolderName.trim()} className="rounded-2xl">
-              Criar Pasta
+              {t('Criar Pasta')}
             </Button>
           </DialogFooter>
         </DialogContent>

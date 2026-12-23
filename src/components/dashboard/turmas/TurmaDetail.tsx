@@ -11,6 +11,7 @@ import { getClassData } from '@/_base/services/class';
 import { useUser } from '@/hooks/useUser';
 import { getColorByGrade } from '@/_base/utils';
 import { IHubClass } from '@/_base/interfaces/class';
+import { locale, t } from '@/i18n';
 
 interface Props {
   turma?: Turma;
@@ -43,14 +44,14 @@ const TurmaDetail = ({ turma: initialTurma, onBack }: Props) => {
 
         const mapped: Turma = {
           id: full.id,
-          name: full.display_name || (full as any).name || `Turma ${full.grade || ''}`,
+          name: full.display_name || (full as any).name || t('Turma {0}', full.grade || ''),
           code: cleanCode,
           grade: full.grade,
           color: gradeColor,
           studentCount: full.students?.length || 0,
           students: (full.students || []).map((s: any) => ({
             id: s.id,
-            name: s.display_name || s.name || 'Aluno',
+            name: s.display_name || s.name || t('Aluno'),
             username: `@${s.username || s.id}`,
             initials: (s.display_name || s.name || 'AL')
               .split(' ')
@@ -59,7 +60,7 @@ const TurmaDetail = ({ turma: initialTurma, onBack }: Props) => {
               .slice(0, 2)
               .toUpperCase(),
             color: 'hsl(var(--primary))',
-            groups: (s.groups || []).map((g: any) => g.display_name || g.name || 'Grupo'),
+            groups: (s.groups || []).map((g: any) => g.display_name || g.name || t('Grupo')),
             coins: s.metadata?.coins || 0,
             lastAccess: s.metadata?.last_access,
           })),
@@ -73,8 +74,8 @@ const TurmaDetail = ({ turma: initialTurma, onBack }: Props) => {
               : p.status === 'finished'
               ? 'Finalizado'
               : 'Não Iniciado') as any,
-            date: p.created_at ? new Date(p.created_at).toLocaleDateString('pt-BR') : '',
-            teacherName: (full as any).educator?.display_name || user?.name || 'Professor',
+            date: p.created_at ? new Date(p.created_at).toLocaleDateString(locale) : '',
+            teacherName: (full as any).educator?.display_name || user?.name || t('Professor'),
             teacherInitials: (full as any).educator?.display_name
               ? (full as any).educator.display_name[0]
               : user?.initial || 'PR',
@@ -108,7 +109,7 @@ const TurmaDetail = ({ turma: initialTurma, onBack }: Props) => {
     return (
       <div className="flex flex-col items-center justify-center py-24 gap-3">
         <Loader2 className="w-8 h-8 text-primary animate-spin" />
-        <p className="text-sm text-muted-foreground font-semibold">Carregando dados da turma...</p>
+        <p className="text-sm text-muted-foreground font-semibold">{t('Carregando dados da turma...')}</p>
       </div>
     );
   }
@@ -116,12 +117,12 @@ const TurmaDetail = ({ turma: initialTurma, onBack }: Props) => {
   if (!turma) {
     return (
       <div className="glass-card p-12 text-center rounded-2xl border border-border/60 bg-card space-y-4">
-        <p className="text-muted-foreground font-semibold">Turma não encontrada.</p>
+        <p className="text-muted-foreground font-semibold">{t('Turma não encontrada.')}</p>
         <button
           onClick={handleBack}
           className="px-5 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-bold shadow-md hover:brightness-105"
         >
-          Voltar para Turmas
+          {t('Voltar para Turmas')}
         </button>
       </div>
     );
@@ -141,7 +142,7 @@ const TurmaDetail = ({ turma: initialTurma, onBack }: Props) => {
         <button
           onClick={handleBack}
           className="p-2.5 rounded-xl border border-border/70 bg-card hover:bg-accent text-foreground transition-colors shadow-sm shrink-0"
-          title="Voltar"
+          title={t('Voltar')}
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
@@ -150,8 +151,8 @@ const TurmaDetail = ({ turma: initialTurma, onBack }: Props) => {
             {turma.name}
           </h1>
           <p className="text-xs text-muted-foreground mt-0.5">
-            {turma.studentCount} {turma.studentCount === 1 ? 'aluno' : 'alunos'} •{' '}
-            {turma.projects.length} {turma.projects.length === 1 ? 'projeto' : 'projetos'}
+            {turma.studentCount} {turma.studentCount === 1 ? t('aluno') : t('alunos')} •{' '}
+            {turma.projects.length} {turma.projects.length === 1 ? t('projeto') : t('projetos')}
             {cleanCode && (
               <span className="ml-2 font-mono font-bold text-primary">
                 #{cleanCode}
@@ -181,7 +182,7 @@ const TurmaDetail = ({ turma: initialTurma, onBack }: Props) => {
                 : 'text-muted-foreground hover:text-foreground hover:bg-accent/50'
             }`}
           >
-            {tab}
+            {t(tab)}
           </button>
         ))}
       </div>

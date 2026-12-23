@@ -1,3 +1,4 @@
+import uiText from '../ui-text';
 /**
  * Janela flutuante que mostra a prévia da câmera usada pela extensão nativa
  * "Video Sensing" (Detecção de Vídeo), no mesmo estilo visual da janela
@@ -98,7 +99,7 @@ class CameraPreviewWindow {
         dot.style.cssText = 'font-size: 8px; color: #cbd5e1; flex-shrink: 0;';
         dot.textContent = '●';
         const title = document.createElement('h6');
-        title.textContent = 'Câmera';
+        title.textContent = uiText('Câmera');
         title.style.cssText = 'margin: 0; font-weight: 600; font-size: 0.85rem; white-space: nowrap;';
         titleWrap.appendChild(dot);
         titleWrap.appendChild(title);
@@ -123,9 +124,9 @@ class CameraPreviewWindow {
             };
             return btn;
         };
-        this.collapseBtn = makeIconBtn('Minimizar', () => this._setCollapsed(!this.collapsed));
+        this.collapseBtn = makeIconBtn(uiText('Minimizar'), () => this._setCollapsed(!this.collapsed));
         this.collapseBtn.textContent = '–';
-        const closeBtn = makeIconBtn('Desligar câmera', () => {
+        const closeBtn = makeIconBtn(uiText('Desligar câmera'), () => {
             if (this.onRequestClose) this.onRequestClose();
         });
         closeBtn.textContent = '✕';
@@ -185,7 +186,7 @@ class CameraPreviewWindow {
         this.collapsed = collapsed;
         this.bodyEl.style.display = collapsed ? 'none' : 'flex';
         this.collapseBtn.textContent = collapsed ? '▢' : '–';
-        this.collapseBtn.title = collapsed ? 'Expandir' : 'Minimizar';
+        this.collapseBtn.title = collapsed ? uiText('Expandir') : uiText('Minimizar');
         this._updateDot();
         this._applyGeometry();
     }

@@ -342,6 +342,21 @@ const picodeTranslations = {
             'PuTTY…). Ciérralo, desconecta y vuelve a conectar la placa, e inténtalo de nuevo.',
         'esp32.gestureLost':
             'El navegador bloqueó la solicitud de conexión. Haz clic en "Conectar ESP32" de nuevo.'
+    },
+    'en': {
+        'esp32.loader.checkingTitle': 'Checking your board…',
+        'esp32.loader.needsPrepTitle': 'Your board needs to be prepared for this environment',
+        'esp32.loader.needsPrepSubtitle':
+            'Starting the automatic setup with MicroPython. This can take a few minutes. If it does not start, hold the BOOT button for a few seconds.',
+        'esp32.loader.downloadingSubtitle': 'Downloading the MicroPython firmware…',
+        'esp32.loader.flashingTitle': 'Preparing your board with MicroPython…',
+        'esp32.loader.flashingSubtitle':
+            'Do not disconnect the USB cable. If the upload does not start, hold the BOOT button for a few seconds.',
+        'esp32.loader.rebootingTitle': 'Finishing the setup…',
+        'esp32.loader.rebootingSubtitle': 'Restarting the ESP32 and connecting to the environment.',
+        'esp32.loader.preparedTitle': 'Board prepared and connected!',
+        'esp32.loader.preparedSubtitle': 'MicroPython was installed and your ESP32 is ready for this environment.',
+        'esp32.loader.failureTitle': 'The board could not be prepared'
     }
 };
 

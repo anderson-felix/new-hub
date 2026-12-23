@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { PlusCircle, Trash2, Video, Upload } from 'lucide-react';
 import { useVisionLabStore, VisionLabClassData } from '@/_base/hooks';
 import { extractFeatures } from '@/_base/lib/ml';
+import { t } from '@/i18n';
 
 export function ClassManager() {
   const { classes, addClass } = useVisionLabStore();
@@ -11,7 +12,7 @@ export function ClassManager() {
       {/* Header */}
       <div className="flex items-center gap-2.5 pb-2 border-b border-border/40">
         <span className="w-2.5 h-2.5 rounded-full bg-primary animate-pulse" />
-        <h3 className="text-base font-bold text-foreground">Aprendizado de Máquina (Classes)</h3>
+        <h3 className="text-base font-bold text-foreground">{t('Aprendizado de Máquina (Classes)')}</h3>
       </div>
 
       {/* Classes Container */}
@@ -29,7 +30,7 @@ export function ClassManager() {
           className="w-full py-3 rounded-2xl border-2 border-dashed border-border/80 hover:border-primary/60 text-muted-foreground hover:text-primary font-bold text-xs flex items-center justify-center gap-2 transition-all hover:bg-primary/5"
         >
           <PlusCircle className="w-4 h-4" />
-          <span>Adicionar Outra Classe</span>
+          <span>{t('Adicionar Outra Classe')}</span>
         </button>
       </div>
     </div>
@@ -87,7 +88,7 @@ export function ClassCard({ classData, index }: ClassCardProps) {
         <input
           value={classData.name}
           onChange={(e) => updateClassName(classData.id, e.target.value)}
-          placeholder="Nome da Classe"
+          placeholder={t('Nome da Classe')}
           className="flex-1 font-bold text-sm text-foreground bg-muted/40 hover:bg-muted px-3 py-1.5 rounded-xl border border-border/50 focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all"
         />
 
@@ -95,7 +96,7 @@ export function ClassCard({ classData, index }: ClassCardProps) {
           type="button"
           onClick={handleDeleteClassClick}
           className="p-2 rounded-xl text-muted-foreground hover:text-rose-500 hover:bg-rose-500/10 transition-colors"
-          title={classes.length <= 2 ? 'Limpar fotos da classe' : 'Excluir classe'}
+          title={classes.length <= 2 ? t('Limpar fotos da classe') : t('Excluir classe')}
         >
           <Trash2 className="w-4 h-4" />
         </button>
@@ -119,19 +120,19 @@ export function ClassCard({ classData, index }: ClassCardProps) {
               className="py-2.5 px-3 rounded-xl bg-accent hover:bg-accent/80 text-foreground text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
             >
               <Upload className="w-4 h-4" />
-              <span>Arquivo</span>
+              <span>{t('Arquivo')}</span>
             </button>
           </div>
         ) : (
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs text-muted-foreground font-semibold">
-              <span>{classData.samples.length} Exemplos Coletados</span>
+              <span>{classData.samples.length} {t('Exemplos Coletados')}</span>
               <div className="flex items-center gap-1">
                 <button
                   type="button"
                   onClick={() => openWebcamModal(classData.id)}
                   className="p-1 rounded-lg hover:bg-accent text-foreground transition-colors"
-                  title="Capturar mais com Webcam"
+                  title={t('Capturar mais com Webcam')}
                 >
                   <Video className="w-3.5 h-3.5" />
                 </button>
@@ -139,7 +140,7 @@ export function ClassCard({ classData, index }: ClassCardProps) {
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   className="p-1 rounded-lg hover:bg-accent text-foreground transition-colors"
-                  title="Enviar mais fotos"
+                  title={t('Enviar mais fotos')}
                 >
                   <Upload className="w-3.5 h-3.5" />
                 </button>
@@ -153,9 +154,9 @@ export function ClassCard({ classData, index }: ClassCardProps) {
                   key={sample.id}
                   onClick={() => removeSample(classData.id, sample.id)}
                   className="relative group w-12 h-12 rounded-xl overflow-hidden border border-border shrink-0 cursor-pointer shadow-sm"
-                  title="Clique para excluir foto"
+                  title={t('Clique para excluir foto')}
                 >
-                  <img src={sample.thumbnail} alt="Amostra" className="w-full h-full object-cover" />
+                  <img src={sample.thumbnail} alt={t('Amostra')} className="w-full h-full object-cover" />
                   <div className="absolute inset-0 bg-rose-600/80 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                     <Trash2 className="w-4 h-4" />
                   </div>

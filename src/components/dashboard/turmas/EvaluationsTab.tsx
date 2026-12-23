@@ -36,6 +36,7 @@ import { formatShortName } from '@/_base/utils';
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
 import { toast } from 'sonner';
+import { locale, t } from '@/i18n';
 
 interface Props {
   turma: Turma;
@@ -64,6 +65,12 @@ interface IEvaluationRecord {
   score: number;
   created_at: string;
 }
+
+// Chart days are grouped and sorted as dd/mm/yyyy and formatted only for display.
+const formatChartDate = (date: string) => {
+  const [day, month, year] = date.split('/').map(Number);
+  return new Date(year, month - 1, day).toLocaleDateString(locale);
+};
 
 const SCORE_FEEDBACK: Record<number, string> = {
   1: 'Insatisfatório - Apresenta grandes dificuldades',
@@ -160,14 +167,14 @@ const EvaluationsTab = ({ turma, hubClass, onReloadClass }: Props) => {
 
   const lastExamFormatted = useMemo(() => {
     if (!lastExam?.finished_at) return '—';
-    return new Date(lastExam.finished_at).toLocaleDateString('pt-BR');
+    return new Date(lastExam.finished_at).toLocaleDateString(locale);
   }, [lastExam]);
 
   const nextExamFormatted = useMemo(() => {
-    if (!currentFormLink?.finished_at) return 'Em andamento';
+    if (!currentFormLink?.finished_at) return t('Em andamento');
     const finishedDate = new Date(currentFormLink.finished_at);
     finishedDate.setDate(finishedDate.getDate() + 15);
-    return finishedDate.toLocaleDateString('pt-BR');
+    return finishedDate.toLocaleDateString(locale);
   }, [currentFormLink?.finished_at]);
 
   const isCycleFinished = !!currentFormLink?.finished_at;
@@ -220,7 +227,7 @@ const EvaluationsTab = ({ turma, hubClass, onReloadClass }: Props) => {
             f.student_id === targetStudent.id ? { ...f, questions: draftQuestions } : f
           )
         );
-        toast.success(`Avaliação de ${targetStudent.name || 'aluno'} atualizada!`);
+        toast.success(t('Avaliação de {0} atualizada!', targetStudent.name || t('aluno')));
       } else {
         const created = await createHubFormClassUser({
           hub_form_class_id: currentFormLink.id,
@@ -235,14 +242,14 @@ const EvaluationsTab = ({ turma, hubClass, onReloadClass }: Props) => {
             hub_form_class_user_id: (created as any)?.id || null,
           },
         ]);
-        toast.success(`Avaliação de ${targetStudent.name || 'aluno'} registrada!`);
+        toast.success(t('Avaliação de {0} registrada!', targetStudent.name || t('aluno')));
       }
 
       setEvalModalOpen(false);
       if (onReloadClass) onReloadClass();
     } catch (err) {
       console.error('Erro ao salvar avaliação:', err);
-      toast.error('Erro ao salvar avaliação do aluno.');
+      toast.error(t('Erro ao salvar avaliação do aluno.'));
     } finally {
       setIsSavingEval(false);
     }
@@ -256,11 +263,11 @@ const EvaluationsTab = ({ turma, hubClass, onReloadClass }: Props) => {
       await finishHubFormClass(currentFormLink.id);
       const nowIso = new Date().toISOString();
       setCurrentFormLink((prev) => (prev ? { ...prev, finished_at: nowIso } : null));
-      toast.success('Ciclo de avaliação finalizado com sucesso!');
+      toast.success(t('Ciclo de avaliação finalizado com sucesso!'));
       if (onReloadClass) onReloadClass();
     } catch (err) {
       console.error('Erro ao finalizar ciclo:', err);
-      toast.error('Erro ao finalizar ciclo de avaliação.');
+      toast.error(t('Erro ao finalizar ciclo de avaliação.'));
     } finally {
       setIsFinalizingCycle(false);
     }
@@ -301,10 +308,10 @@ const EvaluationsTab = ({ turma, hubClass, onReloadClass }: Props) => {
       pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
       const safeClassName = (turma.name || 'Turma').replace(/[\s/\\?%*:|"<>]/g, '_');
       pdf.save(`Historico_Avaliacoes_${safeClassName}.pdf`);
-      toast.success('Relatório PDF gerado com sucesso!');
+      toast.success(t('Relatório PDF gerado com sucesso!'));
     } catch (err) {
       console.error('Erro ao exportar PDF:', err);
-      toast.error('Erro ao gerar relatório em PDF.');
+      toast.error(t('Erro ao gerar relatório em PDF.'));
     } finally {
       setIsExportingPdf(false);
     }
@@ -318,7 +325,7 @@ const EvaluationsTab = ({ turma, hubClass, onReloadClass }: Props) => {
         (studentRel.questions || []).forEach((q: any) => {
           const categoryTitle =
             formLink.form?.questions?.find((fq) => fq.id === q.question_id)?.title ||
-            'Habilidade Geral';
+            t('Habilidade Geral');
           list.push({
             category: categoryTitle,
             score: q.score,
@@ -351,7 +358,7 @@ const EvaluationsTab = ({ turma, hubClass, onReloadClass }: Props) => {
                   : 'text-muted-foreground hover:text-foreground hover:bg-accent/50'
               }`}
             >
-              {tab}
+              {t(tab)}
             </button>
           ))}
         </div>
@@ -368,7 +375,7 @@ const EvaluationsTab = ({ turma, hubClass, onReloadClass }: Props) => {
             ) : (
               <CheckCircle2 className="w-3.5 h-3.5" />
             )}
-            Finalizar Ciclo de Avaliação
+            {t('Finalizar Ciclo de Avaliação')}
           </button>
         )}
       </div>
@@ -381,7 +388,7 @@ const EvaluationsTab = ({ turma, hubClass, onReloadClass }: Props) => {
             <div className="p-4 rounded-2xl border border-border/70 bg-card shadow-sm flex items-center justify-between">
               <div>
                 <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                  Última Avaliação
+                  {t('Última Avaliação')}
                 </p>
                 <p className="text-xl font-extrabold text-foreground mt-1">{lastExamFormatted}</p>
               </div>
@@ -393,7 +400,7 @@ const EvaluationsTab = ({ turma, hubClass, onReloadClass }: Props) => {
             <div className="p-4 rounded-2xl border border-border/70 bg-card shadow-sm flex items-center justify-between">
               <div>
                 <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                  Próxima Avaliação
+                  {t('Próxima Avaliação')}
                 </p>
                 <p className="text-xl font-extrabold text-foreground mt-1">{nextExamFormatted}</p>
               </div>
@@ -405,7 +412,7 @@ const EvaluationsTab = ({ turma, hubClass, onReloadClass }: Props) => {
             <div className="p-4 rounded-2xl border border-border/70 bg-card shadow-sm flex items-center justify-between">
               <div>
                 <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                  Progresso
+                  {t('Progresso')}
                 </p>
                 <p className="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">
                   {progressPercent}%
@@ -419,7 +426,7 @@ const EvaluationsTab = ({ turma, hubClass, onReloadClass }: Props) => {
             <div className="p-4 rounded-2xl border border-border/70 bg-card shadow-sm flex items-center justify-between">
               <div>
                 <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                  Avaliados
+                  {t('Avaliados')}
                 </p>
                 <p className="text-xl font-extrabold text-primary mt-1">
                   {evaluatedCount}/{students.length}
@@ -437,11 +444,11 @@ const EvaluationsTab = ({ turma, hubClass, onReloadClass }: Props) => {
               <div className="flex items-center gap-3">
                 <CheckCircle2 className="w-5 h-5 text-emerald-500" />
                 <span className="text-sm font-bold text-foreground">
-                  Ciclo de Avaliação Quinzenal Finalizado
+                  {t('Ciclo de Avaliação Quinzenal Finalizado')}
                 </span>
               </div>
               <span className="text-xs font-semibold text-muted-foreground">
-                Próxima rodada liberada em breve
+                {t('Próxima rodada liberada em breve')}
               </span>
             </div>
           )}
@@ -450,10 +457,10 @@ const EvaluationsTab = ({ turma, hubClass, onReloadClass }: Props) => {
           <div className="rounded-2xl border border-border/70 bg-card shadow-sm overflow-hidden">
             <div className="p-4 border-b border-border/50 bg-muted/20 flex items-center justify-between text-xs font-bold text-muted-foreground">
               <div className="w-12 text-center">#</div>
-              <div className="flex-1">Aluno</div>
+              <div className="flex-1">{t('Aluno')}</div>
               <div className="w-32 text-center">Status</div>
-              <div className="w-32 text-center">Média</div>
-              <div className="w-32 text-right pr-4">Ação</div>
+              <div className="w-32 text-center">{t('Média')}</div>
+              <div className="w-32 text-right pr-4">{t('Ação')}</div>
             </div>
 
             <div className="divide-y divide-border/40">
@@ -506,7 +513,7 @@ const EvaluationsTab = ({ turma, hubClass, onReloadClass }: Props) => {
                             : 'bg-muted text-muted-foreground'
                         }`}
                       >
-                        {isEvaluated ? 'Avaliado' : 'Pendente'}
+                        {isEvaluated ? t('Avaliado') : t('Pendente')}
                       </span>
                     </div>
 
@@ -532,7 +539,7 @@ const EvaluationsTab = ({ turma, hubClass, onReloadClass }: Props) => {
                               : 'bg-primary text-primary-foreground hover:brightness-105 shadow-sm'
                           }`}
                         >
-                          {isEvaluated ? 'Revisar' : 'Avaliar'}
+                          {isEvaluated ? t('Revisar') : t('Avaliar')}
                         </button>
                       )}
                     </div>
@@ -551,13 +558,13 @@ const EvaluationsTab = ({ turma, hubClass, onReloadClass }: Props) => {
             {/* Student Filter */}
             <div className="flex items-center gap-2">
               <Filter className="w-4 h-4 text-muted-foreground" />
-              <span className="text-xs font-bold text-foreground">Filtrar Aluno:</span>
+              <span className="text-xs font-bold text-foreground">{t('Filtrar Aluno:')}</span>
               <select
                 value={selectedStudentFilter}
                 onChange={(e) => setSelectedStudentFilter(e.target.value)}
                 className="px-3 py-2 rounded-xl border border-border bg-background text-xs font-semibold outline-none focus:border-primary"
               >
-                <option value="ALL">TODOS (Média Geral da Turma)</option>
+                <option value="ALL">{t('TODOS (Média Geral da Turma)')}</option>
                 {students.map((s: any) => (
                   <option key={s.id} value={s.id}>
                     {s.name || s.display_name}
@@ -575,12 +582,12 @@ const EvaluationsTab = ({ turma, hubClass, onReloadClass }: Props) => {
               {isExportingPdf ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Exportando PDF...</span>
+                  <span>{t('Exportando PDF...')}</span>
                 </>
               ) : (
                 <>
                   <Download className="w-4 h-4" />
-                  <span>Exportar PDF</span>
+                  <span>{t('Exportar PDF')}</span>
                 </>
               )}
             </button>
@@ -598,13 +605,13 @@ const EvaluationsTab = ({ turma, hubClass, onReloadClass }: Props) => {
                 {turma.name} - Histórico de Avaliações
               </h2>
               <p className="text-xs text-slate-500 mt-1">
-                Filtro: {selectedStudentFilter === 'ALL' ? 'Média Geral da Turma' : students.find((s: any) => s.id === selectedStudentFilter)?.name || 'Aluno'}
+                Filtro: {selectedStudentFilter === 'ALL' ? 'Média Geral da Turma' : students.find((s: any) => s.id === selectedStudentFilter)?.name || t('Aluno')}
               </p>
             </div>
 
             {uniqueHistorySkills.length === 0 ? (
               <div className="p-12 text-center text-muted-foreground italic text-sm">
-                Nenhuma avaliação registrada no histórico da turma.
+                {t('Nenhuma avaliação registrada no histórico da turma.')}
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -639,7 +646,8 @@ const EvaluationsTab = ({ turma, hubClass, onReloadClass }: Props) => {
                       return (
                         new Date(yA, mA - 1, dA).getTime() - new Date(yB, mB - 1, dB).getTime()
                       );
-                    });
+                    })
+                    .map((day) => ({ ...day, date: formatChartDate(day.date) }));
 
                   return <ClassSkillChart key={skillName} skillName={skillName} data={chartData} />;
                 })}
@@ -659,7 +667,7 @@ const EvaluationsTab = ({ turma, hubClass, onReloadClass }: Props) => {
             </div>
             <div>
               <span className="text-[10px] font-bold uppercase tracking-wider text-primary">
-                Avaliando Aluno(a)
+                {t('Avaliando Aluno(a)')}
               </span>
               <DialogTitle className="text-base font-extrabold text-foreground">
                 {targetStudent?.name}
@@ -683,7 +691,7 @@ const EvaluationsTab = ({ turma, hubClass, onReloadClass }: Props) => {
             )}
 
             <p className="text-xs text-muted-foreground font-medium">
-              Avalie o aluno de 1 a 5 estrelas em cada critério avaliativo:
+              {t('Avalie o aluno de 1 a 5 estrelas em cada critério avaliativo:')}
             </p>
 
             <div className="space-y-4">
@@ -707,7 +715,7 @@ const EvaluationsTab = ({ turma, hubClass, onReloadClass }: Props) => {
                         )}
                       </div>
                       <span className="text-xs font-extrabold text-primary shrink-0">
-                        {currentVal > 0 ? `${currentVal}/5` : 'Não avaliado'}
+                        {currentVal > 0 ? `${currentVal}/5` : t('Não avaliado')}
                       </span>
                     </div>
 
@@ -738,7 +746,7 @@ const EvaluationsTab = ({ turma, hubClass, onReloadClass }: Props) => {
 
                       {activeVal > 0 && (
                         <span className="text-[11px] font-semibold text-muted-foreground ml-2">
-                          {SCORE_FEEDBACK[activeVal]}
+                          {t(SCORE_FEEDBACK[activeVal])}
                         </span>
                       )}
                     </div>
@@ -751,7 +759,7 @@ const EvaluationsTab = ({ turma, hubClass, onReloadClass }: Props) => {
           {/* Footer */}
           <div className="p-4 border-t border-border/50 bg-muted/10 flex items-center justify-between">
             <span className="text-xs text-muted-foreground">
-              {draftQuestions.filter((q) => q.value > 0).length}/{draftQuestions.length} avaliadas
+              {draftQuestions.filter((q) => q.value > 0).length}/{draftQuestions.length} {t('avaliadas')}
             </span>
             <div className="flex items-center gap-2">
               <button
@@ -760,7 +768,7 @@ const EvaluationsTab = ({ turma, hubClass, onReloadClass }: Props) => {
                 onClick={() => setEvalModalOpen(false)}
                 className="px-4 py-2 rounded-xl text-xs font-semibold text-muted-foreground hover:bg-accent"
               >
-                Cancelar
+                {t('Cancelar')}
               </button>
               <button
                 type="button"
@@ -771,10 +779,10 @@ const EvaluationsTab = ({ turma, hubClass, onReloadClass }: Props) => {
                 {isSavingEval ? (
                   <>
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                    <span>Salvando...</span>
+                    <span>{t('Salvando...')}</span>
                   </>
                 ) : (
-                  <span>Concluir Avaliação</span>
+                  <span>{t('Concluir Avaliação')}</span>
                 )}
               </button>
             </div>

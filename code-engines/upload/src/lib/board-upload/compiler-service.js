@@ -1,3 +1,4 @@
+import uiText from '../ui-text';
 /**
  * Cliente do serviço externo de compilação: envia o C++ gerado e recebe de
  * volta o binário (.hex) pronto pra gravar na placa. Porta de
@@ -53,7 +54,7 @@ export const parseCompileError = function (logs) {
             errorType: 'LinkError',
             line: 1,
             column: 1,
-            message: `Função obrigatória "${linkMatch[1]}()" não foi encontrada no código.`
+            message: uiText('Função obrigatória "{0}()" não foi encontrada no código.', linkMatch[1])
         };
     }
 
@@ -105,16 +106,16 @@ export const compile = async function (code, libraryFiles) {
             signal: controller.signal
         });
     } catch (error) {
-        throw new Error('Servidor Offline ou Erro de Conexão');
+        throw new Error(uiText('Servidor Offline ou Erro de Conexão'));
     } finally {
         clearTimeout(timeoutId);
     }
 
     if (!response.ok) {
         if (response.status === 500) {
-            throw new Error('Erro no Servidor de Compilação, tente novamente mais tarde.');
+            throw new Error(uiText('Erro no Servidor de Compilação, tente novamente mais tarde.'));
         }
-        throw new Error(`Erro HTTP: ${response.status}`);
+        throw new Error(uiText('Erro HTTP: {0}', response.status));
     }
 
     const data = await response.json();
@@ -123,7 +124,7 @@ export const compile = async function (code, libraryFiles) {
     // A API às vezes responde com o campo "sucess" (erro de digitação legado).
     const isSuccess = data.success || data.sucess;
     if (!isSuccess) {
-        const error = new Error(`COMPILATION_ERROR|${data.logs || 'Erro desconhecido na compilação.'}`);
+        const error = new Error(`COMPILATION_ERROR|${data.logs || uiText('Erro desconhecido na compilação.')}`);
         // Log bruto anexado ao objeto (não só embutido na string da
         // mensagem) pra quem for marcar a linha do erro no editor não
         // precisar reparsear o prefixo "COMPILATION_ERROR|" - ver

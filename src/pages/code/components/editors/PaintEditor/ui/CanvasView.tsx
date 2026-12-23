@@ -10,6 +10,7 @@ import React, { useEffect, useRef, useState, useCallback } from 'react';
 
 import { DRAWING_CONFIG } from '../constants';
 import { HiMagnifyingGlassMinus, HiMagnifyingGlassPlus, HiArrowsPointingOut } from 'react-icons/hi2';
+import { t } from '@/i18n';
 
 /* ── Hook responsivo ── */
 function useResponsiveSize() {
@@ -137,21 +138,21 @@ export const CanvasView: React.FC<CanvasViewProps> = ({
         <button
           onClick={onZoomOut}
           className={`${s.pad} text-[#ccc] hover:text-indigo-500 rounded-xl transition-all hover:bg-indigo-50 hover:scale-110 active:scale-95`}
-          title="Diminuir Zoom"
+          title={t('Diminuir Zoom')}
         >
           <HiMagnifyingGlassMinus size={s.icon} />
         </button>
         <button
           onClick={onZoomToFit}
           className={`${s.pad} text-[#ccc] hover:text-indigo-500 rounded-xl transition-all hover:bg-indigo-50 hover:scale-110 active:scale-95`}
-          title="Encaixar"
+          title={t('Encaixar')}
         >
           <HiArrowsPointingOut size={s.icon} />
         </button>
         <button
           onClick={onZoomIn}
           className={`${s.pad} text-[#ccc] hover:text-indigo-500 rounded-xl transition-all hover:bg-indigo-50 hover:scale-110 active:scale-95`}
-          title="Aumentar Zoom"
+          title={t('Aumentar Zoom')}
         >
           <HiMagnifyingGlassPlus size={s.icon} />
         </button>

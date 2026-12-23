@@ -1,6 +1,7 @@
 import { BrainCircuit, Play, CheckCircle2 } from 'lucide-react';
 import { useVisionLabStore } from '@/_base/hooks';
 import { trainModel } from '@/_base/lib/ml';
+import { t } from '@/i18n';
 
 export function TrainingPanel() {
   const { classes, isTraining, isTrained, trainingProgress, setTrainingState, openConfirmModal } = useVisionLabStore();
@@ -16,21 +17,21 @@ export function TrainingPanel() {
       return;
     }
 
-    setTrainingState({ isTraining: true, trainingProgress: 'Preparando Dados...' });
+    setTrainingState({ isTraining: true, trainingProgress: t('Preparando Dados...') });
 
     try {
       await new Promise((r) => setTimeout(r, 100));
 
       await trainModel(classes, (epoch, loss) => {
         setTrainingState({
-          trainingProgress: `Época ${epoch + 1}/50 - Perda: ${loss.toFixed(4)}`,
+          trainingProgress: t('Época {0}/50 - Perda: {1}', epoch + 1, loss.toFixed(4)),
         });
       });
 
-      setTrainingState({ isTraining: false, isTrained: true, trainingProgress: 'Modelo Treinado!' });
+      setTrainingState({ isTraining: false, isTrained: true, trainingProgress: t('Modelo Treinado!') });
     } catch (err) {
       console.error(err);
-      setTrainingState({ isTraining: false, trainingProgress: 'Erro no treinamento' });
+      setTrainingState({ isTraining: false, trainingProgress: t('Erro no treinamento') });
     }
   };
 
@@ -40,9 +41,9 @@ export function TrainingPanel() {
         <BrainCircuit className="w-8 h-8 text-primary" />
       </div>
 
-      <h3 className="text-lg font-bold text-foreground">Treinamento</h3>
+      <h3 className="text-lg font-bold text-foreground">{t('Treinamento')}</h3>
       <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground mt-1 mb-5">
-        Ensine o computador com suas amostras!
+        {t('Ensine o computador com suas amostras!')}
       </p>
 
       <button
@@ -58,7 +59,7 @@ export function TrainingPanel() {
         }`}
       >
         {!isTraining && <Play className="w-4 h-4 fill-current" />}
-        <span>{isTraining ? trainingProgress : isTrained ? 'TREINAR NOVAMENTE' : 'TREINAR AGORA'}</span>
+        <span>{isTraining ? trainingProgress : isTrained ? t('TREINAR NOVAMENTE') : t('TREINAR AGORA')}</span>
       </button>
 
       {isTraining && (

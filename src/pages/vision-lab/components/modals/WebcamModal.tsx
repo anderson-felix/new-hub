@@ -3,6 +3,7 @@ import { X, Video as VideoIcon, Disc } from 'lucide-react';
 import { useVisionLabStore } from '@/_base/hooks';
 import { getGlobalWebcam, getGlobalWebcamStream } from '@/_base/lib/webcam';
 import { extractFeatures } from '@/_base/lib/ml';
+import { t } from '@/i18n';
 
 export function VisionLabWebcamModal() {
   const { activeModalClassId, classes, closeWebcamModal, addSample } = useVisionLabStore();
@@ -69,7 +70,7 @@ export function VisionLabWebcamModal() {
           <div className="flex items-center gap-2">
             <VideoIcon className="w-5 h-5 text-primary" />
             <h3 className="text-base font-bold text-foreground">
-              Capturar Imagens - <span className="text-primary">{activeClass.name}</span>
+              {t('Capturar Imagens -')} <span className="text-primary">{activeClass.name}</span>
             </h3>
           </div>
           <button
@@ -114,14 +115,14 @@ export function VisionLabWebcamModal() {
             }`}
           >
             <Disc className="w-5 h-5 animate-spin" />
-            <span>SEGURE PARA GRAVAR</span>
+            <span>{t('SEGURE PARA GRAVAR')}</span>
           </button>
         </div>
 
         {/* Footer (Thumbnails Recentes) */}
         <div className="p-4 border-t border-border/60 bg-muted/20">
           <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider mb-2">
-            Capturadas Agora ({activeClass.samples.length})
+            {t('Capturadas Agora (')}{activeClass.samples.length})
           </p>
 
           <div className="flex gap-2 overflow-x-auto pb-1 min-h-[70px]">

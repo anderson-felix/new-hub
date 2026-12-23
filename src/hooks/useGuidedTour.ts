@@ -3,6 +3,7 @@ import { driver, type Driver } from 'driver.js';
 import 'driver.js/dist/driver.css';
 import '@/lib/tour/tour.css';
 import { tourFlows, type TourKey, type TourStep } from '@/lib/tour/tourSteps';
+import { t } from '@/i18n';
 
 const waitForElement = (selector: string, timeout = 2000) =>
   new Promise<Element | null>((resolve) => {
@@ -78,10 +79,10 @@ export const useGuidedTour = () => {
       stagePadding: 6,
       stageRadius: 14,
       popoverClass: 'picode-tour',
-      nextBtnText: 'Próximo',
-      prevBtnText: 'Voltar',
-      doneBtnText: 'Concluir',
-      progressText: '{{current}} de {{total}}',
+      nextBtnText: t('Próximo'),
+      prevBtnText: t('Voltar'),
+      doneBtnText: t('Concluir'),
+      progressText: t('{{current}} de {{total}}'),
       steps,
     });
 

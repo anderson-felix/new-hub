@@ -8,6 +8,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import * as Blockly from 'blockly/core';
 import { useProject } from '@/_base/context/ProjectContext';
+import { t } from '@/i18n';
 
 interface BroadcastModalProps {
   isOpen: boolean;
@@ -32,7 +33,7 @@ export default function BroadcastModal({ isOpen, onClose, workspace }: Broadcast
   const handleConfirm = () => {
     const msgName = name.trim();
     if (!msgName) {
-      alert('Por favor, digite um nome para a mensagem.');
+      alert(t('Por favor, digite um nome para a mensagem.'));
       return;
     }
     if (!workspace) return;
@@ -40,7 +41,7 @@ export default function BroadcastModal({ isOpen, onClose, workspace }: Broadcast
     // Verificar se já existe
     const messages = getBroadcastMessages();
     if (messages.includes(msgName)) {
-      alert(`Já existe uma mensagem com o nome "${msgName}". Escolha um nome diferente.`);
+      alert(t('Já existe uma mensagem com o nome "{0}". Escolha um nome diferente.', msgName));
       return;
     }
 
@@ -96,7 +97,7 @@ export default function BroadcastModal({ isOpen, onClose, workspace }: Broadcast
           >
             <h4 className="modal-title fw-bold" style={{ textShadow: '2px 2px 0px rgba(0,0,0,0.1)' }}>
               <i className="bi bi-broadcast me-2"></i>
-              Nova Mensagem
+              {t('Nova Mensagem')}
             </h4>
             <button type="button" className="btn-close btn-close-white" onClick={onClose} style={{ opacity: 1 }}></button>
           </div>
@@ -104,14 +105,14 @@ export default function BroadcastModal({ isOpen, onClose, workspace }: Broadcast
           <div className="modal-body p-4 bg-light">
             <div className="mb-4">
               <label className="form-label fw-bold text-secondary text-uppercase" style={{ fontSize: '0.9rem', letterSpacing: '1px' }}>
-                Nome da Mensagem:
+                {t('Nome da Mensagem:')}
               </label>
               <input
                 ref={inputRef}
                 type="text"
                 className="form-control form-control-lg border-2 shadow-sm"
                 style={{ borderRadius: '15px', color: '#333', fontWeight: 'bold' }}
-                placeholder="Minha mensagem..."
+                placeholder={t('Minha mensagem...')}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleConfirm()}
@@ -121,7 +122,7 @@ export default function BroadcastModal({ isOpen, onClose, workspace }: Broadcast
 
             <div className="alert alert-warning border-0" style={{ borderRadius: '15px', backgroundColor: '#FFF9E6', color: '#856404' }}>
               <i className="bi bi-info-circle-fill me-2"></i>
-              Mensagens permitem que diferentes atores se comuniquem entre si.
+              {t('Mensagens permitem que diferentes atores se comuniquem entre si.')}
             </div>
           </div>
 
@@ -130,7 +131,7 @@ export default function BroadcastModal({ isOpen, onClose, workspace }: Broadcast
             style={{ borderBottomLeftRadius: '25px', borderBottomRightRadius: '25px' }}
           >
             <button type="button" className="btn btn-secondary px-4 fw-bold" onClick={onClose} style={{ borderRadius: '25px', minWidth: '120px' }}>
-              Cancelar
+              {t('Cancelar')}
             </button>
             <button
               type="button"
@@ -139,7 +140,7 @@ export default function BroadcastModal({ isOpen, onClose, workspace }: Broadcast
               style={{ borderRadius: '25px', minWidth: '150px', backgroundColor: eventColor, borderColor: eventColor }}
             >
               <i className="bi bi-check-lg me-2"></i>
-              CRIAR
+              {t('CRIAR')}
             </button>
           </div>
         </div>

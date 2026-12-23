@@ -17,6 +17,7 @@ import { SpriteData, IBlocklyWorkspaceJson, SpriteVariable, BackdropData } from 
 import { EventEmitter } from '../../lib/EventEmitter';
 import { BrowserFileSystem } from '../../adapters/BrowserFileSystem';
 import { ProjectEvents } from '../../domain/entities';
+import { t } from '@/i18n';
 
 export class SpriteService {
   private sprites: SpriteData[] = [];
@@ -95,7 +96,7 @@ export class SpriteService {
       const activeBackdrop = backdrops.find((b: BackdropData) => b.id === activeBackdropId);
       return {
         id: 'stage',
-        name: 'Palco',
+        name: t('Palco'),
         costumes: backdrops as any,
         currentCostumeId: activeBackdropId,
         x: 0,

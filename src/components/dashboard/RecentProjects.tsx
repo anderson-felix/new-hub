@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { getMyProjects } from '@/_base/services/project/getMyProjects';
 import { IProject } from '@/_base/interfaces/project';
 import { useUser } from '@/hooks/useUser';
+import { locale, t } from '@/i18n';
 
 interface ProjectItem {
   id: string;
@@ -44,8 +45,8 @@ const RecentProjects = () => {
           setProjectList(
             res.slice(0, 6).map((p: IProject, i: number) => ({
               id: p.id,
-              name: p.title || p.name || 'Projeto sem título',
-              date: new Date(p.updated_at || p.created_at).toLocaleDateString('pt-BR'),
+              name: p.title || p.name || t('Projeto sem título'),
+              date: new Date(p.updated_at || p.created_at).toLocaleDateString(locale),
               accent: ACCENT_COLORS[i % ACCENT_COLORS.length],
             }))
           );
@@ -72,13 +73,13 @@ const RecentProjects = () => {
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10">
             <FolderOpen className="text-primary" style={{ width: 18, height: 18 }} />
           </div>
-          <h2 className="text-[15px] font-semibold text-foreground tracking-tight">Meus Projetos Recentes</h2>
+          <h2 className="text-[15px] font-semibold text-foreground tracking-tight">{t('Meus Projetos Recentes')}</h2>
         </div>
         <button
           onClick={() => navigate('/classes')}
           className="group flex items-center gap-1 text-xs font-medium text-primary transition-colors hover:text-primary/80"
         >
-          Ver todos
+          {t('Ver todos')}
           <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
         </button>
       </div>
@@ -92,9 +93,9 @@ const RecentProjects = () => {
           <div className="flex h-12 w-12 items-center justify-center rounded-full bg-muted/60 text-muted-foreground mb-3">
             <Sparkles className="h-6 w-6" />
           </div>
-          <p className="text-sm font-medium text-foreground">Nenhum projeto pedagógico encontrado</p>
+          <p className="text-sm font-medium text-foreground">{t('Nenhum projeto pedagógico encontrado')}</p>
           <p className="mt-1 text-xs text-muted-foreground max-w-sm">
-            Crie novos projetos acessando suas turmas na aba "Turmas".
+            {t('Crie novos projetos acessando suas turmas na aba "Turmas".')}
           </p>
         </div>
       ) : (

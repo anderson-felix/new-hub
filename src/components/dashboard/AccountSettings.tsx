@@ -6,6 +6,7 @@ import { updateProfile } from '@/_base/services/user';
 import { getPresignedUrl, uploadFile } from '@/_base/services/upload';
 import { RedefinePasswordDialog } from '@/components/auth/RedefinePasswordDialog';
 import { toast } from 'sonner';
+import { t } from '@/i18n';
 
 interface Props {
   isDark: boolean;
@@ -22,7 +23,7 @@ const AccountSettings = ({ isDark, onToggleTheme }: Props) => {
 
   const [name, setName] = useState(user?.name || 'Professor PiCode');
   const [email, setEmail] = useState(user?.email || 'professor@picode.com.br');
-  const [bio, setBio] = useState(user?.bio || 'Apaixonado por tecnologia e educação maker.');
+  const [bio, setBio] = useState(user?.bio || t('Apaixonado por tecnologia e educação maker.'));
   const [selectedDisciplines, setSelectedDisciplines] = useState<string[]>(
     Array.isArray(user?.metadata?.disciplines) ? user.metadata.disciplines : ['Robótica', 'Programação']
   );
@@ -53,13 +54,13 @@ const AccountSettings = ({ isDark, onToggleTheme }: Props) => {
       if (user) {
         setUser({ ...user, ...updated, ...fields });
       }
-      toast.success('Perfil atualizado com sucesso!');
+      toast.success(t('Perfil atualizado com sucesso!'));
     } catch (err) {
       console.warn('Erro ao atualizar perfil na API:', err);
       if (user) {
         setUser({ ...user, ...fields });
       }
-      toast.info('Alteração salva');
+      toast.info(t('Alteração salva'));
     }
   };
 
@@ -89,10 +90,10 @@ const AccountSettings = ({ isDark, onToggleTheme }: Props) => {
         setUser({ ...user, ...updatedUser, avatar: updatedUser.avatar || response.path });
       }
       setAvatarUrl(response.path);
-      toast.success('Foto de perfil atualizada com sucesso!');
+      toast.success(t('Foto de perfil atualizada com sucesso!'));
     } catch (err) {
       console.warn('Erro no upload S3:', err);
-      toast.error('Erro ao atualizar foto de perfil.');
+      toast.error(t('Erro ao atualizar foto de perfil.'));
     } finally {
       setUploadingAvatar(false);
     }
@@ -129,7 +130,7 @@ const AccountSettings = ({ isDark, onToggleTheme }: Props) => {
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10">
             <Settings className="h-[18px] w-[18px] text-primary" />
           </div>
-          <h2 className="text-base font-semibold text-foreground sm:text-lg">Configurações</h2>
+          <h2 className="text-base font-semibold text-foreground sm:text-lg">{t('Configurações')}</h2>
         </div>
 
         <button
@@ -148,7 +149,7 @@ const AccountSettings = ({ isDark, onToggleTheme }: Props) => {
         {/* Foto de perfil */}
         <div>
           <label className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-            <Camera className="h-3 w-3" /> Foto de Perfil
+            <Camera className="h-3 w-3" /> {t('Foto de Perfil')}
           </label>
           <div className="flex items-center gap-3">
             <div className="relative">
@@ -175,7 +176,7 @@ const AccountSettings = ({ isDark, onToggleTheme }: Props) => {
               disabled={uploadingAvatar}
               className="rounded-xl px-3 py-1.5 text-xs font-medium text-primary transition-colors hover:bg-primary/10"
             >
-              {uploadingAvatar ? 'Enviando foto...' : 'Alterar foto'}
+              {uploadingAvatar ? t('Enviando foto...') : t('Alterar foto')}
             </button>
           </div>
         </div>
@@ -183,7 +184,7 @@ const AccountSettings = ({ isDark, onToggleTheme }: Props) => {
         {/* Nome */}
         <div>
           <label className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-            <User className="h-3 w-3" /> Nome Completo
+            <User className="h-3 w-3" /> {t('Nome Completo')}
           </label>
           <div className="flex items-center gap-2">
             {editingName ? (
@@ -208,7 +209,7 @@ const AccountSettings = ({ isDark, onToggleTheme }: Props) => {
                 setEditingName(!editingName);
               }}
               className="rounded-xl p-2.5 transition-colors hover:bg-accent"
-              aria-label={editingName ? 'Salvar nome' : 'Editar nome'}
+              aria-label={editingName ? t('Salvar nome') : t('Editar nome')}
             >
               {editingName ? <Check className="h-4 w-4 text-primary" /> : <Pencil className="h-4 w-4 text-muted-foreground" />}
             </button>
@@ -218,7 +219,7 @@ const AccountSettings = ({ isDark, onToggleTheme }: Props) => {
         {/* E-mail */}
         <div>
           <label className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-            <Mail className="h-3 w-3" /> E-mail
+            <Mail className="h-3 w-3" /> {t('E-mail')}
           </label>
           <div className="flex items-center gap-2">
             {editingEmail ? (
@@ -243,7 +244,7 @@ const AccountSettings = ({ isDark, onToggleTheme }: Props) => {
                 setEditingEmail(!editingEmail);
               }}
               className="rounded-xl p-2.5 transition-colors hover:bg-accent"
-              aria-label={editingEmail ? 'Salvar e-mail' : 'Editar e-mail'}
+              aria-label={editingEmail ? t('Salvar e-mail') : t('Editar e-mail')}
             >
               {editingEmail ? <Check className="h-4 w-4 text-primary" /> : <Pencil className="h-4 w-4 text-muted-foreground" />}
             </button>
@@ -253,7 +254,7 @@ const AccountSettings = ({ isDark, onToggleTheme }: Props) => {
         {/* Biografia */}
         <div>
           <label className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-            <FileText className="h-3 w-3" /> Biografia
+            <FileText className="h-3 w-3" /> {t('Biografia')}
           </label>
           <div className="flex items-start gap-2">
             {editingBio ? (
@@ -276,7 +277,7 @@ const AccountSettings = ({ isDark, onToggleTheme }: Props) => {
                 setEditingBio(!editingBio);
               }}
               className="mt-1 rounded-xl p-2.5 transition-colors hover:bg-accent"
-              aria-label={editingBio ? 'Salvar biografia' : 'Editar biografia'}
+              aria-label={editingBio ? t('Salvar biografia') : t('Editar biografia')}
             >
               {editingBio ? <Check className="h-4 w-4 text-primary" /> : <Pencil className="h-4 w-4 text-muted-foreground" />}
             </button>
@@ -287,7 +288,7 @@ const AccountSettings = ({ isDark, onToggleTheme }: Props) => {
         {user?.role !== 'student' && (
           <div>
             <label className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-              <BookOpen className="h-3 w-3" /> Disciplinas que Leciona
+              <BookOpen className="h-3 w-3" /> {t('Disciplinas que Leciona')}
             </label>
             <div className="flex flex-wrap gap-1.5 mb-2">
               {selectedDisciplines.map((d) => (
@@ -295,7 +296,7 @@ const AccountSettings = ({ isDark, onToggleTheme }: Props) => {
                   key={d}
                   className="inline-flex items-center gap-1 rounded-lg bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary"
                 >
-                  {d}
+                  {t(d)}
                   <button onClick={() => removeDiscipline(d)} className="hover:text-destructive">
                     <X className="h-3 w-3" />
                   </button>
@@ -308,7 +309,7 @@ const AccountSettings = ({ isDark, onToggleTheme }: Props) => {
                 onClick={() => setShowDisciplines(!showDisciplines)}
                 className="rounded-xl border border-dashed border-border px-3 py-1.5 text-xs text-muted-foreground hover:border-primary hover:text-primary transition-colors"
               >
-                + Adicionar disciplina
+                {t('+ Adicionar disciplina')}
               </button>
               {showDisciplines && (
                 <div className="absolute left-0 top-full mt-1 z-30 w-48 rounded-xl border border-border bg-popover p-1 shadow-lg">
@@ -318,7 +319,7 @@ const AccountSettings = ({ isDark, onToggleTheme }: Props) => {
                       onClick={() => addDiscipline(d)}
                       className="w-full rounded-lg px-2.5 py-1.5 text-left text-xs hover:bg-accent transition-colors"
                     >
-                      {d}
+                      {t(d)}
                     </button>
                   ))}
                 </div>
@@ -335,7 +336,7 @@ const AccountSettings = ({ isDark, onToggleTheme }: Props) => {
             className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-foreground border border-border/60 hover:bg-accent transition-colors"
           >
             <KeyRound className="h-3.5 w-3.5 text-primary" />
-            Alterar Senha
+            {t('Alterar Senha')}
           </button>
         </div>
       </div>

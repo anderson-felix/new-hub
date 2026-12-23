@@ -23,6 +23,7 @@ import AvatarCustomizer, {
   AvatarPreview,
   type AvatarConfig,
 } from './AvatarCustomizer';
+import { t as tr } from '@/i18n';
 
 interface StatProps {
   icon: React.ReactNode;
@@ -89,7 +90,7 @@ const ProfileHero = ({ avatar, onEdit, balance, streak, certsCount, coursesCount
             <button
               onClick={onEdit}
               className="absolute bottom-1 right-1 flex h-10 w-10 items-center justify-center rounded-full bg-foreground text-background shadow-lg ring-4 ring-background transition-transform hover:scale-110"
-              aria-label="Editar avatar"
+              aria-label={tr('Editar avatar')}
             >
               <Pencil className="h-4 w-4" />
             </button>
@@ -101,10 +102,10 @@ const ProfileHero = ({ avatar, onEdit, balance, streak, certsCount, coursesCount
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/5 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">
               <Sparkles className="h-3 w-3" />
-              Aluno
+              {tr('Aluno')}
             </span>
             <h1 className="mt-2 text-2xl font-bold tracking-tight text-foreground md:text-3xl">
-              {user?.name ?? 'Aluno PiCode'}
+              {user?.name ?? tr('Aluno PiCode')}
             </h1>
             <p className="mt-1 inline-flex items-center gap-1 text-sm text-muted-foreground">
               <AtSign className="h-3.5 w-3.5" />
@@ -116,26 +117,26 @@ const ProfileHero = ({ avatar, onEdit, balance, streak, certsCount, coursesCount
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
             <StatPill
               icon={<Coins className="h-4 w-4" />}
-              label="Saldo"
+              label={tr('Saldo')}
               value={formatCoin(balance)}
               tone="amber"
             />
             <StatPill
               icon={<Trophy className="h-4 w-4" />}
-              label="Certificados"
+              label={tr('Certificados')}
               value={certsCount.toString()}
               tone="blue"
             />
             <StatPill
               icon={<BookOpen className="h-4 w-4" />}
-              label="Cursos"
+              label={tr('Cursos')}
               value={coursesCount.toString()}
               tone="emerald"
             />
             <StatPill
               icon={<Flame className="h-4 w-4" />}
-              label="Sequência"
-              value={`${streak} dias`}
+              label={tr('Sequência')}
+              value={tr('{0} dias', streak)}
               tone="rose"
             />
           </div>
@@ -148,14 +149,14 @@ const ProfileHero = ({ avatar, onEdit, balance, streak, certsCount, coursesCount
             className="inline-flex items-center justify-center gap-2 rounded-full bg-amber-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-amber-500/25 transition-all hover:scale-[1.03] hover:bg-amber-600"
           >
             <Flame className="h-4 w-4" />
-            Desafio Diário
+            {tr('Desafio Diário')}
           </button>
           <button
             onClick={onEdit}
             className="inline-flex items-center justify-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-semibold text-background shadow-lg transition-all hover:scale-[1.03] hover:opacity-90"
           >
             <Sparkles className="h-4 w-4" />
-            Customizar Avatar
+            {tr('Customizar Avatar')}
           </button>
         </div>
       </div>
@@ -229,13 +230,13 @@ const StudentHome = () => {
       setUser({ ...user, metadata: updatedMetadata });
       try {
         await updateProfile({ metadata: updatedMetadata });
-        toast.success('Item desbloqueado com sucesso!');
+        toast.success(tr('Item desbloqueado com sucesso!'));
       } catch (err) {
         console.warn('Erro ao persistir compra de item do avatar:', err);
-        toast.success('Item desbloqueado com sucesso!');
+        toast.success(tr('Item desbloqueado com sucesso!'));
       }
     } else {
-      toast.success('Item desbloqueado com sucesso!');
+      toast.success(tr('Item desbloqueado com sucesso!'));
     }
   };
 
@@ -250,7 +251,7 @@ const StudentHome = () => {
         };
         await updateProfile({ metadata: updatedMetadata });
         setUser({ ...user, metadata: updatedMetadata });
-        toast.success('Avatar atualizado com sucesso!');
+        toast.success(tr('Avatar atualizado com sucesso!'));
       } catch (err) {
         console.warn('Erro ao salvar avatar:', err);
       }

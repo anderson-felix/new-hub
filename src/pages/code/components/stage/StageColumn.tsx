@@ -10,6 +10,7 @@ import React from 'react';
 import Image from 'next/image';
 import { BackdropData } from '@/_base/domain/entities';
 import { ScratchAddButton } from '../shared/ScratchAddButton';
+import { t } from '@/i18n';
 
 interface StageColumnProps {
   activeSpriteId: string;
@@ -40,7 +41,7 @@ export function StageColumn({
     <div className={`stage-selector-panel${isSelected ? ' stage-selector-panel--selected' : ''}`} onClick={() => selectSprite('stage')}>
       {/* Header — fica roxo quando selecionado, igual ao Scratch */}
       <div className="stage-selector-panel__header">
-        <span className="stage-selector-panel__header-title">Palco</span>
+        <span className="stage-selector-panel__header-title">{t('Palco')}</span>
       </div>
 
       {/* Miniatura do cenário ativo */}
@@ -58,24 +59,24 @@ export function StageColumn({
       </div>
 
       {/* Label e contagem de cenários */}
-      <div className="stage-selector-panel__label" title={activeBackdropName || 'Cenários'}>
-        {activeBackdropName || 'Cenários'}
+      <div className="stage-selector-panel__label" title={activeBackdropName || t('Cenários')}>
+        {activeBackdropName || t('Cenários')}
       </div>
       <div className="stage-selector-panel__count">480 x 360</div>
 
       {/* Botão flutuante estilo Scratch para adicionar cenários */}
       <div onClick={(e) => e.stopPropagation()}>
         <ScratchAddButton
-          mainLabel="Selecionar Cenário"
-          mainTitle="Escolher um Cenário"
+          mainLabel={t('Selecionar Cenário')}
+          mainTitle={t('Escolher um Cenário')}
           mainIcon="bi-image-fill"
           center={true}
           onMainClick={() => openBackdropGallery()}
           items={[
-            { icon: 'bi-upload', title: 'Carregar Cenário', onClick: () => backdropInputRef.current?.click() },
-            { icon: 'bi-stars', title: 'Surpresa', onClick: () => addSurpriseBackdrop() },
-            { icon: 'bi-brush', title: 'Pintar', onClick: () => openPaintEditor() },
-            { icon: 'bi-search', title: 'Procurar', onClick: () => openBackdropGallery() },
+            { icon: 'bi-upload', title: t('Carregar Cenário'), onClick: () => backdropInputRef.current?.click() },
+            { icon: 'bi-stars', title: t('Surpresa'), onClick: () => addSurpriseBackdrop() },
+            { icon: 'bi-brush', title: t('Pintar'), onClick: () => openPaintEditor() },
+            { icon: 'bi-search', title: t('Procurar'), onClick: () => openBackdropGallery() },
           ]}
         />
       </div>

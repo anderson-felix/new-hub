@@ -9,6 +9,7 @@ import { listVideoCategories } from '@/_base/services/video';
 import { formatClassGrade, sortGrades } from '@/_base/utils';
 import PdfReader from './PdfReader';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { t } from '@/i18n';
 
 const tabIcons: Record<string, React.ReactNode> = {
   aluno: <GraduationCap className="w-4 h-4" />,
@@ -151,9 +152,9 @@ const BibliotecaView = () => {
                 <BookOpen className="w-5 h-5 text-primary" />
               </div>
               <div>
-                <h1 className="text-2xl font-bold text-foreground">Biblioteca</h1>
+                <h1 className="text-2xl font-bold text-foreground">{t('Biblioteca')}</h1>
                 <p className="text-sm text-muted-foreground mt-1">
-                  Acesse seus livros, guias, vídeos e materiais didáticos
+                  {t('Acesse seus livros, guias, vídeos e materiais didáticos')}
                 </p>
               </div>
             </div>
@@ -161,7 +162,7 @@ const BibliotecaView = () => {
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
               <input
                 type="text"
-                placeholder="Buscar material..."
+                placeholder={t('Buscar material...')}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-card border border-border/50 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 transition-all"
@@ -173,7 +174,7 @@ const BibliotecaView = () => {
           {isLoading ? (
             <div className="flex items-center gap-2 text-muted-foreground py-2">
               <Loader2 className="w-4 h-4 animate-spin text-primary" />
-              <span className="text-sm">Carregando acervo...</span>
+              <span className="text-sm">{t('Carregando acervo...')}</span>
             </div>
           ) : hasRealData ? (
             <div data-tour="biblioteca-tabs" className="glass-card !rounded-2xl p-1.5 inline-flex flex-wrap gap-1">
@@ -202,7 +203,7 @@ const BibliotecaView = () => {
           {isLoading ? null : !hasRealData ? (
             <div className="glass-card rounded-3xl p-12 text-center">
               <BookOpen className="w-12 h-12 text-muted-foreground/50 mx-auto mb-3" />
-              <p className="text-muted-foreground">Nenhum material disponível na biblioteca no momento.</p>
+              <p className="text-muted-foreground">{t('Nenhum material disponível na biblioteca no momento.')}</p>
             </div>
           ) : (
             <div className="space-y-8">
@@ -226,7 +227,7 @@ const BibliotecaView = () => {
                     <div className="flex items-center gap-2">
                       <div className="w-2 h-2 rounded-full bg-primary" />
                       <h2 className="text-lg font-bold text-foreground">
-                        {formatClassGrade(grade) || grade}
+                        {t(formatClassGrade(grade) || grade)}
                       </h2>
                     </div>
 
@@ -260,7 +261,7 @@ const BibliotecaView = () => {
                               {book.title}
                             </h3>
                             <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2">
-                              {book.description || 'Material pedagógico'}
+                              {book.description || t('Material pedagógico')}
                             </p>
                           </motion.button>
                         ))}
@@ -272,7 +273,7 @@ const BibliotecaView = () => {
                       <div className="space-y-2 mt-4">
                         <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                           <Video className="w-3.5 h-3.5" />
-                          <span>Vídeos de Apoio</span>
+                          <span>{t('Vídeos de Apoio')}</span>
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                           {videos.map((vid) => (
@@ -326,7 +327,7 @@ const BibliotecaView = () => {
                   />
                 ) : (
                   <div className="flex items-center justify-center h-full text-muted-foreground">
-                    Vídeo indisponível
+                    {t('Vídeo indisponível')}
                   </div>
                 )}
               </div>

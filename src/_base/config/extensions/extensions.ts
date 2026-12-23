@@ -1,3 +1,4 @@
+import { t } from '@/i18n';
 export interface Extension {
     id: string;
     name: string;
@@ -17,7 +18,7 @@ export const EXTENSIONS: Extension[] = [
     {
         id: 'ia',
         name: 'Vision Lab',
-        description: 'Classificar imagens e detecção de objetos.',
+        description: t('Classificar imagens e detecção de objetos.'),
         CardBannerUrl: '/img/ML_card.png',
         badgeUrl: '/svg/cerebro.svg',
         requiresWIFI: true,
@@ -26,14 +27,14 @@ export const EXTENSIONS: Extension[] = [
     {
         id: 'piboard',
         name: 'PiBoard®',
-        description: 'Use os blocos da placa em tempo real no palco.',
+        description: t('Use os blocos da placa em tempo real no palco.'),
         CardBannerUrl: '/img/piboard_card.png',
         badgeUrl: '/svg/Piboard-icon.svg',
         modes: ['stage' as const],
     }, {
         id: 'artbot',
         name: 'ArtBot',
-        description: 'Controlar o ArtBot',
+        description: t('Controlar o ArtBot'),
         CardBannerUrl: '/img/artBot_card.jpeg',
         badgeUrl: '/svg/artBot_icon.svg',
         modes: ['upload' as const],

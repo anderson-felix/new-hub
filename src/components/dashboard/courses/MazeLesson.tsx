@@ -21,6 +21,7 @@ import { toast } from 'sonner';
 
 import { IHubChallenge } from '@/_base/interfaces/challenges';
 import { ISendMazeParams } from '@/_base/interfaces/challenges/IMazeChallenge';
+import { language, t } from '@/i18n';
 
 interface Props {
   course: Course;
@@ -103,7 +104,7 @@ export const MazeLesson = ({ course, module, lesson, challenge, onBack, onMarkWa
 
   const addCommand = (type: ActionType) => {
     if (isRunning || isCompleted) return;
-    let label = 'Avançar 1 casa';
+    let label = t('Avançar 1 casa');
     if (type === 'TURN_LEFT') label = 'Girar 90° à Esquerda';
     if (type === 'TURN_RIGHT') label = 'Girar 90° à Direita';
 
@@ -166,7 +167,7 @@ export const MazeLesson = ({ course, module, lesson, challenge, onBack, onMarkWa
           setIsRunning(false);
           setHasFailed(true);
           setLives((l) => Math.max(0, l - 1));
-          toast.error('Colisão detectada fora do percurso seguro!');
+          toast.error(t('Colisão detectada fora do percurso seguro!'));
           runningRef.current = false;
           return;
         }
@@ -186,7 +187,7 @@ export const MazeLesson = ({ course, module, lesson, challenge, onBack, onMarkWa
     // Check if target was reached
     if (curX === finishPos.x && curY === finishPos.y) {
       setIsCompleted(true);
-      toast.success('Parabéns! O robô alcançou o destino com sucesso!');
+      toast.success(t('Parabéns! O robô alcançou o destino com sucesso!'));
 
       const answerPayload: ISendMazeParams & { attempts?: number } = {
         hub_challenge_id: challengeId,
@@ -214,7 +215,7 @@ export const MazeLesson = ({ course, module, lesson, challenge, onBack, onMarkWa
       }
     } else {
       setHasFailed(true);
-      toast.error('O robô parou antes de atingir o alvo. Ajuste a sequência e tente novamente.');
+      toast.error(t('O robô parou antes de atingir o alvo. Ajuste a sequência e tente novamente.'));
     }
   };
 
@@ -256,7 +257,7 @@ export const MazeLesson = ({ course, module, lesson, challenge, onBack, onMarkWa
           </div>
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-500 text-xs font-semibold">
             <Compass className="w-3.5 h-3.5" />
-            Desafio de Labirinto
+            {t('Desafio de Labirinto')}
           </span>
         </div>
       </div>
@@ -264,9 +265,9 @@ export const MazeLesson = ({ course, module, lesson, challenge, onBack, onMarkWa
       {/* Main Container */}
       <div className="glass-card p-6 md:p-8 rounded-3xl border border-border/50 space-y-6">
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-primary">Missão</span>
+          <span className="text-xs font-bold uppercase tracking-wider text-primary">{t('Missão')}</span>
           <h2 className="mt-1 text-base md:text-lg font-bold text-foreground">
-            Programe as instruções de movimentação e rotação para levar o robô até o ponto de chegada.
+            {t('Programe as instruções de movimentação e rotação para levar o robô até o ponto de chegada.')}
           </h2>
         </div>
 
@@ -310,7 +311,7 @@ export const MazeLesson = ({ course, module, lesson, challenge, onBack, onMarkWa
 
                       {/* Start label */}
                       {isStart && !isPlayerHere && (
-                        <span className="text-[10px] font-bold text-primary/70 uppercase">Início</span>
+                        <span className="text-[10px] font-bold text-primary/70 uppercase">{t('Início')}</span>
                       )}
 
                       {/* Player element */}
@@ -340,13 +341,13 @@ export const MazeLesson = ({ course, module, lesson, challenge, onBack, onMarkWa
             {/* Quick Status Bar */}
             <div className="mt-3 flex items-center gap-4 text-xs text-muted-foreground font-medium">
               <span className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-primary/40" /> Caminho Seguro
+                <span className="w-2.5 h-2.5 rounded-full bg-primary/40" /> {t('Caminho Seguro')}
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-500" /> Alvo de Chegada
+                <span className="w-2.5 h-2.5 rounded-full bg-amber-500" /> {t('Alvo de Chegada')}
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-primary" /> Robô
+                <span className="w-2.5 h-2.5 rounded-full bg-primary" /> {t('Robô')}
               </span>
             </div>
           </div>
@@ -355,7 +356,7 @@ export const MazeLesson = ({ course, module, lesson, challenge, onBack, onMarkWa
           <div className="lg:col-span-5 space-y-4">
             {/* Action Buttons */}
             <div>
-              <span className="text-xs font-bold uppercase text-muted-foreground">Adicionar Comandos</span>
+              <span className="text-xs font-bold uppercase text-muted-foreground">{t('Adicionar Comandos')}</span>
               <div className="grid grid-cols-3 gap-2 mt-2">
                 <button
                   type="button"
@@ -364,7 +365,7 @@ export const MazeLesson = ({ course, module, lesson, challenge, onBack, onMarkWa
                   className="flex flex-col items-center justify-center p-3 rounded-xl bg-card border border-border/60 hover:border-primary/50 text-xs font-semibold hover:bg-accent transition-all disabled:opacity-40"
                 >
                   <ArrowUp className="w-5 h-5 text-primary mb-1" />
-                  <span>Avançar</span>
+                  <span>{language === 'en' ? 'Forward' : 'Avançar'}</span>
                 </button>
                 <button
                   type="button"
@@ -373,7 +374,7 @@ export const MazeLesson = ({ course, module, lesson, challenge, onBack, onMarkWa
                   className="flex flex-col items-center justify-center p-3 rounded-xl bg-card border border-border/60 hover:border-primary/50 text-xs font-semibold hover:bg-accent transition-all disabled:opacity-40"
                 >
                   <RotateCcw className="w-5 h-5 text-indigo-500 mb-1" />
-                  <span>Girar Esq.</span>
+                  <span>{t('Girar Esq.')}</span>
                 </button>
                 <button
                   type="button"
@@ -382,7 +383,7 @@ export const MazeLesson = ({ course, module, lesson, challenge, onBack, onMarkWa
                   className="flex flex-col items-center justify-center p-3 rounded-xl bg-card border border-border/60 hover:border-primary/50 text-xs font-semibold hover:bg-accent transition-all disabled:opacity-40"
                 >
                   <RotateCw className="w-5 h-5 text-indigo-500 mb-1" />
-                  <span>Girar Dir.</span>
+                  <span>{t('Girar Dir.')}</span>
                 </button>
               </div>
             </div>
@@ -391,7 +392,7 @@ export const MazeLesson = ({ course, module, lesson, challenge, onBack, onMarkWa
             <div className="flex flex-col rounded-2xl bg-card/60 border border-border/60 p-4 min-h-[260px] max-h-[300px] overflow-hidden">
               <div className="flex items-center justify-between pb-2 border-b border-border/40 mb-2">
                 <span className="text-xs font-bold uppercase text-foreground">
-                  Fila de Comandos ({commands.length})
+                  {t('Fila de Comandos (')}{commands.length})
                 </span>
                 {commands.length > 0 && !isRunning && !isCompleted && (
                   <button
@@ -402,7 +403,7 @@ export const MazeLesson = ({ course, module, lesson, challenge, onBack, onMarkWa
                     }}
                     className="text-xs text-muted-foreground hover:text-destructive flex items-center gap-1"
                   >
-                    <Trash2 className="w-3 h-3" /> Limpar
+                    <Trash2 className="w-3 h-3" /> {t('Limpar')}
                   </button>
                 )}
               </div>
@@ -410,7 +411,7 @@ export const MazeLesson = ({ course, module, lesson, challenge, onBack, onMarkWa
               <div className="space-y-1.5 overflow-y-auto pr-1 flex-1">
                 {commands.length === 0 ? (
                   <div className="h-full flex items-center justify-center text-xs text-muted-foreground italic py-8 text-center">
-                    Adicione comandos acima para construir a trajetória do robô.
+                    {t('Adicione comandos acima para construir a trajetória do robô.')}
                   </div>
                 ) : (
                   commands.map((cmd, idx) => {
@@ -461,7 +462,7 @@ export const MazeLesson = ({ course, module, lesson, challenge, onBack, onMarkWa
                     className="p-3 rounded-2xl border border-border/60 hover:bg-accent text-xs font-semibold flex items-center justify-center gap-2 transition-colors disabled:opacity-40"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
-                    <span>Resetar</span>
+                    <span>{t('Resetar')}</span>
                   </button>
                   <button
                     type="button"
@@ -470,7 +471,7 @@ export const MazeLesson = ({ course, module, lesson, challenge, onBack, onMarkWa
                     className="apple-btn flex items-center justify-center gap-2 text-xs"
                   >
                     <Play className="w-3.5 h-3.5" />
-                    <span>{isRunning ? 'Executando...' : 'Iniciar Simulação'}</span>
+                    <span>{isRunning ? t('Executando...') : t('Iniciar Simulação')}</span>
                   </button>
                 </div>
               ) : (
@@ -480,7 +481,7 @@ export const MazeLesson = ({ course, module, lesson, challenge, onBack, onMarkWa
                   className="apple-btn w-full flex items-center justify-center gap-2"
                 >
                   <Trophy className="w-4 h-4" />
-                  <span>Concluir e Voltar às Aulas</span>
+                  <span>{t('Concluir e Voltar às Aulas')}</span>
                 </button>
               )}
             </div>
@@ -497,9 +498,9 @@ export const MazeLesson = ({ course, module, lesson, challenge, onBack, onMarkWa
             >
               <Sparkles className="w-5 h-5 shrink-0" />
               <div>
-                <p className="text-sm font-bold">Desafio Concluído com Êxito!</p>
+                <p className="text-sm font-bold">{t('Desafio Concluído com Êxito!')}</p>
                 <p className="text-xs opacity-90">
-                  O algoritmo de navegação guiou o veículo até o objetivo final sem colisões.
+                  {t('O algoritmo de navegação guiou o veículo até o objetivo final sem colisões.')}
                 </p>
               </div>
             </motion.div>
@@ -513,9 +514,9 @@ export const MazeLesson = ({ course, module, lesson, challenge, onBack, onMarkWa
             >
               <AlertTriangle className="w-5 h-5 shrink-0" />
               <div>
-                <p className="text-sm font-bold">Atenção ao Trajeto</p>
+                <p className="text-sm font-bold">{t('Atenção ao Trajeto')}</p>
                 <p className="text-xs opacity-90">
-                  O robô desviou do trajeto seguro ou não alcançou a coordenada final. Experimente ajustar as ordens de virada.
+                  {t('O robô desviou do trajeto seguro ou não alcançou a coordenada final. Experimente ajustar as ordens de virada.')}
                 </p>
               </div>
             </motion.div>

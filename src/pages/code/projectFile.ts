@@ -1,17 +1,18 @@
 import { isAxiosError } from "axios";
 import { api } from "@/_base/classes/api";
+import { t } from '@/i18n';
 
 export function storageUrl(link: string) {
   let url: URL;
   try {
     url = new URL(link, window.location.origin);
   } catch {
-    throw new Error("O link de leitura do projeto é inválido.");
+    throw new Error(t('O link de leitura do projeto é inválido.'));
   }
   const local = url.protocol === "http:" && window.location.protocol === "http:" &&
     url.hostname === "127.0.0.1" && window.location.hostname === url.hostname;
   if (url.username || url.password || (url.protocol !== "https:" && url.origin !== window.location.origin && !local)) {
-    throw new Error("O link de leitura do projeto não é permitido.");
+    throw new Error(t('O link de leitura do projeto não é permitido.'));
   }
   return url;
 }
@@ -62,12 +63,12 @@ export function createProjectWriter(id: string, isCurrent: () => boolean) {
     } catch (error) {
       const status = isAxiosError(error) ? error.response?.status : undefined;
       if (status === 400 || status === 422) pending = undefined;
-      if (status === 409) throw new Error("Outra revisão já foi salva. Exporte suas alterações antes de reabrir o projeto.");
-      if (status === 401 || status === 403) throw new Error("Sem permissão para salvar. Exporte uma cópia antes de sair.");
+      if (status === 409) throw new Error(t('Outra revisão já foi salva. Exporte suas alterações antes de reabrir o projeto.'));
+      if (status === 401 || status === 403) throw new Error(t('Sem permissão para salvar. Exporte uma cópia antes de sair.'));
       if (status === 503 && isAxiosError(error) && error.response?.data?.error === "codeStorageUnavailable") {
-        throw new Error("Armazenamento do Code indisponível. Tente novamente ou exporte uma cópia antes de sair.");
+        throw new Error(t('Armazenamento do Code indisponível. Tente novamente ou exporte uma cópia antes de sair.'));
       }
-      throw new Error("Não foi possível confirmar o salvamento. Tente novamente ou exporte uma cópia.");
+      throw new Error(t('Não foi possível confirmar o salvamento. Tente novamente ou exporte uma cópia.'));
     }
   };
 }

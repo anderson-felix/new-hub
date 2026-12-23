@@ -6,6 +6,7 @@
 import formatMessage from 'format-message';
 import BlockType from 'scratch-vm/src/extension-support/block-type';
 import ArgumentType from 'scratch-vm/src/extension-support/argument-type';
+import uiText from '../ui-text';
 
 const EXTENSION_ID = 'uploadSerial';
 
@@ -36,7 +37,7 @@ class UploadSerialExtension {
                     arguments: {
                         CONTENT: {
                             type: ArgumentType.STRING,
-                            defaultValue: 'Olá'
+                            defaultValue: uiText('Olá')
                         }
                     }
                 }

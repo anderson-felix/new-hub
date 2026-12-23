@@ -1,6 +1,7 @@
 import { Trash2, AlertCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useVisionLabStore } from '@/_base/hooks';
+import { t } from '@/i18n';
 
 export function VisionLabConfirmModal() {
   const { classes, activeConfirmModal, closeConfirmModal, removeClass, removeSample } = useVisionLabStore();
@@ -48,25 +49,25 @@ export function VisionLabConfirmModal() {
         <div>
           <h3 className="text-xl font-bold text-foreground">
             {action === 'error_no_samples'
-              ? 'Faltam exemplos!'
+              ? t('Faltam exemplos!')
               : action === 'error_min_classes_train'
-              ? 'Treinamento impossível'
+              ? t('Treinamento impossível')
               : action === 'info_min_classes'
-              ? 'Ação não permitida'
+              ? t('Ação não permitida')
               : action === 'clear'
-              ? 'Limpar as Fotos?'
-              : 'Remover Classe?'}
+              ? t('Limpar as Fotos?')
+              : t('Remover Classe?')}
           </h3>
           <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
             {action === 'error_no_samples'
-              ? 'Todas as classes precisam ter pelo menos um exemplo ou foto para que eu possa aprender!'
+              ? t('Todas as classes precisam ter pelo menos um exemplo ou foto para que eu possa aprender!')
               : action === 'error_min_classes_train'
-              ? 'Para criar uma inteligência, precisamos comparar pelo menos duas coisas diferentes com exemplos!'
+              ? t('Para criar uma inteligência, precisamos comparar pelo menos duas coisas diferentes com exemplos!')
               : action === 'info_min_classes'
-              ? 'Não é possível deixar menos de 2 classes. Para criar a inteligência, precisamos comparar pelo menos duas coisas diferentes!'
+              ? t('Não é possível deixar menos de 2 classes. Para criar a inteligência, precisamos comparar pelo menos duas coisas diferentes!')
               : action === 'clear'
-              ? 'Como você só tem 2 classes, podemos apenas apagar todas as fotos dela. Tem certeza?'
-              : `Tem certeza que deseja jogar a classe "${classData?.name}" fora? Todas as fotos dela serão perdidas.`}
+              ? t('Como você só tem 2 classes, podemos apenas apagar todas as fotos dela. Tem certeza?')
+              : t('Tem certeza que deseja jogar a classe "{0}" fora? Todas as fotos dela serão perdidas.', classData?.name)}
           </p>
         </div>
 
@@ -77,7 +78,7 @@ export function VisionLabConfirmModal() {
               onClick={closeConfirmModal}
               className="apple-btn w-full py-2.5"
             >
-              Entendi
+              {t('Entendi')}
             </button>
           ) : (
             <>
@@ -86,14 +87,14 @@ export function VisionLabConfirmModal() {
                 onClick={closeConfirmModal}
                 className="flex-1 py-2.5 rounded-xl border border-border bg-card text-foreground text-sm font-semibold hover:bg-accent transition-colors"
               >
-                Cancelar
+                {t('Cancelar')}
               </button>
               <button
                 type="button"
                 onClick={handleConfirm}
                 className="flex-1 py-2.5 rounded-xl bg-rose-600 text-white text-sm font-semibold hover:bg-rose-700 transition-colors shadow-md"
               >
-                Sim, {action === 'clear' ? 'Limpar' : 'Remover'}
+                {t('Sim,')} {action === 'clear' ? t('Limpar') : t('Remover')}
               </button>
             </>
           )}

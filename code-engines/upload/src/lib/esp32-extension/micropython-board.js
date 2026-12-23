@@ -45,6 +45,7 @@
  */
 
 import {SerialStatus} from '../board-serial/web-serial';
+import uiText from '../ui-text';
 
 // ── Bytes de controle do REPL ───────────────────────────────────────────────
 const CTRL_A = '\x01'; // entra no raw REPL
@@ -394,7 +395,7 @@ class MicroPythonBoard {
         if (err.trim()) {
             this._lastSent.delete(key);
             this.stats.commandsFailed++;
-            this._warn(`comando recusado pela placa: ${lastLine(err)}`);
+            this._warn(uiText('comando recusado pela placa: {0}', lastLine(err)));
         }
         return {out, err};
     }

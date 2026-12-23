@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { BookOpen, Users } from 'lucide-react';
 import AuthLogo from './AuthLogo';
+import { t } from '@/i18n';
 
 interface ProfileSelectionProps {
   onSelect: (profile: 'student' | 'teacher') => void;
@@ -10,7 +11,7 @@ interface ProfileSelectionProps {
 const profiles = [
   {
     id: 'student' as const,
-    label: 'Aluno',
+    label: t('Aluno'),
     icon: BookOpen,
     color: 'hsl(142, 71%, 45%)',
     bgColor: 'hsl(142, 71%, 45%, 0.1)',
@@ -18,7 +19,7 @@ const profiles = [
   },
   {
     id: 'teacher' as const,
-    label: 'Professor',
+    label: t('Professor'),
     icon: Users,
     color: 'hsl(211, 100%, 50%)',
     bgColor: 'hsl(211, 100%, 50%, 0.1)',
@@ -36,15 +37,15 @@ const ProfileSelection = ({ onSelect, onLogin }: ProfileSelectionProps) => (
   >
     <AuthLogo />
     <p className="text-sm text-center text-muted-foreground mb-6">
-      Já tem conta?{' '}
+      {t('Já tem conta?')}{' '}
       <button onClick={onLogin} className="link-animated text-primary font-medium cursor-pointer">
-        Fazer login
+        {t('Fazer login')}
       </button>
     </p>
 
-    <h1 className="text-2xl font-semibold text-center text-foreground mb-1">Eu sou...</h1>
+    <h1 className="text-2xl font-semibold text-center text-foreground mb-1">{t('Eu sou...')}</h1>
     <p className="text-sm text-center text-muted-foreground mb-8">
-      Selecione como deseja se cadastrar
+      {t('Selecione como deseja se cadastrar')}
     </p>
 
     <div className="grid grid-cols-2 gap-4">

@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, Download, Maximize2, Minimize2 } from 'lucide-react';
 import { useState } from 'react';
 import { IHubBook } from '@/_base/interfaces/book';
+import { t } from '@/i18n';
 
 interface Props {
   material?: { title: string; pdfUrl?: string; file?: string };
@@ -11,7 +12,7 @@ interface Props {
 
 const PdfReader = ({ material, book, onBack }: Props) => {
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const title = book?.title || material?.title || 'Documento PDF';
+  const title = book?.title || material?.title || t('Documento PDF');
   const fileUrl = book?.file || material?.file || material?.pdfUrl || '';
 
   return (
@@ -33,7 +34,7 @@ const PdfReader = ({ material, book, onBack }: Props) => {
           </button>
           <div>
             <h2 className="text-base font-semibold text-foreground">{title}</h2>
-            <p className="text-xs text-muted-foreground">Leitor de PDF</p>
+            <p className="text-xs text-muted-foreground">{t('Leitor de PDF')}</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -45,7 +46,7 @@ const PdfReader = ({ material, book, onBack }: Props) => {
             className="flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
           >
             <Download className="w-4 h-4" />
-            Baixar
+            {t('Baixar')}
           </a>
           <button
             onClick={() => setIsFullscreen(!isFullscreen)}

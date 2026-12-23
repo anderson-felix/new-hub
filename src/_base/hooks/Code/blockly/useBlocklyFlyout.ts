@@ -11,6 +11,7 @@
 import { RefObject } from 'react';
 import * as Blockly from 'blockly/core';
 import { MonitorData, ExtendedWorkspace, ExtendedFlyout, ExtendedBlock } from '@/_base/domain/entities';
+import { tb } from '@/i18n/blocks';
 
 const MONITORABLE_BLOCKS = [
   'sensing_answer',
@@ -279,20 +280,20 @@ function getMonitorMeta(block: Blockly.Block, activeSpriteIdRef: RefObject<strin
     const variable = block.workspace.getVariableMap().getVariableById(varId) as unknown as { name: string; type: string } | null;
     label = variable ? variable.name : varId;
     isGlobalVariable = variable?.type === '';
-  } else if (block.type === 'sensing_answer') label = 'resposta';
-  else if (block.type === 'sensing_timer') label = 'cronômetro';
-  else if (block.type === 'sensing_mousex') label = 'x do mouse';
-  else if (block.type === 'sensing_mousey') label = 'y do mouse';
-  else if (block.type === 'posicao_x') label = 'posição x';
-  else if (block.type === 'posicao_y') label = 'posição y';
-  else if (block.type === 'direcao') label = 'direção';
+  } else if (block.type === 'sensing_answer') label = tb('resposta');
+  else if (block.type === 'sensing_timer') label = tb('cronômetro');
+  else if (block.type === 'sensing_mousex') label = tb('x do mouse');
+  else if (block.type === 'sensing_mousey') label = tb('y do mouse');
+  else if (block.type === 'posicao_x') label = tb('posição x');
+  else if (block.type === 'posicao_y') label = tb('posição y');
+  else if (block.type === 'direcao') label = tb('direção');
   else if (block.type === 'looks_costumenumbername') {
     const type = block.getFieldValue('NUMBER_NAME');
-    label = `fantasia ${type === 'number' ? 'número' : 'nome'}`;
+    label = type === 'number' ? tb('fantasia número') : tb('fantasia nome');
   } else if (block.type === 'looks_backdropnumbername') {
     const type = block.getFieldValue('NUMBER_NAME');
-    label = `cenário ${type === 'number' ? 'número' : 'nome'}`;
-  } else if (block.type === 'looks_size') label = 'tamanho';
+    label = type === 'number' ? tb('cenário número') : tb('cenário nome');
+  } else if (block.type === 'looks_size') label = tb('tamanho');
 
   const finalLabel = isGlobalSensing || isGlobalVariable ? label : `${activeSpriteNameRef.current}: ${label}`;
   return { monitorId, spriteId, label: finalLabel };

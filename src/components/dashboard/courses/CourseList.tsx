@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Play, CheckCircle2, Clock, BookOpen } from 'lucide-react';
 import { Course } from './coursesData';
 import { Progress } from '@/components/ui/progress';
+import { t } from '@/i18n';
 
 interface Props {
   courses: Course[];
@@ -20,8 +21,8 @@ const CourseList = ({ courses, onSelectCourse }: Props) => {
           <Play className="w-5 h-5 text-primary" />
         </div>
         <div>
-          <h1 className="text-xl md:text-2xl font-bold text-foreground">Meus Cursos e Trilhas</h1>
-          <p className="text-sm text-muted-foreground">{courses.length} cursos disponíveis</p>
+          <h1 className="text-xl md:text-2xl font-bold text-foreground">{t('Meus Cursos e Trilhas')}</h1>
+          <p className="text-sm text-muted-foreground">{courses.length} {t('cursos disponíveis')}</p>
         </div>
       </div>
 
@@ -66,13 +67,13 @@ const CourseList = ({ courses, onSelectCourse }: Props) => {
                     {course.status === 'completed' && (
                       <div className="flex items-center gap-1 bg-white/25 backdrop-blur-md rounded-full px-2.5 py-1 ring-1 ring-white/30">
                         <CheckCircle2 className="w-3.5 h-3.5 text-white" />
-                        <span className="text-[11px] font-semibold text-white">CONCLUÍDO</span>
+                        <span className="text-[11px] font-semibold text-white">{t('CONCLUÍDO')}</span>
                       </div>
                     )}
                     {course.status === 'not_started' && (
                       <div className="flex items-center gap-1 bg-white/25 backdrop-blur-md rounded-full px-2.5 py-1 ring-1 ring-white/30">
                         <Clock className="w-3.5 h-3.5 text-white" />
-                        <span className="text-[11px] font-semibold text-white">NÃO INICIADO</span>
+                        <span className="text-[11px] font-semibold text-white">{t('NÃO INICIADO')}</span>
                       </div>
                     )}
                     {course.status === 'in_progress' && (
@@ -98,10 +99,10 @@ const CourseList = ({ courses, onSelectCourse }: Props) => {
                   {course.title}
                 </h3>
                 <p className="text-[11px] text-muted-foreground mb-2">
-                  {course.modules.length} módulo{course.modules.length !== 1 ? 's' : ''} · {totalLessons} aula{totalLessons !== 1 ? 's' : ''}
+                  {t(course.modules.length !== 1 ? '{0} módulos' : '{0} módulo', course.modules.length)} · {t(totalLessons !== 1 ? '{0} aulas' : '{0} aula', totalLessons)}
                 </p>
                 <Progress value={(watchedLessons / totalLessons) * 100} className="h-1.5" />
-                <p className="text-[10px] text-muted-foreground/80 mt-1.5 tabular-nums">{watchedLessons}/{totalLessons} aulas concluídas</p>
+                <p className="text-[10px] text-muted-foreground/80 mt-1.5 tabular-nums">{watchedLessons}/{totalLessons} {t('aulas concluídas')}</p>
               </div>
             </motion.button>
           );

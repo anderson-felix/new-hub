@@ -9,6 +9,7 @@ import { uploadFirmware } from '../../lib/stk500';
 import { parseHexFile } from '../../lib/byteUtils';
 import { EventEmitter } from '../../lib/EventEmitter';
 import { getSerialService } from './SerialService';
+import { t } from '@/i18n';
 
 interface UploadEvents {
   statusChange: UploadStatus;
@@ -49,7 +50,7 @@ export class UploadService extends EventEmitter<UploadEvents> {
       const hexData = await this.compiler.compile(code);
 
       if (!hexData) {
-        throw new Error('Compilação falhou: HEX vazio retornado.');
+        throw new Error(t('Compilação falhou: HEX vazio retornado.'));
       }
 
       // 2. Obtém a porta serial do SerialService
@@ -63,7 +64,7 @@ export class UploadService extends EventEmitter<UploadEvents> {
 
       const port = serialService.getPort();
       if (!port) {
-        throw new Error('Nenhuma porta serial disponível. Conecte a placa primeiro.');
+        throw new Error(t('Nenhuma porta serial disponível. Conecte a placa primeiro.'));
       }
 
       // 3. Faz o parse do arquivo HEX em blocos de bytes para gravação
@@ -112,7 +113,7 @@ export class UploadService extends EventEmitter<UploadEvents> {
       const response = await fetch('/firmata_standard.hex');
 
       if (!response.ok) {
-        throw new Error('Falha ao baixar firmware padrão.');
+        throw new Error(t('Falha ao baixar firmware padrão.'));
       }
 
       const hexData = await response.text();
@@ -127,7 +128,7 @@ export class UploadService extends EventEmitter<UploadEvents> {
 
       const port = serialService.getPort();
       if (!port) {
-        throw new Error('Nenhuma porta serial disponível.');
+        throw new Error(t('Nenhuma porta serial disponível.'));
       }
 
       // 3. Faz o parse e grava o firmware na placa

@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { TrendingUp, TrendingDown, Receipt, Wallet, Loader2 } from 'lucide-react';
 import { getStudentExtract, IStudentExtract } from '@/_base/services/user';
 import { formatCoin } from '@/_base/utils';
+import { locale, t as tr } from '@/i18n';
 
 interface StudentExtractProps {
   balance?: number;
@@ -48,7 +49,7 @@ export const StudentExtract = ({ balance = 0 }: StudentExtractProps) => {
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500/10">
             <Receipt className="h-[18px] w-[18px] text-amber-500" />
           </div>
-          <h2 className="text-base font-semibold text-foreground sm:text-lg">Meu Extrato</h2>
+          <h2 className="text-base font-semibold text-foreground sm:text-lg">{tr('Meu Extrato')}</h2>
         </div>
 
         <div className="flex items-center gap-1.5 rounded-full bg-amber-500/10 px-3 py-1.5 text-xs font-bold text-amber-600 dark:text-amber-400">
@@ -62,7 +63,7 @@ export const StudentExtract = ({ balance = 0 }: StudentExtractProps) => {
         <div className="p-3 rounded-2xl border border-emerald-500/20 bg-emerald-500/5">
           <div className="flex items-center gap-1.5 mb-1 text-emerald-600 dark:text-emerald-400">
             <TrendingUp className="w-3.5 h-3.5" />
-            <span className="text-[10px] uppercase font-bold tracking-wider">Recebido</span>
+            <span className="text-[10px] uppercase font-bold tracking-wider">{tr('Recebido')}</span>
           </div>
           <p className="text-sm font-bold text-emerald-600 dark:text-emerald-400">
             +{formatCoin(totalPositive)}
@@ -72,7 +73,7 @@ export const StudentExtract = ({ balance = 0 }: StudentExtractProps) => {
         <div className="p-3 rounded-2xl border border-rose-500/20 bg-rose-500/5">
           <div className="flex items-center gap-1.5 mb-1 text-rose-600 dark:text-rose-400">
             <TrendingDown className="w-3.5 h-3.5" />
-            <span className="text-[10px] uppercase font-bold tracking-wider">Gasto</span>
+            <span className="text-[10px] uppercase font-bold tracking-wider">{tr('Gasto')}</span>
           </div>
           <p className="text-sm font-bold text-rose-600 dark:text-rose-400">
             -{formatCoin(totalNegative)}
@@ -109,7 +110,7 @@ export const StudentExtract = ({ balance = 0 }: StudentExtractProps) => {
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-xs font-semibold text-foreground">{t.label}</p>
                   <p className="text-[10px] text-muted-foreground">
-                    {new Date(t.date).toLocaleDateString('pt-BR')}
+                    {new Date(t.date).toLocaleDateString(locale)}
                   </p>
                 </div>
 
@@ -129,7 +130,7 @@ export const StudentExtract = ({ balance = 0 }: StudentExtractProps) => {
           })
         ) : (
           <div className="text-center py-8 text-muted-foreground text-xs">
-            Nenhuma transação encontrada
+            {tr('Nenhuma transação encontrada')}
           </div>
         )}
       </div>

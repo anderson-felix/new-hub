@@ -17,6 +17,7 @@ import React from 'react';
 import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import { EXTENSIONS } from '@/_base/config/extensions/extensions';
+import { t } from '@/i18n';
 
 interface ExtensionModalProps {
   isOpen: boolean;
@@ -54,9 +55,9 @@ const ExtensionModal: React.FC<ExtensionModalProps> = ({ isOpen, onClose, onSele
         <div className="p-3 d-flex align-items-center justify-content-between text-white" style={{ backgroundColor: '#4c97ff', height: '60px' }}>
           <button className="btn text-white p-0 border-0" onClick={onClose} style={{ display: 'flex', alignItems: 'center' }}>
             <i className="bi bi-arrow-left me-2 h5 mb-0"></i>
-            <span className="fw-bold">Voltar</span>
+            <span className="fw-bold">{t('Voltar')}</span>
           </button>
-          <h5 className="mb-0">Escolha uma Extensão</h5>
+          <h5 className="mb-0">{t('Escolha uma Extensão')}</h5>
           <div style={{ width: '60px' }}></div> {/* Spacer para centralizar título */}
         </div>
 
@@ -73,7 +74,7 @@ const ExtensionModal: React.FC<ExtensionModalProps> = ({ isOpen, onClose, onSele
           {filteredExtensions.length === 0 ? (
             <div className="text-center text-muted py-5 w-100">
               <i className="bi bi-puzzle display-4 mb-3 d-block"></i>
-              <p>Nenhuma extensão disponível para este modo.</p>
+              <p>{t('Nenhuma extensão disponível para este modo.')}</p>
             </div>
           ) : (
             filteredExtensions.map((ext) => (

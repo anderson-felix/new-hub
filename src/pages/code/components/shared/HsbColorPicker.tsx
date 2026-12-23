@@ -8,6 +8,7 @@
  */
 'use client';
 import React, { useState, useCallback, useRef, useEffect } from 'react';
+import { language, t } from '@/i18n';
 
 // --- Utility: HSB <-> RGB ---
 function hsb2hex(h: number, s: number, b: number): string {
@@ -170,9 +171,9 @@ export default function HsbColorPicker({
                 </div>
             </div>
 
-            <SliderRow icon="bi bi-palette" label="Cor" value={hue} max={100} gradient={hueGrad} onChange={v => applyChange(v, sat, bri)} />
-            <SliderRow icon="bi bi-droplet-half" label="Saturação" value={sat} max={100} gradient={satGrad} onChange={v => applyChange(hue, v, bri)} />
-            <SliderRow icon="bi bi-brightness-high" label="Brilho" value={bri} max={100} gradient={briGrad} onChange={v => applyChange(hue, sat, v)} />
+            <SliderRow icon="bi bi-palette" label={t('Cor')} value={hue} max={100} gradient={hueGrad} onChange={v => applyChange(v, sat, bri)} />
+            <SliderRow icon="bi bi-droplet-half" label={t('Saturação')} value={sat} max={100} gradient={satGrad} onChange={v => applyChange(hue, v, bri)} />
+            <SliderRow icon="bi bi-brightness-high" label={language === 'en' ? 'Brightness' : 'Brilho'} value={bri} max={100} gradient={briGrad} onChange={v => applyChange(hue, sat, v)} />
         </div>
     );
 

@@ -13,6 +13,7 @@ import {compileEsp32} from '../lib/board-upload/compiler-service-esp32';
 import {checkPythonSyntax, formatSyntaxError} from '../lib/board-upload/python-syntax-service';
 import {generateBoardCode, hasNoBlocks, padCodeToMinLines} from '../lib/board-code-generator';
 import log from '../lib/log';
+import uiText from '../lib/ui-text';
 
 // esp32 fala C++ OU MicroPython (usuário escolhe - ver esp32Language/
 // handleChangeEsp32Language; C++ é o padrão); qualquer outra placa (ou
@@ -249,7 +250,7 @@ class TextCodeEditor extends React.Component {
                 return;
             }
             fail(rawMessage.startsWith('COMPILATION_ERROR|') ?
-                'Erro de compilação. Veja o console do navegador para o log completo.' :
+                uiText('Erro de compilação. Veja o console do navegador para o log completo.') :
                 rawMessage);
         }
     }

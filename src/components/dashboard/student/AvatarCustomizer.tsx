@@ -21,6 +21,7 @@ import { Switch } from '@/components/ui/switch';
 import { cn } from '@/lib/utils';
 import { formatCoin } from '@/_base/utils';
 import { useStudentAvatar } from '@/hooks/useStudentAvatar';
+import { t } from '@/i18n';
 
 /**
  * DiceBear "Avataaars" — clássico cartoon estilo Bitmoji.
@@ -59,115 +60,115 @@ const HAIR_COLORS: string[] = [
 const BG_COLORS = ['b6e3f4', 'c0aede', 'd1d4f9', 'ffd5dc', 'ffdfbf', 'transparent'];
 
 const TOP_OPTIONS = [
-  { value: 'shortFlat', label: 'Curto Liso' },
-  { value: 'shortRound', label: 'Curto Redondo' },
-  { value: 'shortCurly', label: 'Curto Cacheado' },
-  { value: 'shortWaved', label: 'Curto Ondulado' },
+  { value: 'shortFlat', label: t('Curto Liso') },
+  { value: 'shortRound', label: t('Curto Redondo') },
+  { value: 'shortCurly', label: t('Curto Cacheado') },
+  { value: 'shortWaved', label: t('Curto Ondulado') },
   { value: 'theCaesar', label: 'Caesar' },
-  { value: 'theCaesarAndSidePart', label: 'Caesar Lateral' },
+  { value: 'theCaesarAndSidePart', label: t('Caesar Lateral') },
   { value: 'frizzle', label: 'Frizzle' },
-  { value: 'sides', label: 'Lados' },
-  { value: 'shavedSides', label: 'Raspado dos Lados' },
+  { value: 'sides', label: t('Lados') },
+  { value: 'shavedSides', label: t('Raspado dos Lados') },
   { value: 'dreads01', label: 'Dreads 1' },
   { value: 'dreads02', label: 'Dreads 2' },
-  { value: 'shaggy', label: 'Despojado' },
+  { value: 'shaggy', label: t('Despojado') },
   { value: 'shaggyMullet', label: 'Mullet' },
-  { value: 'bigHair', label: 'Volumoso' },
-  { value: 'bob', label: 'Chanel' },
-  { value: 'bun', label: 'Coque' },
-  { value: 'curly', label: 'Cacheado Longo' },
-  { value: 'curvy', label: 'Ondulado Longo' },
-  { value: 'dreads', label: 'Dreads Longo' },
-  { value: 'fro', label: 'Black Power' },
-  { value: 'froBand', label: 'Black Power c/ Faixa' },
+  { value: 'bigHair', label: t('Volumoso') },
+  { value: 'bob', label: t('Chanel') },
+  { value: 'bun', label: t('Coque') },
+  { value: 'curly', label: t('Cacheado Longo') },
+  { value: 'curvy', label: t('Ondulado Longo') },
+  { value: 'dreads', label: t('Dreads Longo') },
+  { value: 'fro', label: t('Black Power') },
+  { value: 'froBand', label: t('Black Power c/ Faixa') },
   { value: 'frida', label: 'Frida' },
   { value: 'miaWallace', label: 'Mia Wallace' },
-  { value: 'straight01', label: 'Liso Longo' },
-  { value: 'straight02', label: 'Liso Longo 2' },
-  { value: 'straightAndStrand', label: 'Liso c/ Mecha' },
-  { value: 'longButNotTooLong', label: 'Médio' },
-  { value: 'hat', label: 'Chapéu' },
+  { value: 'straight01', label: t('Liso Longo') },
+  { value: 'straight02', label: t('Liso Longo 2') },
+  { value: 'straightAndStrand', label: t('Liso c/ Mecha') },
+  { value: 'longButNotTooLong', label: t('Médio') },
+  { value: 'hat', label: t('Chapéu') },
   { value: 'hijab', label: 'Hijab' },
-  { value: 'turban', label: 'Turbante' },
-  { value: 'winterHat1', label: 'Gorro 1' },
-  { value: 'winterHat02', label: 'Gorro 2' },
-  { value: 'winterHat03', label: 'Gorro 3' },
-  { value: 'winterHat04', label: 'Gorro 4' },
+  { value: 'turban', label: t('Turbante') },
+  { value: 'winterHat1', label: t('Gorro 1') },
+  { value: 'winterHat02', label: t('Gorro 2') },
+  { value: 'winterHat03', label: t('Gorro 3') },
+  { value: 'winterHat04', label: t('Gorro 4') },
 ];
 
 const EYEBROWS_OPTIONS = [
-  { value: 'default', label: 'Padrão' },
+  { value: 'default', label: t('Padrão') },
   { value: 'defaultNatural', label: 'Natural' },
-  { value: 'flatNatural', label: 'Reta' },
-  { value: 'raisedExcited', label: 'Animada' },
-  { value: 'raisedExcitedNatural', label: 'Animada Nat.' },
-  { value: 'sadConcerned', label: 'Triste' },
-  { value: 'sadConcernedNatural', label: 'Triste Nat.' },
-  { value: 'upDown', label: 'Cético' },
-  { value: 'upDownNatural', label: 'Cético Nat.' },
-  { value: 'angry', label: 'Bravo' },
-  { value: 'angryNatural', label: 'Bravo Nat.' },
-  { value: 'frownNatural', label: 'Carrancudo' },
+  { value: 'flatNatural', label: t('Reta') },
+  { value: 'raisedExcited', label: t('Animada') },
+  { value: 'raisedExcitedNatural', label: t('Animada Nat.') },
+  { value: 'sadConcerned', label: t('Triste') },
+  { value: 'sadConcernedNatural', label: t('Triste Nat.') },
+  { value: 'upDown', label: t('Cético') },
+  { value: 'upDownNatural', label: t('Cético Nat.') },
+  { value: 'angry', label: t('Bravo') },
+  { value: 'angryNatural', label: t('Bravo Nat.') },
+  { value: 'frownNatural', label: t('Carrancudo') },
   { value: 'unibrowNatural', label: 'Unibrow' },
 ];
 
 const EYES_OPTIONS = [
-  { value: 'default', label: 'Padrão' },
-  { value: 'happy', label: 'Feliz' },
-  { value: 'wink', label: 'Piscando' },
-  { value: 'winkWacky', label: 'Travesso' },
-  { value: 'hearts', label: 'Coração' },
-  { value: 'squint', label: 'Apertado' },
-  { value: 'surprised', label: 'Surpreso' },
-  { value: 'side', label: 'De Lado' },
-  { value: 'closed', label: 'Fechado' },
-  { value: 'cry', label: 'Chorando' },
-  { value: 'eyeRoll', label: 'Revirando' },
-  { value: 'xDizzy', label: 'Tonto' },
+  { value: 'default', label: t('Padrão') },
+  { value: 'happy', label: t('Feliz') },
+  { value: 'wink', label: t('Piscando') },
+  { value: 'winkWacky', label: t('Travesso') },
+  { value: 'hearts', label: t('Coração') },
+  { value: 'squint', label: t('Apertado') },
+  { value: 'surprised', label: t('Surpreso') },
+  { value: 'side', label: t('De Lado') },
+  { value: 'closed', label: t('Fechado') },
+  { value: 'cry', label: t('Chorando') },
+  { value: 'eyeRoll', label: t('Revirando') },
+  { value: 'xDizzy', label: t('Tonto') },
 ];
 
 const MOUTH_OPTIONS = [
-  { value: 'default', label: 'Padrão' },
-  { value: 'smile', label: 'Sorriso' },
-  { value: 'twinkle', label: 'Brilho' },
-  { value: 'tongue', label: 'Língua' },
-  { value: 'serious', label: 'Sério' },
-  { value: 'sad', label: 'Triste' },
-  { value: 'screamOpen', label: 'Gritando' },
-  { value: 'eating', label: 'Comendo' },
-  { value: 'grimace', label: 'Careta' },
-  { value: 'concerned', label: 'Preocupado' },
-  { value: 'disbelief', label: 'Descrente' },
-  { value: 'vomit', label: 'Vomitando' },
+  { value: 'default', label: t('Padrão') },
+  { value: 'smile', label: t('Sorriso') },
+  { value: 'twinkle', label: t('Brilho') },
+  { value: 'tongue', label: t('Língua') },
+  { value: 'serious', label: t('Sério') },
+  { value: 'sad', label: t('Triste') },
+  { value: 'screamOpen', label: t('Gritando') },
+  { value: 'eating', label: t('Comendo') },
+  { value: 'grimace', label: t('Careta') },
+  { value: 'concerned', label: t('Preocupado') },
+  { value: 'disbelief', label: t('Descrente') },
+  { value: 'vomit', label: t('Vomitando') },
 ];
 
 const FACIAL_HAIR_OPTIONS = [
-  { value: 'beardLight', label: 'Barba Leve' },
-  { value: 'beardMedium', label: 'Barba Média' },
-  { value: 'beardMajestic', label: 'Barba Cheia' },
-  { value: 'moustacheFancy', label: 'Bigode Fancy' },
-  { value: 'moustacheMagnum', label: 'Bigode Magnum' },
+  { value: 'beardLight', label: t('Barba Leve') },
+  { value: 'beardMedium', label: t('Barba Média') },
+  { value: 'beardMajestic', label: t('Barba Cheia') },
+  { value: 'moustacheFancy', label: t('Bigode Fancy') },
+  { value: 'moustacheMagnum', label: t('Bigode Magnum') },
 ];
 
 const ACCESSORIES_OPTIONS = [
   { value: 'kurt', label: 'Kurt' },
-  { value: 'prescription01', label: 'Grau 1' },
-  { value: 'prescription02', label: 'Grau 2' },
-  { value: 'round', label: 'Redondo' },
-  { value: 'sunglasses', label: 'Escuros' },
+  { value: 'prescription01', label: t('Grau 1') },
+  { value: 'prescription02', label: t('Grau 2') },
+  { value: 'round', label: t('Redondo') },
+  { value: 'sunglasses', label: t('Escuros') },
   { value: 'wayfarers', label: 'Wayfarers' },
 ];
 
 const CLOTHING_OPTIONS = [
-  { value: 'shirtCrewNeck', label: 'Camiseta' },
-  { value: 'shirtScoopNeck', label: 'Decote U' },
-  { value: 'shirtVNeck', label: 'Decote V' },
-  { value: 'hoodie', label: 'Moletom' },
-  { value: 'collarAndSweater', label: 'Suéter c/ Gola' },
-  { value: 'graphicShirt', label: 'Camisa Estampa' },
-  { value: 'blazerAndShirt', label: 'Blazer + Camisa' },
-  { value: 'blazerAndSweater', label: 'Blazer + Suéter' },
-  { value: 'overall', label: 'Jardineira' },
+  { value: 'shirtCrewNeck', label: t('Camiseta') },
+  { value: 'shirtScoopNeck', label: t('Decote U') },
+  { value: 'shirtVNeck', label: t('Decote V') },
+  { value: 'hoodie', label: t('Moletom') },
+  { value: 'collarAndSweater', label: t('Suéter c/ Gola') },
+  { value: 'graphicShirt', label: t('Camisa Estampa') },
+  { value: 'blazerAndShirt', label: t('Blazer + Camisa') },
+  { value: 'blazerAndSweater', label: t('Blazer + Suéter') },
+  { value: 'overall', label: t('Jardineira') },
 ];
 
 const CLOTHES_COLORS: string[] = [
@@ -176,16 +177,16 @@ const CLOTHES_COLORS: string[] = [
 ];
 
 const GRAPHIC_OPTIONS = [
-  { value: 'bat', label: 'Morcego' },
+  { value: 'bat', label: t('Morcego') },
   { value: 'cumbia', label: 'Cumbia' },
-  { value: 'deer', label: 'Cervo' },
-  { value: 'diamond', label: 'Diamante' },
+  { value: 'deer', label: t('Cervo') },
+  { value: 'diamond', label: t('Diamante') },
   { value: 'hola', label: 'Hola' },
   { value: 'pizza', label: 'Pizza' },
   { value: 'resist', label: 'Resist' },
-  { value: 'skull', label: 'Caveira' },
-  { value: 'skullOutline', label: 'Caveira Linha' },
-  { value: 'bear', label: 'Urso' },
+  { value: 'skull', label: t('Caveira') },
+  { value: 'skullOutline', label: t('Caveira Linha') },
+  { value: 'bear', label: t('Urso') },
 ];
 
 export type AvatarShopCategory =
@@ -655,7 +656,7 @@ const AvatarCustomizer = ({
     <>
       <Dialog open={open} onOpenChange={onOpenChange}>
         <DialogContent className="w-[calc(100vw-1.5rem)] max-w-3xl max-h-[90dvh] flex flex-col overflow-hidden rounded-3xl border-border/40 bg-background/95 p-0 backdrop-blur-xl gap-0">
-          <DialogTitle className="sr-only">Customizar Avatar</DialogTitle>
+          <DialogTitle className="sr-only">{t('Customizar Avatar')}</DialogTitle>
 
           {/* Header */}
           <div className="shrink-0 border-b border-border/40 px-4 py-3.5 sm:p-5 pr-11 sm:pr-12 flex flex-wrap items-center justify-between gap-2">
@@ -664,8 +665,8 @@ const AvatarCustomizer = ({
                 <Sparkles className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
               </div>
               <div className="min-w-0">
-                <p className="text-sm font-bold text-foreground truncate">Customizar Avatar</p>
-                <p className="text-[11px] text-muted-foreground truncate">Estilo Avataaars</p>
+                <p className="text-sm font-bold text-foreground truncate">{t('Customizar Avatar')}</p>
+                <p className="text-[11px] text-muted-foreground truncate">{t('Estilo Avataaars')}</p>
               </div>
             </div>
 
@@ -680,7 +681,7 @@ const AvatarCustomizer = ({
                 className="flex h-8 sm:h-9 items-center gap-1.5 rounded-full border border-border bg-card px-2.5 sm:px-3 text-xs font-semibold text-foreground transition-colors hover:bg-muted shrink-0"
               >
                 <Shuffle className="h-3.5 w-3.5" />
-                <span>Aleatório</span>
+                <span>{t('Aleatório')}</span>
               </button>
             </div>
           </div>
@@ -718,13 +719,13 @@ const AvatarCustomizer = ({
               {/* Cores principais */}
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 <SwatchPicker
-                  label="Cor da pele"
+                  label={t('Cor da pele')}
                   value={config.skinColor}
                   swatches={SKIN_COLORS}
                   onChange={(v) => update('skinColor', v)}
                 />
                 <SwatchPicker
-                  label="Cor do cabelo"
+                  label={t('Cor do cabelo')}
                   value={config.hairColor}
                   swatches={HAIR_COLORS}
                   onChange={(v) => update('hairColor', v)}
@@ -734,7 +735,7 @@ const AvatarCustomizer = ({
               {/* Rosto */}
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 <ThumbnailPicker
-                  label="Cabelo / Topo"
+                  label={t('Cabelo / Topo')}
                   value={config.top}
                   options={TOP_OPTIONS}
                   onChange={(v) => update('top', v)}
@@ -744,7 +745,7 @@ const AvatarCustomizer = ({
                   unlockedItems={unlockedItems}
                 />
                 <ThumbnailPicker
-                  label="Olhos"
+                  label={t('Olhos')}
                   value={config.eyes}
                   options={EYES_OPTIONS}
                   onChange={(v) => update('eyes', v)}
@@ -754,7 +755,7 @@ const AvatarCustomizer = ({
                   unlockedItems={unlockedItems}
                 />
                 <ThumbnailPicker
-                  label="Sobrancelhas"
+                  label={t('Sobrancelhas')}
                   value={config.eyebrows}
                   options={EYEBROWS_OPTIONS}
                   onChange={(v) => update('eyebrows', v)}
@@ -764,7 +765,7 @@ const AvatarCustomizer = ({
                   unlockedItems={unlockedItems}
                 />
                 <ThumbnailPicker
-                  label="Boca"
+                  label={t('Boca')}
                   value={config.mouth}
                   options={MOUTH_OPTIONS}
                   onChange={(v) => update('mouth', v)}
@@ -778,7 +779,7 @@ const AvatarCustomizer = ({
               {/* Roupa */}
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 <ThumbnailPicker
-                  label="Roupa"
+                  label={t('Roupa')}
                   value={config.clothing}
                   options={CLOTHING_OPTIONS}
                   onChange={(v) => update('clothing', v)}
@@ -788,7 +789,7 @@ const AvatarCustomizer = ({
                   unlockedItems={unlockedItems}
                 />
                 <SwatchPicker
-                  label="Cor da roupa"
+                  label={t('Cor da roupa')}
                   value={config.clothesColor}
                   swatches={CLOTHES_COLORS}
                   onChange={(v) => update('clothesColor', v)}
@@ -797,7 +798,7 @@ const AvatarCustomizer = ({
 
               {config.clothing === 'graphicShirt' && (
                 <ThumbnailPicker
-                  label="Estampa da camisa"
+                  label={t('Estampa da camisa')}
                   value={config.clothingGraphic}
                   options={GRAPHIC_OPTIONS}
                   onChange={(v) => update('clothingGraphic', v)}
@@ -811,7 +812,7 @@ const AvatarCustomizer = ({
               {/* Toggles */}
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 <ToggleWithVariant
-                  label="Óculos"
+                  label={t('Óculos')}
                   enabled={config.accessoriesProbability === 100}
                   onToggle={(v) => update('accessoriesProbability', v ? 100 : 0)}
                   value={config.accessories}
@@ -823,7 +824,7 @@ const AvatarCustomizer = ({
                   unlockedItems={unlockedItems}
                 />
                 <ToggleWithVariant
-                  label="Barba / Bigode"
+                  label={t('Barba / Bigode')}
                   enabled={config.facialHairProbability === 100}
                   onToggle={(v) => update('facialHairProbability', v ? 100 : 0)}
                   value={config.facialHair}
@@ -838,7 +839,7 @@ const AvatarCustomizer = ({
 
               {config.facialHairProbability === 100 && (
                 <SwatchPicker
-                  label="Cor da barba"
+                  label={t('Cor da barba')}
                   value={config.facialHairColor}
                   swatches={HAIR_COLORS}
                   onChange={(v) => update('facialHairColor', v)}
@@ -846,7 +847,7 @@ const AvatarCustomizer = ({
               )}
 
               <SwatchPicker
-                label="Cor de fundo"
+                label={t('Cor de fundo')}
                 value={config.backgroundColor}
                 swatches={BG_COLORS}
                 onChange={(v) => update('backgroundColor', v)}
@@ -861,7 +862,7 @@ const AvatarCustomizer = ({
               onClick={() => onOpenChange(false)}
               className="flex-1 sm:flex-initial rounded-full border border-border bg-background px-6 sm:px-8 py-2.5 text-sm font-semibold text-foreground transition-all hover:bg-muted"
             >
-              Cancelar
+              {t('Cancelar')}
             </button>
             <button
               type="button"
@@ -871,7 +872,7 @@ const AvatarCustomizer = ({
               }}
               className="flex-1 sm:flex-initial rounded-full bg-foreground px-6 sm:px-8 py-2.5 text-sm font-semibold text-background transition-all hover:scale-[1.02] hover:opacity-90"
             >
-              Confirmar
+              {t('Confirmar')}
             </button>
           </div>
         </DialogContent>
@@ -881,17 +882,17 @@ const AvatarCustomizer = ({
         <AlertDialogContent className="rounded-3xl border-border/40 bg-background/95 backdrop-blur-xl">
           <AlertDialogHeader>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <AlertDialogTitle>Comprar item?</AlertDialogTitle>
+              <AlertDialogTitle>{t('Comprar item?')}</AlertDialogTitle>
               <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 border border-amber-500/25 px-3 py-1 text-xs font-bold text-amber-600 dark:text-amber-400">
                 <Coins className="h-4 w-4 text-amber-500 shrink-0" />
-                <span>Seu saldo:</span>
+                <span>{t('Seu saldo:')}</span>
                 <span className="tabular-nums">{formatCoin(balance)}</span>
               </div>
             </div>
             <AlertDialogDescription>
               {pendingPurchase
-                ? `Desbloqueie "${pendingPurchase.label}" por ${formatCoin(pendingPurchase.item.price)} para personalizar seu avatar.`
-                : 'Desbloqueie este item exclusivo para personalizar seu avatar.'}
+                ? t('Desbloqueie "{0}" por {1} para personalizar seu avatar.', pendingPurchase.label, formatCoin(pendingPurchase.item.price))
+                : t('Desbloqueie este item exclusivo para personalizar seu avatar.')}
             </AlertDialogDescription>
           </AlertDialogHeader>
 
@@ -910,7 +911,7 @@ const AvatarCustomizer = ({
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
-                    Pré-visualização
+                    {t('Pré-visualização')}
                   </p>
                   <p className="mt-0.5 truncate text-base font-semibold text-foreground">
                     {pendingPurchase.label}
@@ -928,13 +929,13 @@ const AvatarCustomizer = ({
 
           {!pendingHasEnoughBalance && (
             <div className="rounded-2xl border border-destructive/20 bg-destructive/10 px-4 py-3 text-sm font-medium text-destructive">
-              Saldo insuficiente para desbloquear este item.
+              {t('Saldo insuficiente para desbloquear este item.')}
             </div>
           )}
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogCancel>{t('Cancelar')}</AlertDialogCancel>
             <AlertDialogAction disabled={!pendingHasEnoughBalance} onClick={confirmPurchase}>
-              Desbloquear
+              {t('Desbloquear')}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

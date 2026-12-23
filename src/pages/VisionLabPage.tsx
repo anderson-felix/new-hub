@@ -10,6 +10,7 @@ import { PreviewPanel } from './vision-lab/components/features/PreviewPanel';
 import { VisionLabWebcamModal } from './vision-lab/components/modals/WebcamModal';
 import { VisionLabConfirmModal } from './vision-lab/components/modals/ConfirmModal';
 import { toast } from 'sonner';
+import { t } from '@/i18n';
 
 export default function VisionLabPage() {
   const { folderId, projectId } = useParams<{ folderId: string; projectId: string }>();
@@ -48,10 +49,10 @@ export default function VisionLabPage() {
         name: projectName,
         labels: classes.map((c) => c.name),
       });
-      toast.success('Projeto salvo com sucesso!');
+      toast.success(t('Projeto salvo com sucesso!'));
     } catch (err) {
       console.warn('Erro ao salvar projeto no servidor:', err);
-      toast.success('Projeto salvo localmente!');
+      toast.success(t('Projeto salvo localmente!'));
     } finally {
       setSaving(false);
     }
@@ -79,7 +80,7 @@ export default function VisionLabPage() {
               onChange={(e) => setProjectName(e.target.value)}
               className="font-bold text-base text-foreground bg-transparent border-none focus:outline-none focus:ring-1 focus:ring-primary/40 rounded px-1"
             />
-            <p className="text-[11px] text-muted-foreground px-1">Vision Lab · Classificação de Imagens</p>
+            <p className="text-[11px] text-muted-foreground px-1">{t('Vision Lab · Classificação de Imagens')}</p>
           </div>
         </div>
 
@@ -91,7 +92,7 @@ export default function VisionLabPage() {
             className="apple-btn flex items-center gap-2 text-xs py-2 px-4"
           >
             <Save className="w-3.5 h-3.5" />
-            <span>{saving ? 'Salvando...' : 'Salvar Projeto'}</span>
+            <span>{saving ? t('Salvando...') : t('Salvar Projeto')}</span>
           </button>
         </div>
       </header>

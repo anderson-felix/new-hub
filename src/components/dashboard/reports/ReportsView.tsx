@@ -21,6 +21,7 @@ import { getPresignedUrl, uploadFile } from '@/_base/services/upload';
 import { useUser } from '@/hooks/useUser';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { toast } from 'sonner';
+import { locale, t } from '@/i18n';
 
 const REPORT_CONTEXTS = ['Todos', 'Kits / Placas', 'Plataforma', 'Biblioteca', 'Outros'] as const;
 
@@ -62,7 +63,7 @@ export const ReportsView: React.FC = () => {
   const handleCreate = async () => {
     const effectiveSubject = formContext === 'Plataforma' ? 'Plataforma' : formSubject.trim();
     if (!effectiveSubject || !formDescription.trim()) {
-      toast.error('Preencha os campos obrigatórios');
+      toast.error(t('Preencha os campos obrigatórios'));
       return;
     }
 
@@ -78,7 +79,7 @@ export const ReportsView: React.FC = () => {
         fileUrls = presignedUrls.map((r) => r.path);
       }
 
-      const schoolName = chosenSchool?.display_name || user?.school?.name || 'Escola PiCode';
+      const schoolName = chosenSchool?.display_name || user?.school?.name || t('Escola PiCode');
 
       const newReport = await createReport({
         context: formContext as any,
@@ -91,13 +92,13 @@ export const ReportsView: React.FC = () => {
       });
 
       setReports((prev) => [newReport, ...prev]);
-      toast.success('Chamado aberto com sucesso!');
+      toast.success(t('Chamado aberto com sucesso!'));
       setIsModalOpen(false);
       setFormSubject('');
       setFormDescription('');
       setFormFiles([]);
     } catch (err) {
-      toast.error('Erro ao abrir chamado');
+      toast.error(t('Erro ao abrir chamado'));
       console.error(err);
     } finally {
       setIsSubmitting(false);
@@ -127,9 +128,9 @@ export const ReportsView: React.FC = () => {
             <FileText className="w-5 h-5 text-primary" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-foreground">Relatórios e Chamados</h1>
+            <h1 className="text-2xl font-bold text-foreground">{t('Relatórios e Chamados')}</h1>
             <p className="text-sm text-muted-foreground mt-0.5">
-              Acompanhe suas solicitações de suporte e informe problemas técnicos ou pedagógicos
+              {t('Acompanhe suas solicitações de suporte e informe problemas técnicos ou pedagógicos')}
             </p>
           </div>
         </div>
@@ -139,7 +140,7 @@ export const ReportsView: React.FC = () => {
           className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-all shadow-md w-fit"
         >
           <Plus className="w-4 h-4" />
-          <span>Novo Chamado</span>
+          <span>{t('Novo Chamado')}</span>
         </button>
       </div>
 
@@ -156,7 +157,7 @@ export const ReportsView: React.FC = () => {
                   : 'bg-card border border-border/40 text-muted-foreground hover:bg-accent'
               }`}
             >
-              {ctx}
+              {t(ctx)}
             </button>
           ))}
         </div>
@@ -165,7 +166,7 @@ export const ReportsView: React.FC = () => {
           <Search className="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
-            placeholder="Buscar por chamado..."
+            placeholder={t('Buscar por chamado...')}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-9 pr-4 py-2 rounded-xl bg-card border border-border/40 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
@@ -177,16 +178,16 @@ export const ReportsView: React.FC = () => {
       {isLoading ? (
         <div className="flex items-center justify-center py-16 text-muted-foreground gap-2">
           <Loader2 className="w-5 h-5 animate-spin text-primary" />
-          <span>Carregando chamados...</span>
+          <span>{t('Carregando chamados...')}</span>
         </div>
       ) : filteredReports.length === 0 ? (
         <div className="glass-card !rounded-2xl p-12 text-center space-y-3">
           <AlertCircle className="w-10 h-10 text-muted-foreground mx-auto opacity-50" />
-          <h3 className="text-base font-bold text-foreground">Nenhum chamado encontrado</h3>
+          <h3 className="text-base font-bold text-foreground">{t('Nenhum chamado encontrado')}</h3>
           <p className="text-xs text-muted-foreground max-w-sm mx-auto">
             {searchQuery
-              ? 'Tente ajustar os filtros ou o termo de pesquisa.'
-              : 'Você ainda não registrou nenhum chamado de suporte. Clique em "Novo Chamado" para reportar qualquer dúvida ou problema.'}
+              ? t('Tente ajustar os filtros ou o termo de pesquisa.')
+              : t('Você ainda não registrou nenhum chamado de suporte. Clique em "Novo Chamado" para reportar qualquer dúvida ou problema.')}
           </p>
         </div>
       ) : (
@@ -213,18 +214,18 @@ export const ReportsView: React.FC = () => {
                     >
                       {isResolved ? (
                         <>
-                          <CheckCircle2 className="w-3 h-3" /> Resolvido
+                          <CheckCircle2 className="w-3 h-3" /> {t('Resolvido')}
                         </>
                       ) : (
                         <>
-                          <Clock className="w-3 h-3" /> Em andamento
+                          <Clock className="w-3 h-3" /> {t('Em andamento')}
                         </>
                       )}
                     </span>
                   </div>
 
                   <h3 className="text-sm font-bold text-foreground group-hover:text-primary transition-colors line-clamp-1">
-                    {report.subject || 'Sem assunto'}
+                    {report.subject || t('Sem assunto')}
                   </h3>
                   <p className="text-xs text-muted-foreground mt-1 line-clamp-3">
                     {report.text || (report as any).description}
@@ -235,7 +236,7 @@ export const ReportsView: React.FC = () => {
                   <span className="bg-accent/40 px-2 py-0.5 rounded-md font-medium">
                     {report.context}
                   </span>
-                  <span>{new Date(report.created_at).toLocaleDateString('pt-BR')}</span>
+                  <span>{new Date(report.created_at).toLocaleDateString(locale)}</span>
                 </div>
               </div>
             );
@@ -247,23 +248,23 @@ export const ReportsView: React.FC = () => {
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
         <DialogContent className="max-w-md glass-card !rounded-2xl">
           <DialogHeader>
-            <DialogTitle className="text-base font-semibold">Abrir Novo Chamado</DialogTitle>
+            <DialogTitle className="text-base font-semibold">{t('Abrir Novo Chamado')}</DialogTitle>
           </DialogHeader>
 
           <div className="space-y-4 py-2">
             <div>
               <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block mb-1.5">
-                Categoria / Assunto *
+                {t('Categoria / Assunto *')}
               </label>
               <select
                 value={formContext}
                 onChange={(e) => setFormContext(e.target.value)}
                 className="w-full px-3.5 py-2.5 rounded-xl bg-card border border-border/50 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
               >
-                <option value="Plataforma">Plataforma (Hub / Login / IDE)</option>
-                <option value="Kits / Placas">Kits / Placas (Arduino, Sensores, Componentes)</option>
-                <option value="Biblioteca">Biblioteca (Apostilas, PDFs, Vídeos)</option>
-                <option value="Outros">Outros</option>
+                <option value="Plataforma">{t('Plataforma (Hub / Login / IDE)')}</option>
+                <option value="Kits / Placas">{t('Kits / Placas (Arduino, Sensores, Componentes)')}</option>
+                <option value="Biblioteca">{t('Biblioteca (Apostilas, PDFs, Vídeos)')}</option>
+                <option value="Outros">{t('Outros')}</option>
               </select>
             </div>
 
@@ -271,10 +272,10 @@ export const ReportsView: React.FC = () => {
               <div>
                 <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block mb-1.5">
                   {formContext === 'Kits / Placas'
-                    ? 'Qual componente? *'
+                    ? t('Qual componente? *')
                     : formContext === 'Biblioteca'
-                    ? 'Qual livro? *'
-                    : 'Assunto *'}
+                    ? t('Qual livro? *')
+                    : t('Assunto *')}
                 </label>
                 <input
                   type="text"
@@ -282,10 +283,10 @@ export const ReportsView: React.FC = () => {
                   onChange={(e) => setFormSubject(e.target.value)}
                   placeholder={
                     formContext === 'Kits / Placas'
-                      ? 'Ex: Sensor ultrassônico, Servo motor SG90...'
+                      ? t('Ex: Sensor ultrassônico, Servo motor SG90...')
                       : formContext === 'Biblioteca'
-                      ? 'Ex: Apostila Robótica 1º Ano...'
-                      : 'Ex: Dúvida sobre acesso...'
+                      ? t('Ex: Apostila Robótica 1º Ano...')
+                      : t('Ex: Dúvida sobre acesso...')
                   }
                   className="w-full px-3.5 py-2.5 rounded-xl bg-card border border-border/50 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
                 />
@@ -294,12 +295,12 @@ export const ReportsView: React.FC = () => {
 
             <div>
               <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block mb-1.5">
-                Descreva o problema *
+                {t('Descreva o problema *')}
               </label>
               <textarea
                 value={formDescription}
                 onChange={(e) => setFormDescription(e.target.value)}
-                placeholder="Explique o que aconteceu, o que esperava que ocorresse e como reproduzir..."
+                placeholder={t('Explique o que aconteceu, o que esperava que ocorresse e como reproduzir...')}
                 rows={4}
                 className="w-full px-3.5 py-2.5 rounded-xl bg-card border border-border/50 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none"
               />
@@ -307,7 +308,7 @@ export const ReportsView: React.FC = () => {
 
             <div>
               <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block mb-1.5">
-                Anexar fotos ou arquivos
+                {t('Anexar fotos ou arquivos')}
               </label>
               <input
                 type="file"
@@ -327,8 +328,8 @@ export const ReportsView: React.FC = () => {
                 <Upload className="w-4 h-4 text-primary" />
                 <span>
                   {formFiles.length > 0
-                    ? `${formFiles.length} arquivo(s) selecionado(s)`
-                    : 'Clique para selecionar imagens ou logs'}
+                    ? t('{0} arquivo(s) selecionado(s)', formFiles.length)
+                    : t('Clique para selecionar imagens ou logs')}
                 </span>
               </label>
             </div>
@@ -339,7 +340,7 @@ export const ReportsView: React.FC = () => {
               onClick={() => setIsModalOpen(false)}
               className="px-4 py-2 rounded-xl border border-border text-xs font-semibold text-muted-foreground hover:bg-accent transition-colors"
             >
-              Cancelar
+              {t('Cancelar')}
             </button>
             <button
               onClick={handleCreate}
@@ -347,7 +348,7 @@ export const ReportsView: React.FC = () => {
               className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-semibold hover:bg-primary/90 transition-colors disabled:opacity-50"
             >
               {isSubmitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-              <span>Enviar Chamado</span>
+              <span>{t('Enviar Chamado')}</span>
             </button>
           </DialogFooter>
         </DialogContent>

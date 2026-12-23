@@ -11,6 +11,7 @@ import { formatShortName } from '@/_base/utils';
 import { PDFDocument, rgb } from 'pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
 import { toast } from 'sonner';
+import { t } from '@/i18n';
 
 interface Props {
   course: Course;
@@ -35,14 +36,14 @@ const ModuleList = ({ course, onBack, onSelectModule }: Props) => {
 
     try {
       setLoadingCert(true);
-      toast.info('Verificando certificado...');
+      toast.info(t('Verificando certificado...'));
 
       // 1. Check if user already has certificate for this course
       const userCerts = await listUserCertificates().catch(() => []);
       const existing = (userCerts || []).find((c) => c.hub_course_id === course.id);
       if (existing?.link) {
         window.open(existing.link, '_blank');
-        toast.success('Certificado aberto!');
+        toast.success(t('Certificado aberto!'));
         return;
       }
 
@@ -50,11 +51,11 @@ const ModuleList = ({ course, onBack, onSelectModule }: Props) => {
       const templateRes = await getCertificateByCourse(course.id);
       const template = templateRes?.templates?.[0];
       if (!template?.link) {
-        toast.error('Template de certificado não encontrado para este curso.');
+        toast.error(t('Template de certificado não encontrado para este curso.'));
         return;
       }
 
-      toast.info('Gerando certificado em PDF...');
+      toast.info(t('Gerando certificado em PDF...'));
       const response = await fetch(template.link);
       const existingPdfBytes = await response.arrayBuffer();
       const pdfDoc = await PDFDocument.load(existingPdfBytes);
@@ -91,10 +92,10 @@ const ModuleList = ({ course, onBack, onSelectModule }: Props) => {
       const newCert = await registerCertificate(course.id, presigned.path);
       const downloadUrl = newCert?.link || URL.createObjectURL(blob);
       window.open(downloadUrl, '_blank');
-      toast.success('Certificado gerado com sucesso!');
+      toast.success(t('Certificado gerado com sucesso!'));
     } catch (err: any) {
       console.error('Erro ao emitir certificado:', err);
-      toast.error('Erro ao emitir certificado: ' + (err?.message || 'Falha no processamento.'));
+      toast.error(t('Erro ao emitir certificado: {0}', err?.message || t('Falha no processamento.')));
     } finally {
       setLoadingCert(false);
     }
@@ -118,7 +119,7 @@ const ModuleList = ({ course, onBack, onSelectModule }: Props) => {
         </motion.button>
         <div className="flex-1 min-w-0">
           <h1 className="text-xl md:text-2xl font-bold text-foreground truncate">{course.title}</h1>
-          <p className="text-sm text-muted-foreground">{course.modules.length} módulos · {totalLessons} aulas · {overallPercent}% concluído</p>
+          <p className="text-sm text-muted-foreground">{course.modules.length} {t('módulos ·')} {totalLessons} {t('aulas ·')} {overallPercent}{t('% concluído')}</p>
         </div>
 
         <TooltipProvider>
@@ -143,13 +144,13 @@ const ModuleList = ({ course, onBack, onSelectModule }: Props) => {
                   <Lock className="w-4 h-4" />
                 )}
                 <span className="hidden sm:inline">
-                  {loadingCert ? 'Emitindo...' : 'Emitir Certificado'}
+                  {loadingCert ? t('Emitindo...') : t('Emitir Certificado')}
                 </span>
               </motion.button>
             </TooltipTrigger>
             {!allComplete && (
               <TooltipContent side="bottom" className="max-w-[220px] text-center">
-                <p>Conclua todos os módulos para emitir seu certificado</p>
+                <p>{t('Conclua todos os módulos para emitir seu certificado')}</p>
               </TooltipContent>
             )}
           </Tooltip>
@@ -197,7 +198,7 @@ const ModuleList = ({ course, onBack, onSelectModule }: Props) => {
                     {isComplete ? (
                       <div className="flex items-center gap-1 bg-white/25 backdrop-blur-md rounded-full px-2.5 py-1 ring-1 ring-white/30">
                         <CheckCircle2 className="w-3.5 h-3.5 text-white" />
-                        <span className="text-[11px] font-semibold text-white">CONCLUÍDO</span>
+                        <span className="text-[11px] font-semibold text-white">{t('CONCLUÍDO')}</span>
                       </div>
                     ) : modWatched > 0 ? (
                       <div className="flex items-center gap-1 bg-white/25 backdrop-blur-md rounded-full px-2.5 py-1 ring-1 ring-white/30">
@@ -207,7 +208,7 @@ const ModuleList = ({ course, onBack, onSelectModule }: Props) => {
                     ) : (
                       <div className="flex items-center gap-1 bg-white/25 backdrop-blur-md rounded-full px-2.5 py-1 ring-1 ring-white/30">
                         <BookOpen className="w-3.5 h-3.5 text-white" />
-                        <span className="text-[11px] font-semibold text-white">NOVO</span>
+                        <span className="text-[11px] font-semibold text-white">{t('NOVO')}</span>
                       </div>
                     )}
                   </div>
@@ -227,10 +228,10 @@ const ModuleList = ({ course, onBack, onSelectModule }: Props) => {
                   {mod.title}
                 </h3>
                 <p className="text-[11px] text-muted-foreground mb-2">
-                  {modTotal} aula{modTotal !== 1 ? 's' : ''}
+                  {t(modTotal !== 1 ? '{0} aulas' : '{0} aula', modTotal)}
                 </p>
                 <Progress value={modPercent} className="h-1.5" />
-                <p className="text-[10px] text-muted-foreground/80 mt-1.5 tabular-nums">{modWatched}/{modTotal} aulas concluídas</p>
+                <p className="text-[10px] text-muted-foreground/80 mt-1.5 tabular-nums">{modWatched}/{modTotal} {t('aulas concluídas')}</p>
               </div>
             </motion.button>
           );

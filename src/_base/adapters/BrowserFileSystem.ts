@@ -1,4 +1,5 @@
 import { getPresignedUrl, uploadFile } from '../services/upload';
+import { t } from '@/i18n';
 
 const MAX_FILE_SIZE_MB = 10;
 const MAX_SPRITE_DIMENSION = 1440; // Qualidade suficiente para telas de alta densidade
@@ -20,7 +21,7 @@ export class BrowserFileSystem {
   public static async processFile(file: File, isBackdrop: boolean = false): Promise<string> {
     // 1. Validação básica de tamanho (10MB)
     if (file.size > MAX_FILE_SIZE_MB * 1024 * 1024) {
-      throw new Error(`O arquivo é muito grande! O limite é de ${MAX_FILE_SIZE_MB}MB.`);
+      throw new Error(t('O arquivo é muito grande! O limite é de {0}MB.', MAX_FILE_SIZE_MB));
     }
 
     // 2. Trata SVG: Faz o upload diretamente do arquivo original para o S3
@@ -77,7 +78,7 @@ export class BrowserFileSystem {
             canvas.toBlob(
               async (blob) => {
                 if (!blob) {
-                  reject(new Error('Falha ao extrair a imagem processada do canvas.'));
+                  reject(new Error(t('Falha ao extrair a imagem processada do canvas.')));
                   return;
                 }
 

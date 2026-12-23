@@ -11,6 +11,7 @@ import {
   DialogDescription,
   DialogFooter,
 } from '@/components/ui/dialog';
+import { t } from '@/i18n';
 
 interface Props {
   turmas: Turma[];
@@ -54,8 +55,8 @@ const TurmasList = ({
             <Users className="w-5 h-5 text-primary" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-foreground tracking-tight">Turmas</h1>
-            <p className="text-sm text-muted-foreground mt-0.5">Gerencie suas turmas e alunos</p>
+            <h1 className="text-2xl font-bold text-foreground tracking-tight">{t('Turmas')}</h1>
+            <p className="text-sm text-muted-foreground mt-0.5">{t('Gerencie suas turmas e alunos')}</p>
           </div>
         </div>
 
@@ -65,18 +66,18 @@ const TurmasList = ({
               type="button"
               disabled={isExporting || turmas.length === 0}
               onClick={onExportEvaluations}
-              aria-label={isExporting ? 'Gerando relatório de avaliações' : 'Exportar Avaliações'}
+              aria-label={isExporting ? t('Gerando relatório de avaliações') : t('Exportar Avaliações')}
               className="flex-auto md:flex-initial flex [@media(pointer:coarse)]:min-h-11 items-center justify-center gap-2 whitespace-nowrap px-3 sm:px-4 py-2.5 rounded-xl border border-border/80 bg-card hover:bg-accent/60 text-foreground font-semibold text-sm transition-all shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isExporting ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin text-primary" />
-                  <span>Gerando<span className="hidden sm:inline"> relatório</span>...</span>
+                  <span>{t('Gerando')}<span className="hidden sm:inline"> {t('relatório')}</span>...</span>
                 </>
               ) : (
                 <>
                   <Download className="w-4 h-4 text-muted-foreground" />
-                  <span>Exportar<span className="hidden sm:inline"> Avaliações</span></span>
+                  <span>{t('Exportar')}<span className="hidden sm:inline"> {t('Avaliações')}</span></span>
                 </>
               )}
             </button>
@@ -89,7 +90,7 @@ const TurmasList = ({
             className="flex-auto md:flex-initial flex [@media(pointer:coarse)]:min-h-11 items-center justify-center gap-2 whitespace-nowrap px-3 sm:px-4 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold text-sm hover:brightness-105 transition-all shadow-md"
           >
             <Plus className="w-4 h-4" />
-            <span>Adicionar Turma</span>
+            <span>{t('Adicionar Turma')}</span>
           </button>
         </div>
       </div>
@@ -100,9 +101,9 @@ const TurmasList = ({
           <div className="w-12 h-12 rounded-2xl bg-muted/60 flex items-center justify-center mx-auto text-muted-foreground">
             <Users className="w-6 h-6" />
           </div>
-          <p className="text-base font-semibold text-foreground">Nenhuma turma encontrada</p>
+          <p className="text-base font-semibold text-foreground">{t('Nenhuma turma encontrada')}</p>
           <p className="text-sm text-muted-foreground max-w-sm mx-auto">
-            Você ainda não possui turmas vinculadas ao seu painel. Clique em "Adicionar Turma" para começar.
+            {t('Você ainda não possui turmas vinculadas ao seu painel. Clique em "Adicionar Turma" para começar.')}
           </p>
         </div>
       ) : (
@@ -175,7 +176,7 @@ const TurmasList = ({
                   <div className="flex items-center justify-between mt-3">
                     <div className="flex items-center gap-2 min-w-0">
                       <span className="text-xs text-muted-foreground tabular-nums">
-                        {turma.studentCount} {turma.studentCount === 1 ? 'Aluno' : 'Alunos'}
+                        {turma.studentCount} {turma.studentCount === 1 ? t('Aluno') : t('Alunos')}
                       </span>
                       {turma.studentCount > 0 && turma.students?.length > 0 && (
                         <div className="flex -space-x-1.5">
@@ -205,8 +206,8 @@ const TurmasList = ({
                 {onRemoveTurma && (
                   <button
                     type="button"
-                    title="Remover turma"
-                    aria-label={`Remover ${turma.name}`}
+                    title={t('Remover turma')}
+                    aria-label={t('Remover {0}', turma.name)}
                     onClick={() => setClassToRemove(turma)}
                     className="absolute right-2 top-10 flex h-11 w-11 items-center justify-center rounded-xl text-muted-foreground/70 transition-all hover:bg-destructive/10 hover:text-destructive focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring [@media(hover:hover)_and_(pointer:fine)]:opacity-0 [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-100"
                   >
@@ -228,7 +229,7 @@ const TurmasList = ({
                 <AlertTriangle className="w-5 h-5" />
               </div>
               <div>
-                <DialogTitle>Remover turma</DialogTitle>
+                <DialogTitle>{t('Remover turma')}</DialogTitle>
                 <DialogDescription>
                   {classToRemove?.name} (#{classToRemove?.code?.replace(/^#+/, '')})
                 </DialogDescription>
@@ -236,7 +237,7 @@ const TurmasList = ({
             </div>
           </DialogHeader>
           <div className="py-2 text-sm text-muted-foreground">
-            Tem certeza que deseja remover esta turma do seu painel? Você não perderá os dados, mas precisará adicioná-la novamente para acessá-la.
+            {t('Tem certeza que deseja remover esta turma do seu painel? Você não perderá os dados, mas precisará adicioná-la novamente para acessá-la.')}
           </div>
           <DialogFooter className="gap-2 sm:gap-0">
             <button
@@ -245,7 +246,7 @@ const TurmasList = ({
               onClick={() => setClassToRemove(null)}
               className="[@media(pointer:coarse)]:min-h-11 px-4 py-2 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-accent transition-colors"
             >
-              Cancelar
+              {t('Cancelar')}
             </button>
             <button
               type="button"
@@ -256,10 +257,10 @@ const TurmasList = ({
               {isRemoving ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
-                  Removendo...
+                  {t('Removendo...')}
                 </>
               ) : (
-                'Sim, remover'
+                t('Sim, remover')
               )}
             </button>
           </DialogFooter>

@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Award, ExternalLink, Medal, ChevronRight, Loader2 } from 'lucide-react';
 import { listUserCertificates } from '@/_base/services/certificates';
 import { IHubCertificate } from '@/_base/interfaces/certificate';
+import { locale, t } from '@/i18n';
 
 interface CertificateItem {
   id: string;
@@ -23,8 +24,8 @@ const MyCertificates = () => {
           setCerts(
             data.map((c, i) => ({
               id: c.id || `c-${i}`,
-              name: c.title || (c as any).course_title || 'Certificado PiCode',
-              date: new Date(c.created_at).toLocaleDateString('pt-BR'),
+              name: c.title || (c as any).course_title || t('Certificado PiCode'),
+              date: new Date(c.created_at).toLocaleDateString(locale),
               color: i % 2 === 0 ? '#F59E0B' : '#3B82F6',
               url: c.link || (c as any).certificate_url,
             }))
@@ -58,10 +59,10 @@ const MyCertificates = () => {
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-500/10">
             <Medal className="h-[18px] w-[18px] text-amber-500" />
           </div>
-          <h2 className="text-base font-semibold text-foreground sm:text-lg">Meus Certificados</h2>
+          <h2 className="text-base font-semibold text-foreground sm:text-lg">{t('Meus Certificados')}</h2>
         </div>
         {certs.length > 0 && (
-          <span className="text-xs font-semibold text-muted-foreground">{certs.length} emitido(s)</span>
+          <span className="text-xs font-semibold text-muted-foreground">{certs.length} {t('emitido(s)')}</span>
         )}
       </div>
 
@@ -106,7 +107,7 @@ const MyCertificates = () => {
               {/* Action */}
               <div className="flex items-center gap-2 shrink-0 ml-auto">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold">
-                  Visualizar
+                  {t('Visualizar')}
                   <ExternalLink className="w-3 h-3" />
                 </span>
                 <ChevronRight className="w-4 h-4 text-muted-foreground/40 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-foreground" />
@@ -115,7 +116,7 @@ const MyCertificates = () => {
           ))
         ) : (
           <div className="text-center py-8 text-xs text-muted-foreground">
-            Você ainda não possui certificados emitidos
+            {t('Você ainda não possui certificados emitidos')}
           </div>
         )}
       </div>

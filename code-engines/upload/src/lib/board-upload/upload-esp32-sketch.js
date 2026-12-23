@@ -12,6 +12,7 @@ import {parseCompileError} from './compiler-service';
 import {translateEsptoolError} from './esptool-errors';
 import {getBoardLink} from '../board-connection';
 import {isSupported as isWebSerialSupported} from '../board-serial/web-serial';
+import uiText from '../ui-text';
 
 const RECONNECT_DELAY_MS = 500;
 const COMPILATION_ERROR_PREFIX = 'COMPILATION_ERROR|';
@@ -43,20 +44,20 @@ export const uploadEsp32Sketch = async function (code, callbacks, libraryFiles) 
     const {onPhaseChange, onError, onSyntaxError, onProgress} = callbacks;
 
     if (!isWebSerialSupported()) {
-        onError('Web Serial API não suportada neste navegador.');
+        onError(uiText('Web Serial API não suportada neste navegador.'));
         onPhaseChange('failure');
         return;
     }
 
     const link = getBoardLink();
     if (!link || !link.isConnected) {
-        onError('O ESP32 não está conectado. Clique no botão "Conectar" primeiro.');
+        onError(uiText('O ESP32 não está conectado. Clique no botão "Conectar" primeiro.'));
         onPhaseChange('failure');
         return;
     }
 
     if (!code) {
-        onError('Código vazio!');
+        onError(uiText('Código vazio!'));
         onPhaseChange('failure');
         return;
     }
@@ -113,11 +114,11 @@ export const uploadEsp32Sketch = async function (code, callbacks, libraryFiles) 
             const parsed = error && error.logs ? parseCompileError(error.logs) : null;
             if (parsed) {
                 message = parsed.errorType === 'LinkError' ?
-                    `Erro de compilação: ${parsed.message}` :
-                    `Erro de compilação (linha ${parsed.line}): ${parsed.message}`;
+                    uiText('Erro de compilação: {0}', parsed.message) :
+                    uiText('Erro de compilação (linha {0}): {1}', parsed.line, parsed.message);
                 if (onSyntaxError) onSyntaxError(parsed);
             } else {
-                message = 'Erro de compilação. Veja o console do navegador para o log completo.';
+                message = uiText('Erro de compilação. Veja o console do navegador para o log completo.');
             }
         } else {
             // Erro do esptool vem em termos do protocolo ("failed with status

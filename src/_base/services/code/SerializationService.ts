@@ -25,6 +25,7 @@ import { getProjectService } from './ProjectService';
 import { updateCodeProject } from '../codeProject';
 import { ICodeProject } from '@/_base/interfaces/codeProject/IProject';
 import { getPresignedUrl, uploadFile } from '../upload';
+import { t } from '@/i18n';
 
 // Re-exporta interface para componentes que a utilizam
 export interface IProjectContextUI {
@@ -205,7 +206,7 @@ export const SerializationService = {
       return true;
     } catch (e) {
       console.error('Erro ao salvar projeto:', e);
-      alert('Erro ao salvar projeto.');
+      alert(t('Erro ao salvar projeto.'));
       return false;
     }
   },
@@ -428,7 +429,7 @@ export const SerializationService = {
         SerializationService.loadProject(json, context);
       } catch (err) {
         console.error('Erro ao ler arquivo:', err);
-        alert('Erro ao ler arquivo de projeto.');
+        alert(t('Erro ao ler arquivo de projeto.'));
       }
     };
     reader.readAsText(file);

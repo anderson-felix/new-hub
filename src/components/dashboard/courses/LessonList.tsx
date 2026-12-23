@@ -11,6 +11,7 @@ import {
   Lock,
 } from 'lucide-react';
 import { Module, Lesson, Course } from './coursesData';
+import { t } from '@/i18n';
 
 interface Props {
   course: Course;
@@ -57,19 +58,19 @@ const LessonList = ({ course, module, onBack, onSelectLesson }: Props) => {
       case 'algorithm':
         return (
           <span className="text-[10px] font-bold text-indigo-400 bg-indigo-500/20 px-2 py-0.5 rounded-full ring-1 ring-indigo-500/30">
-            Algoritmo
+            {t('Algoritmo')}
           </span>
         );
       case 'map':
         return (
           <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/20 px-2 py-0.5 rounded-full ring-1 ring-emerald-500/30">
-            Labirinto
+            {t('Labirinto')}
           </span>
         );
       default:
         return (
           <span className="text-[10px] font-bold text-sky-400 bg-sky-500/20 px-2 py-0.5 rounded-full ring-1 ring-sky-500/30">
-            Vídeo
+            {t('Vídeo')}
           </span>
         );
     }
@@ -93,7 +94,7 @@ const LessonList = ({ course, module, onBack, onSelectLesson }: Props) => {
         </motion.button>
         <div className="flex-1 min-w-0">
           <h1 className="text-xl md:text-2xl font-bold text-foreground truncate">{module.title}</h1>
-          <p className="text-sm text-muted-foreground">{course.title} · {watched}/{total} aulas · {percent}%</p>
+          <p className="text-sm text-muted-foreground">{course.title} · {watched}/{total} {t('aulas ·')} {percent}%</p>
         </div>
       </div>
 
@@ -140,12 +141,12 @@ const LessonList = ({ course, module, onBack, onSelectLesson }: Props) => {
                     {isLocked ? (
                       <div className="flex items-center gap-1 bg-amber-500/80 backdrop-blur-md rounded-full px-2.5 py-0.5 ring-1 ring-white/20">
                         <Lock className="w-3.5 h-3.5 text-white" />
-                        <span className="text-[10px] font-bold text-white">BLOQUEADA</span>
+                        <span className="text-[10px] font-bold text-white">{t('BLOQUEADA')}</span>
                       </div>
                     ) : lesson.watched ? (
                       <div className="flex items-center gap-1 bg-primary/85 backdrop-blur-md rounded-full px-2.5 py-0.5 ring-1 ring-white/20">
                         <CheckCircle2 className="w-3.5 h-3.5 text-white" />
-                        <span className="text-[10px] font-bold text-white">VISTO</span>
+                        <span className="text-[10px] font-bold text-white">{t('VISTO')}</span>
                       </div>
                     ) : null}
                   </div>
